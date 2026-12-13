@@ -149,7 +149,8 @@ export function ProductDetail() {
             </Link>
           }
 
-          {/* Variant selector */}
+          {/* Variant selector (only when multiple color options are available) */}
+          {product.variants.length > 1 && (
           <div className="mt-7">
             <p className="text-xs font-semibold uppercase tracking-wide text-ink-500">
               Color — <span className="normal-case text-ink-700">{variant.colorName}</span>
@@ -173,6 +174,7 @@ export function ProductDetail() {
               )}
             </div>
           </div>
+          )}
 
           {/* Lens options */}
           <div className="mt-7">

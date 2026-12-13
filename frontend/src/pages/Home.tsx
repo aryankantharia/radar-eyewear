@@ -199,8 +199,8 @@ export function Home() {
                 {/* Main Portrait Card */}
                 <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl border border-line/60 bg-[#EFE6D8] shadow-lift">
                   <img
-                    src="/c5573824-1372-496a-a133-bfbfbbe86b79.jpg"
-                    alt="Woman wearing round tortoiseshell glasses recommended by Radar"
+                    src="/hero-eyewear.jpg"
+                    alt="Olive green round acetate frame on a minimalist pedestal"
                     className="h-full w-full object-cover"
                   />
                   {/* Subtle inner gradient shadow */}

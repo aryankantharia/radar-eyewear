@@ -4,7 +4,7 @@ from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, Query, Response, status
 from pydantic import Field, field_validator, model_validator
-from sqlalchemy import func, inspect, select, text
+from sqlalchemy import func, inspect, select, text, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, selectinload
 
@@ -260,7 +260,29 @@ def admin_update_order_status(
     )
     if order is None:
         raise APIError(404, 'ORDER_NOT_FOUND', 'Order not found.')
-    order.status = payload.status
+
+    prev_status = order.status
+    next_status = payload.status
+    if prev_status != 'cancelled' and next_status == 'cancelled' and order.payment_status == 'paid':
+        for item in order.items:
+            db.execute(
+                update(Variant)
+                .where(Variant.id == item.variant_id)
+                .values(stock=Variant.stock + item.quantity)
+                .execution_options(synchronize_session=False)
+            )
+    elif prev_status == 'cancelled' and next_status != 'cancelled' and order.payment_status == 'paid':
+        for item in order.items:
+            changed = db.execute(
+                update(Variant)
+                .where(Variant.id == item.variant_id, Variant.stock >= item.quantity)
+                .values(stock=Variant.stock - item.quantity)
+                .execution_options(synchronize_session=False)
+            )
+            if changed.rowcount != 1:
+                raise APIError(409, 'INSUFFICIENT_STOCK', f'Insufficient stock to uncancel {item.product_name}.')
+
+    order.status = next_status
     commit_catalogue(db)
     return OrderResponse(order=order_out(order))
 

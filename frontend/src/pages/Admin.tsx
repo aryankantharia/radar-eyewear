@@ -124,6 +124,13 @@ export function Admin() {
     if (user?.role === 'admin') {
       loadAdminData();
     }
+  }, [user, activeTab, loadAdminData]);
+
+  useEffect(() => {
+    if (user?.role !== 'admin') return;
+    const onFocus = () => loadAdminData();
+    window.addEventListener('focus', onFocus);
+    return () => window.removeEventListener('focus', onFocus);
   }, [user, loadAdminData]);
 
   // Handle Quick Login
@@ -190,6 +197,8 @@ export function Admin() {
         prev.map((o) => (o.id === orderId ? { ...o, status: newStatus } : o))
       );
       toast.success(`Order #${orderId.slice(0, 8)} status updated to "${newStatus}".`);
+      // Refresh inventory & stats so any cancellation restock reflects immediately
+      loadAdminData();
     } catch {
       toast.error('Failed to update order status.');
     }

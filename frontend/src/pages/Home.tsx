@@ -299,11 +299,11 @@ export function Home() {
                 to={`/shop?shape=${tile.shape}`}
                 className="group relative flex flex-col justify-between rounded-3xl border border-line bg-surface p-5 transition-all duration-300 hover:border-scan/40 hover:shadow-soft hover:-translate-y-1"
               >
-                <div className="flex h-24 sm:h-28 w-full items-center justify-center p-2">
+                <div className="flex h-28 sm:h-32 w-full items-center justify-center rounded-2xl bg-[#F4EFE6] p-3 overflow-hidden">
                   <img
                     src={tile.image}
                     alt={`${tile.label} frames`}
-                    className="max-h-full max-w-full object-contain transition-transform duration-300 ease-out group-hover:scale-108"
+                    className="max-h-full max-w-full object-contain mix-blend-multiply transition-transform duration-300 ease-out group-hover:scale-108"
                   />
                 </div>
                 <div className="mt-4 pt-3 border-t border-line/50 text-left">

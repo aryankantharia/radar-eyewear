@@ -686,33 +686,33 @@ export function ThreeGlassesViewer({
   return (
     <div className={`relative flex flex-col h-full w-full overflow-hidden bg-ink-950 text-white ${className}`}>
       {/* Top Header Bar */}
-      <div className="z-20 flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-black/70 px-3.5 py-2.5 backdrop-blur-md">
-        <div className="flex items-center gap-2">
-          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary-600 text-white shadow-xs">
-            <SparklesIcon className="h-4 w-4" />
+      <div className="z-20 flex items-center justify-between gap-2 border-b border-white/10 bg-black/75 px-3.5 py-2.5 backdrop-blur-md">
+        <div className="flex min-w-0 items-center gap-2">
+          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-primary-600 text-white shadow-xs">
+            <SparklesIcon className="h-3.5 w-3.5" />
           </span>
-          <div>
-            <h3 className="font-display text-xs font-semibold text-white sm:text-sm">
+          <div className="min-w-0">
+            <h3 className="truncate font-display text-xs font-semibold text-white sm:text-sm">
               {activeProduct.name} • 3D Try-On
             </h3>
-            <p className="text-[10px] text-ink-300 sm:text-[11px]">
+            <p className="truncate text-[10px] text-ink-300 sm:text-[11px]">
               {activeProduct.brand} • {activeProduct.frameWidthMm}mm • {formatInr(activeProduct.price)}
             </p>
           </div>
         </div>
 
-        {/* Clean, Non-Overlapping Header Controls */}
-        <div className="flex items-center gap-1.5 sm:gap-2">
+        {/* Clean, Uniform Single-Row Header Controls */}
+        <div className="flex shrink-0 items-center gap-1.5">
           {/* 3D WebGL Badge */}
-          <span className="flex items-center gap-1 rounded-full bg-primary-600 px-2.5 py-1 text-[11px] font-semibold text-white shadow-xs">
-            <SparklesIcon className="h-3 w-3" />
+          <span className="inline-flex h-8 shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-primary-600 px-2.5 text-[11px] font-semibold text-white shadow-xs">
+            <SparklesIcon className="h-3 w-3 shrink-0" />
             <span>3D WebGL</span>
           </span>
 
           {/* Tracking On Toggle */}
           <button
             onClick={() => setShowTrackingMesh((v) => !v)}
-            className={`flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium transition-all ${
+            className={`inline-flex !min-h-0 h-8 shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-2.5 text-[11px] font-medium transition-all ${
               showTrackingMesh
                 ? 'bg-primary-600 text-white shadow-xs'
                 : 'border border-white/20 bg-white/10 text-white/90 hover:bg-white/20'
@@ -725,31 +725,31 @@ export function ThreeGlassesViewer({
           {/* Fit Calibration Toggle */}
           <button
             onClick={() => setShowFitAdjuster((v) => !v)}
-            className={`flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium transition-all ${
+            className={`inline-flex !min-h-0 h-8 shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-2.5 text-[11px] font-medium transition-all ${
               showFitAdjuster
                 ? 'bg-primary-600 text-white'
                 : 'border border-white/20 bg-white/10 text-white/90 hover:bg-white/20'
             }`}
             title="Calibrate frame width and vertical fit"
           >
-            <SlidersIcon className="h-3.5 w-3.5" />
+            <SlidersIcon className="h-3.5 w-3.5 shrink-0" />
             <span className="hidden sm:inline">Fit</span>
           </button>
 
           {/* Snapshot Button */}
           <button
             onClick={handleCaptureSnapshot}
-            className="flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[11px] font-bold text-ink transition-transform hover:scale-105 active:scale-95 shadow-sm"
+            className="inline-flex !min-h-0 h-8 shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-white px-3 text-[11px] font-bold text-ink shadow-sm transition-transform hover:scale-105 active:scale-95"
             title="Take a snapshot with glasses"
           >
-            <CameraIcon className="h-3.5 w-3.5 text-ink" />
+            <CameraIcon className="h-3.5 w-3.5 shrink-0 text-ink" />
             <span>Snapshot</span>
           </button>
 
           {!isModal && onClose && (
             <button
               onClick={onClose}
-              className="ml-0.5 rounded-full p-1 text-ink-300 transition-colors hover:bg-white/10 hover:text-white"
+              className="ml-0.5 inline-flex !min-h-0 h-8 w-8 shrink-0 items-center justify-center rounded-full text-ink-300 transition-colors hover:bg-white/10 hover:text-white"
               aria-label="Close try-on"
             >
               <RotateCcwIcon className="h-3.5 w-3.5" />

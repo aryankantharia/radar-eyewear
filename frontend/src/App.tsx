@@ -18,7 +18,6 @@ import { Account } from './pages/Account';
 import { Privacy } from './pages/Privacy';
 import { VirtualTryOn } from './pages/VirtualTryOn';
 import { Admin } from './pages/Admin';
-import { DbViewer } from './pages/DbViewer';
 import { NotFound } from './pages/NotFound';
 import { parseSearch, stringifySearch } from './utils/searchParams';
 
@@ -28,7 +27,7 @@ const routes = [
   ['/try-on', VirtualTryOn],
   ['/recommendations', Recommendations], ['/cart', Cart], ['/checkout', Checkout],
   ['/login', Login], ['/register', Register], ['/account', Account], ['/privacy', Privacy],
-  ['/admin', Admin], ['/db', DbViewer],
+  ['/admin', Admin],
 ] as const;
 const router = createRouter({
   routeTree: root.addChildren(routes.map(([path, component]) => createRoute({getParentRoute: () => root, path, component}))),

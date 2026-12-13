@@ -18,13 +18,12 @@ import { toast } from 'sonner';
 import { useAuth } from '../contexts/AuthContext';
 import { api, type Product, type Order, type AdminStats } from '../utils/transport';
 import { formatInr } from '../utils/currency';
-import { LiveDbPanel } from '../components/admin/LiveDbPanel';
 
 export function Admin() {
   const { user, login, logout, isLoading: authLoading } = useAuth();
 
-  // Tabs: 'overview' | 'products' | 'orders' | 'database'
-  const [activeTab, setActiveTab] = useState<'overview' | 'products' | 'orders' | 'database'>('overview');
+  // Tabs: 'overview' | 'products' | 'orders'
+  const [activeTab, setActiveTab] = useState<'overview' | 'products' | 'orders'>('overview');
 
   // Login form state for quick admin access
   const [loginEmail, setLoginEmail] = useState('admin@radar.com');
@@ -387,16 +386,6 @@ export function Admin() {
             }`}
           >
             Orders & Fulfillment ({ordersTotal || orders.length})
-          </button>
-          <button
-            onClick={() => setActiveTab('database')}
-            className={`border-b-2 py-3 text-xs font-semibold transition-all ${
-              activeTab === 'database'
-                ? 'border-primary-600 text-primary-700'
-                : 'border-transparent text-ink-500 hover:text-ink'
-            }`}
-          >
-            Live Database
           </button>
         </div>
       </div>
@@ -920,7 +909,6 @@ export function Admin() {
             </div>
           </div>
         )}
-        {activeTab === 'database' && <LiveDbPanel />}
       </div>
 
       {/* ========================================================= */}

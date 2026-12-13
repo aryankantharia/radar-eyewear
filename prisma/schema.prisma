@@ -1,0 +1,139 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Product {
+  id                 String    @id @db.VarChar(80)
+  name               String    @db.VarChar(160)
+  brand              String    @default("Radar") @db.VarChar(100)
+  catalogue_position Int       @default(0)
+  is_featured        Boolean   @default(false)
+  is_trending        Boolean   @default(false)
+  lens_options       Json      @default("[]")
+  description        String    @default("")
+  shape              String    @db.VarChar(32)
+  gender             String    @default("unisex") @db.VarChar(16)
+  price_paise        BigInt
+  image              String    @default("") @db.VarChar(2048)
+  images             Json      @default("[]")
+  rating             Float     @default(0)
+  review_count       Int       @default(0)
+  frame_width_mm     Int       @default(140)
+  material           String    @default("Acetate") @db.VarChar(80)
+  tags               Json      @default("[]")
+  is_active          Boolean   @default(true)
+  created_at         DateTime  @default(now()) @db.Timestamptz(6)
+  variants           Variant[]
+  order_items        OrderItem[]
+
+  @@index([shape, gender], map: "ix_products_shape_gender")
+  @@index([price_paise], map: "ix_products_price_paise")
+  @@map("products")
+}
+
+model Variant {
+  id          String      @id @db.VarChar(120)
+  product_id  String      @db.VarChar(80)
+  color       String      @db.VarChar(80)
+  hex         String      @default("#222222") @db.VarChar(7)
+  color_tone  String      @default("neutral") @db.VarChar(16)
+  position    Int         @default(0)
+  sku         String      @unique @db.VarChar(120)
+  stock       Int         @default(20)
+  is_active   Boolean     @default(true)
+  product     Product     @relation(fields: [product_id], references: [id])
+  order_items OrderItem[]
+
+  @@index([product_id])
+  @@map("variants")
+}
+
+model User {
+  id               String           @id @db.VarChar(36)
+  name             String           @db.VarChar(100)
+  email            String           @unique @db.VarChar(254)
+  password_hash    String           @db.VarChar(255)
+  role             String           @default("customer") @db.VarChar(16)
+  is_active        Boolean          @default(true)
+  created_at       DateTime         @default(now()) @db.Timestamptz(6)
+  orders           Order[]
+  refresh_sessions RefreshSession[]
+
+  @@map("users")
+}
+
+model RefreshSession {
+  jti        String    @id @db.VarChar(36)
+  family_id  String    @db.VarChar(36)
+  user_id    String    @db.VarChar(36)
+  token_hash String    @db.VarChar(64)
+  expires_at DateTime  @db.Timestamptz(6)
+  revoked_at DateTime? @db.Timestamptz(6)
+  created_at DateTime  @default(now()) @db.Timestamptz(6)
+  user       User      @relation(fields: [user_id], references: [id])
+
+  @@index([family_id])
+  @@index([user_id])
+  @@index([expires_at])
+  @@map("refresh_sessions")
+}
+
+model AuthRateBucket {
+  key          String @id @db.VarChar(64)
+  window_start Int
+  count        Int
+
+  @@index([window_start])
+  @@map("auth_rate_buckets")
+}
+
+model Order {
+  id                String      @id @db.VarChar(36)
+  user_id           String      @db.VarChar(36)
+  request_id        String      @db.VarChar(128)
+  payload_hash      String      @db.VarChar(64)
+  status            String      @default("confirmed") @db.VarChar(24)
+  payment_status    String      @default("paid") @db.VarChar(24)
+  payment_reference String      @default("") @db.VarChar(160)
+  currency          String      @default("INR") @db.VarChar(3)
+  subtotal_paise    BigInt      @default(0)
+  shipping_paise    BigInt      @default(0)
+  tax_paise         BigInt      @default(0)
+  total_paise       BigInt      @default(0)
+  shipping_address  Json        @default("{}")
+  created_at        DateTime    @default(now()) @db.Timestamptz(6)
+  user              User        @relation(fields: [user_id], references: [id])
+  items             OrderItem[]
+
+  @@unique([user_id, request_id], map: "uq_orders_user_request")
+  @@index([user_id, created_at], map: "ix_orders_user_created")
+  @@map("orders")
+}
+
+model OrderItem {
+  id               Int     @id @default(autoincrement())
+  order_id         String  @db.VarChar(36)
+  position         Int
+  product_id       String  @db.VarChar(80)
+  variant_id       String  @db.VarChar(120)
+  product_name     String  @db.VarChar(160)
+  image            String  @default("") @db.VarChar(2048)
+  lens_name        String  @default("") @db.VarChar(120)
+  color            String  @db.VarChar(80)
+  lens_id          String  @db.VarChar(32)
+  quantity         Int
+  unit_price_paise BigInt
+  line_total_paise BigInt
+  order            Order   @relation(fields: [order_id], references: [id], onDelete: Cascade)
+  product          Product @relation(fields: [product_id], references: [id])
+  variant          Variant @relation(fields: [variant_id], references: [id])
+
+  @@unique([order_id, position], map: "uq_order_items_position")
+  @@index([order_id])
+  @@map("order_items")
+}

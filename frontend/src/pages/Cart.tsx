@@ -109,7 +109,7 @@ export function Cart() {
           </div>
           <button
             onClick={() => navigate('/checkout')}
-            className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-ink px-6 py-3.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-ink-700">
+            className="mt-6 flex h-12 w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-ink px-6 text-sm font-semibold text-white transition-colors duration-150 hover:bg-ink-700">
             
             Checkout
             <ArrowRightIcon className="h-4 w-4" />

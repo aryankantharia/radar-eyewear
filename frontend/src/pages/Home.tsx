@@ -157,7 +157,7 @@ export function Home() {
               <div className="mt-8 flex flex-wrap items-center gap-3.5">
                 <Link
                   to={hasProfile ? '/recommendations' : '/scan'}
-                  className="group inline-flex items-center gap-2.5 rounded-full bg-scan px-7 py-3.5 text-sm font-semibold text-white shadow-lift transition-all duration-200 hover:bg-scan-700 hover:shadow-xl hover:-translate-y-0.5"
+                  className="group inline-flex h-12 items-center justify-center gap-2.5 whitespace-nowrap rounded-full bg-scan px-6 text-sm font-semibold text-white shadow-lift transition-all duration-200 hover:bg-scan-700 hover:shadow-xl hover:-translate-y-0.5"
                 >
                   <ScanFaceIcon className="h-4 w-4 transition-transform group-hover:scale-110" />
                   <span>{hasProfile ? 'See my matches' : 'Scan my face'}</span>
@@ -165,7 +165,7 @@ export function Home() {
 
                 <Link
                   to="/try-on"
-                  className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-6 py-3.5 text-sm font-semibold text-ink shadow-2xs transition-all duration-200 hover:bg-paper hover:border-ink/20"
+                  className="inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-line bg-surface px-6 text-sm font-semibold text-ink shadow-2xs transition-all duration-200 hover:bg-paper hover:border-ink/20"
                 >
                   <GlassesIcon className="h-4 w-4 text-scan" />
                   <span>3D Try-On</span>
@@ -173,7 +173,7 @@ export function Home() {
 
                 <Link
                   to="/shop"
-                  className="inline-flex items-center gap-1.5 px-3 py-3.5 text-sm font-semibold text-ink-700 transition-colors hover:text-ink"
+                  className="inline-flex h-12 items-center justify-center gap-1.5 whitespace-nowrap px-3 text-sm font-semibold text-ink-700 transition-colors hover:text-ink"
                 >
                   <span>Browse all frames</span>
                   <ArrowRightIcon className="h-4 w-4 text-ink-500" />
@@ -538,7 +538,7 @@ export function Home() {
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <Link
               to="/scan"
-              className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-scan-900 shadow-lift transition-all hover:bg-white/95 hover:scale-105"
+              className="inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-white px-6 text-sm font-semibold text-scan-900 shadow-lift transition-all hover:bg-white/95 hover:scale-105"
             >
               <ScanFaceIcon className="h-4 w-4" />
               <span>Start my scan</span>
@@ -546,7 +546,7 @@ export function Home() {
 
             <Link
               to="/shop"
-              className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition-colors hover:bg-white/20"
+              className="inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-white/30 bg-white/10 px-6 text-sm font-semibold text-white backdrop-blur-md transition-colors hover:bg-white/20"
             >
               <span>Explore collection</span>
               <ArrowRightIcon className="h-4 w-4" />

@@ -107,7 +107,7 @@ export function Recommendations() {
         </p>
         <Link
           to="/scan"
-          className="mt-6 flex items-center gap-2 rounded-full bg-scan px-7 py-3.5 text-sm font-semibold text-white shadow-lift transition-all hover:bg-scan-700"
+          className="mt-6 inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-scan px-6 text-sm font-semibold text-white shadow-lift transition-all hover:bg-scan-700"
         >
           <SparklesIcon className="h-4 w-4" />
           Start Face Scan

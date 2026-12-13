@@ -80,7 +80,7 @@ export function PaymentForm({ total, onBack, onSubmit, submitting }: PaymentForm
           type="button"
           onClick={onBack}
           disabled={submitting}
-          className="flex items-center gap-1.5 rounded-full border border-line px-5 py-3.5 text-sm font-semibold text-ink hover:bg-ink/5">
+          className="inline-flex h-12 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-line px-5 text-sm font-semibold text-ink hover:bg-ink/5">
           
           <ArrowLeftIcon className="h-4 w-4" />
           Back
@@ -88,7 +88,7 @@ export function PaymentForm({ total, onBack, onSubmit, submitting }: PaymentForm
         <button
           type="submit"
           disabled={submitting}
-          className="flex-1 rounded-full bg-ink px-6 py-3.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-ink-700 disabled:opacity-60">
+          className="inline-flex h-12 flex-1 items-center justify-center whitespace-nowrap rounded-full bg-ink px-6 text-sm font-semibold text-white transition-colors duration-150 hover:bg-ink-700 disabled:opacity-60">
           
           {submitting ? 'Placing order…' : `Place order — ${formatInr(total)}`}
         </button>

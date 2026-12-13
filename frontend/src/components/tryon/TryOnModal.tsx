@@ -392,7 +392,7 @@ export function TryOnModal({ productName, image, productId, onClose }: TryOnModa
 
             <button
               onClick={handleAddToCart}
-              className="flex w-full items-center justify-center gap-2 rounded-full bg-scan py-3.5 text-xs font-semibold text-white shadow-lift transition-all hover:bg-scan-700 active:scale-[0.99]"
+              className="flex h-12 w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-scan px-6 text-sm font-semibold text-white shadow-lift transition-all hover:bg-scan-700 active:scale-[0.99]"
             >
               <ShoppingBagIcon className="h-4 w-4" />
               <span>Add to Cart ({formatInr(totalPrice)})</span>

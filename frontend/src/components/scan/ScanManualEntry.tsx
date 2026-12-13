@@ -127,7 +127,7 @@ export function ScanManualEntry({ onComplete }: ScanManualEntryProps) {
 
       <button
         type="submit"
-        className="mt-8 w-full rounded-full bg-scan px-6 py-3.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-scan-700">
+        className="mt-8 inline-flex h-12 w-full items-center justify-center whitespace-nowrap rounded-full bg-scan px-6 text-sm font-semibold text-white transition-colors duration-150 hover:bg-scan-700">
         
         Review my profile
       </button>

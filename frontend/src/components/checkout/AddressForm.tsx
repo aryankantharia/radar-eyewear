@@ -52,7 +52,7 @@ export function AddressForm({ initial, onSubmit }: AddressFormProps) {
         <Field label="Postal code" value={address.postalCode} onChange={(v) => update('postalCode', v)} />
         <label className="block"><span className="text-xs font-medium text-ink-500">Country</span><select value={address.country} onChange={e => update('country',e.target.value)} className="mt-1.5 w-full rounded-lg border border-line bg-paper px-3 py-2.5 text-sm"><option>India</option></select></label>
       </div>
-      <button type="submit" className="w-full rounded-full bg-ink px-6 py-3.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-ink-700">
+      <button type="submit" className="inline-flex h-12 w-full items-center justify-center whitespace-nowrap rounded-full bg-ink px-6 text-sm font-semibold text-white transition-colors duration-150 hover:bg-ink-700">
         Continue to payment
       </button>
     </form>);

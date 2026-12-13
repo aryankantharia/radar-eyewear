@@ -51,15 +51,13 @@ export function ScanConsent({ onAgree, onSkipToManual }: ScanConsentProps) {
         <button
           onClick={onAgree}
           disabled={!checked}
-          className="flex-1 rounded-full bg-scan px-6 py-3.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-scan-700 disabled:cursor-not-allowed disabled:opacity-40">
-          
+          className="inline-flex h-12 flex-1 items-center justify-center whitespace-nowrap rounded-full bg-scan px-6 text-sm font-semibold text-white transition-colors duration-150 hover:bg-scan-700 disabled:cursor-not-allowed disabled:opacity-40">
           Continue to camera
         </button>
         <button
           onClick={onSkipToManual}
-          className="flex-1 rounded-full border border-line px-6 py-3.5 text-sm font-semibold text-ink transition-colors duration-150 hover:bg-ink/5">
-          
-          I'd rather enter details manually
+          className="inline-flex h-12 flex-1 items-center justify-center whitespace-nowrap rounded-full border border-line px-6 text-sm font-semibold text-ink transition-colors duration-150 hover:bg-ink/5">
+          Enter details manually
         </button>
       </div>
     </div>);

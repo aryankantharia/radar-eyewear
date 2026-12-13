@@ -109,7 +109,7 @@ export function ProductDetail() {
           </div>
           <button
             onClick={() => setTryOnOpen(true)}
-            className="mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-scan px-6 py-3.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-scan-700">
+            className="mt-4 flex h-12 w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-scan px-6 text-sm font-semibold text-white transition-colors duration-150 hover:bg-scan-700">
             
             <GlassesIcon className="h-4 w-4" />
             Try it on live
@@ -227,7 +227,7 @@ export function ProductDetail() {
             <button
               onClick={handleAddToCart}
               disabled={!variant.stock || quantity > variant.stock}
-              className="flex-1 rounded-full bg-ink px-6 py-3.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-ink-700">
+              className="inline-flex h-12 flex-1 items-center justify-center whitespace-nowrap rounded-full bg-ink px-6 text-sm font-semibold text-white transition-colors duration-150 hover:bg-ink-700">
               
               Add to cart — {formatInr(totalPrice * quantity)}
             </button>

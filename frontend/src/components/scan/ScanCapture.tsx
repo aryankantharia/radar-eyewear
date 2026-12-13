@@ -643,7 +643,7 @@ export function ScanCapture({ onCaptured, onFallbackToManual }: ScanCaptureProps
         <div className="mt-6 flex flex-col gap-2.5">
           <button
             onClick={() => setShowDemoModal(true)}
-            className="flex items-center justify-center gap-2 rounded-full bg-scan px-6 py-3.5 text-sm font-semibold text-white shadow-lift transition-all hover:bg-scan-700 hover:shadow-md"
+            className="inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-scan px-6 text-sm font-semibold text-white shadow-lift transition-all hover:bg-scan-700 hover:shadow-md"
           >
             <SparklesIcon className="h-4 w-4" />
             <span>Choose an Instant Demo Face</span>

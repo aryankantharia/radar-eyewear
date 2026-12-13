@@ -1,0 +1,1362 @@
+[
+  {
+    "id": "artisan-wayfarer",
+    "name": "Artisan Wayfarer Acetate",
+    "brand": "Oliver & York",
+    "catalogue_position": 33,
+    "is_featured": false,
+    "is_trending": true,
+    "description": "Hand-finished 8mm cured Italian Mazzucchelli acetate frame with custom wire-core temples, sculpted saddle bridge, and 5-barrel German rivet hinges. Calibrated 52-20-145mm.",
+    "shape": "square",
+    "material": "Acetate",
+    "gender": "unisex",
+    "price_paise": 1650000,
+    "image": "/models/glasses/previews/square.png",
+    "images": [
+      "/models/glasses/previews/square.png"
+    ],
+    "rating": 4.8,
+    "review_count": 192,
+    "frame_width_mm": 142,
+    "tags": [
+      "artisan",
+      "wayfarer",
+      "handcrafted",
+      "statement"
+    ],
+    "is_active": true,
+    "lens_options": [
+      {
+        "id": "standard",
+        "name": "Standard clear",
+        "description": "Anti-scratch coated clear lenses",
+        "price_paise": 0
+      },
+      {
+        "id": "blue-light",
+        "name": "Blue light filtering",
+        "description": "Reduces digital eye strain",
+        "price_paise": 240000
+      },
+      {
+        "id": "photochromic",
+        "name": "Photochromic",
+        "description": "Darkens automatically in sunlight",
+        "price_paise": 432000
+      },
+      {
+        "id": "prescription",
+        "name": "Prescription-ready",
+        "description": "Single-vision, ground to your Rx",
+        "price_paise": 576000
+      }
+    ],
+    "variants": [
+      {
+        "id": "artisan-wayfarer-havana",
+        "color": "Vintage Havana Tortoise",
+        "hex": "#8A5A2B",
+        "color_tone": "warm",
+        "position": 1,
+        "sku": "SKU-ARTISAN-WAYFARER-HAV",
+        "stock": 18,
+        "is_active": true
+      },
+      {
+        "id": "artisan-wayfarer-black",
+        "color": "Deep Jet Black",
+        "hex": "#1C1917",
+        "color_tone": "cool",
+        "position": 2,
+        "sku": "SKU-ARTISAN-WAYFARER-BLK",
+        "stock": 24,
+        "is_active": true
+      },
+      {
+        "id": "artisan-wayfarer-honey",
+        "color": "Honey Amber Crystal",
+        "hex": "#D4A373",
+        "color_tone": "warm",
+        "position": 3,
+        "sku": "SKU-ARTISAN-WAYFARER-HNY",
+        "stock": 12,
+        "is_active": true
+      }
+    ]
+  },
+  {
+    "id": "kensington-keyhole-p3",
+    "name": "Kensington P3 Keyhole",
+    "brand": "Whitehall & Co",
+    "catalogue_position": 34,
+    "is_featured": false,
+    "is_trending": true,
+    "description": "A timeless P3 round silhouette featuring an authentic keyhole nose bridge, beveled brow accents, and tapered ergonomic temple tips. Proportioned 47-22-140mm.",
+    "shape": "round",
+    "material": "Acetate",
+    "gender": "unisex",
+    "price_paise": 1580000,
+    "image": "/models/glasses/previews/round.png",
+    "images": [
+      "/models/glasses/previews/round.png"
+    ],
+    "rating": 4.9,
+    "review_count": 245,
+    "frame_width_mm": 134,
+    "tags": [
+      "classic",
+      "keyhole",
+      "heritage",
+      "everyday"
+    ],
+    "is_active": true,
+    "lens_options": [
+      {
+        "id": "standard",
+        "name": "Standard clear",
+        "description": "Anti-scratch coated clear lenses",
+        "price_paise": 0
+      },
+      {
+        "id": "blue-light",
+        "name": "Blue light filtering",
+        "description": "Reduces digital eye strain",
+        "price_paise": 240000
+      },
+      {
+        "id": "photochromic",
+        "name": "Photochromic",
+        "description": "Darkens automatically in sunlight",
+        "price_paise": 432000
+      },
+      {
+        "id": "prescription",
+        "name": "Prescription-ready",
+        "description": "Single-vision, ground to your Rx",
+        "price_paise": 576000
+      }
+    ],
+    "variants": [
+      {
+        "id": "kensington-keyhole-blonde",
+        "color": "Blonde Tokyo Tortoise",
+        "hex": "#C99A45",
+        "color_tone": "warm",
+        "position": 1,
+        "sku": "SKU-KENSINGTON-P3-BLD",
+        "stock": 16,
+        "is_active": true
+      },
+      {
+        "id": "kensington-keyhole-matteblack",
+        "color": "Matte Carbon Black",
+        "hex": "#2B2B2A",
+        "color_tone": "cool",
+        "position": 2,
+        "sku": "SKU-KENSINGTON-P3-MBK",
+        "stock": 20,
+        "is_active": true
+      },
+      {
+        "id": "kensington-keyhole-champagne",
+        "color": "Clear Champagne Crystal",
+        "hex": "#EAE0D5",
+        "color_tone": "neutral",
+        "position": 3,
+        "sku": "SKU-KENSINGTON-P3-CHP",
+        "stock": 15,
+        "is_active": true
+      }
+    ]
+  },
+  {
+    "id": "vanguard-titanium-aviator",
+    "name": "Vanguard Beta-Titanium Aviator",
+    "brand": "AeroCraft Precision",
+    "catalogue_position": 35,
+    "is_featured": false,
+    "is_trending": false,
+    "description": "Ultralight aerospace beta-titanium teardrop aviator frame with bayonet temples and diamond-etched bridge. Engineered at just 14 grams for supreme comfort. Proportioned 58-14-142mm.",
+    "shape": "aviator",
+    "material": "Titanium",
+    "gender": "unisex",
+    "price_paise": 2240000,
+    "image": "/models/glasses/previews/aviator.png",
+    "images": [
+      "/models/glasses/previews/aviator.png"
+    ],
+    "rating": 4.8,
+    "review_count": 168,
+    "frame_width_mm": 144,
+    "tags": [
+      "titanium",
+      "aviator",
+      "aerospace",
+      "featherweight"
+    ],
+    "is_active": true,
+    "lens_options": [
+      {
+        "id": "standard",
+        "name": "Standard clear",
+        "description": "Anti-scratch coated clear lenses",
+        "price_paise": 0
+      },
+      {
+        "id": "blue-light",
+        "name": "Blue light filtering",
+        "description": "Reduces digital eye strain",
+        "price_paise": 240000
+      },
+      {
+        "id": "photochromic",
+        "name": "Photochromic",
+        "description": "Darkens automatically in sunlight",
+        "price_paise": 432000
+      },
+      {
+        "id": "prescription",
+        "name": "Prescription-ready",
+        "description": "Single-vision, ground to your Rx",
+        "price_paise": 576000
+      }
+    ],
+    "variants": [
+      {
+        "id": "vanguard-aviator-gold",
+        "color": "24K Brushed Gold",
+        "hex": "#D4AF37",
+        "color_tone": "warm",
+        "position": 1,
+        "sku": "SKU-VANGUARD-AV-GLD",
+        "stock": 14,
+        "is_active": true
+      },
+      {
+        "id": "vanguard-aviator-gunmetal",
+        "color": "Tactical Gunmetal",
+        "hex": "#4A4E51",
+        "color_tone": "cool",
+        "position": 2,
+        "sku": "SKU-VANGUARD-AV-GUN",
+        "stock": 19,
+        "is_active": true
+      },
+      {
+        "id": "vanguard-aviator-platinum",
+        "color": "Platinum Silver",
+        "hex": "#C5C6C7",
+        "color_tone": "cool",
+        "position": 3,
+        "sku": "SKU-VANGUARD-AV-PLT",
+        "stock": 11,
+        "is_active": true
+      }
+    ]
+  },
+  {
+    "id": "chelsea-screwless-rimless",
+    "name": "Chelsea Featherweight Rimless",
+    "brand": "Silhouette Atelier",
+    "catalogue_position": 36,
+    "is_featured": false,
+    "is_trending": false,
+    "description": "Award-winning screwless compression-mounted rimless frame crafted from memory-flex titanium. Delivers completely unobstructed vision at an incredible 3.2 grams. Sizing 50-19-145mm.",
+    "shape": "rimless",
+    "material": "Titanium",
+    "gender": "unisex",
+    "price_paise": 2490000,
+    "image": "/models/glasses/previews/rimless.png",
+    "images": [
+      "/models/glasses/previews/rimless.png"
+    ],
+    "rating": 4.7,
+    "review_count": 134,
+    "frame_width_mm": 136,
+    "tags": [
+      "minimalist",
+      "rimless",
+      "ultralight",
+      "architectural"
+    ],
+    "is_active": true,
+    "lens_options": [
+      {
+        "id": "standard",
+        "name": "Standard clear",
+        "description": "Anti-scratch coated clear lenses",
+        "price_paise": 0
+      },
+      {
+        "id": "blue-light",
+        "name": "Blue light filtering",
+        "description": "Reduces digital eye strain",
+        "price_paise": 240000
+      },
+      {
+        "id": "photochromic",
+        "name": "Photochromic",
+        "description": "Darkens automatically in sunlight",
+        "price_paise": 432000
+      },
+      {
+        "id": "prescription",
+        "name": "Prescription-ready",
+        "description": "Single-vision, ground to your Rx",
+        "price_paise": 576000
+      }
+    ],
+    "variants": [
+      {
+        "id": "chelsea-rimless-rosegold",
+        "color": "Rose Gold Brushed",
+        "hex": "#C99C88",
+        "color_tone": "neutral",
+        "position": 1,
+        "sku": "SKU-CHELSEA-RIM-RSG",
+        "stock": 16,
+        "is_active": true
+      },
+      {
+        "id": "chelsea-rimless-silver",
+        "color": "Raw Titanium Silver",
+        "hex": "#B9C0C6",
+        "color_tone": "cool",
+        "position": 2,
+        "sku": "SKU-CHELSEA-RIM-SLV",
+        "stock": 22,
+        "is_active": true
+      },
+      {
+        "id": "chelsea-rimless-bronze",
+        "color": "Warm Bronze Champagne",
+        "hex": "#A67C52",
+        "color_tone": "warm",
+        "position": 3,
+        "sku": "SKU-CHELSEA-RIM-BRZ",
+        "stock": 14,
+        "is_active": true
+      }
+    ]
+  },
+  {
+    "id": "soho-bold-geometric",
+    "name": "SoHo Flat-Top Geometric",
+    "brand": "Studio Null",
+    "catalogue_position": 37,
+    "is_featured": false,
+    "is_trending": true,
+    "description": "Avant-garde beveled acetate with flat browline, multifaceted faceted rims, and bold geometric temple blades. Sizing 53-19-148mm.",
+    "shape": "geometric",
+    "material": "Acetate",
+    "gender": "unisex",
+    "price_paise": 1890000,
+    "image": "/models/glasses/previews/geometric.png",
+    "images": [
+      "/models/glasses/previews/geometric.png"
+    ],
+    "rating": 4.7,
+    "review_count": 98,
+    "frame_width_mm": 140,
+    "tags": [
+      "modern",
+      "geometric",
+      "avant-garde",
+      "bold"
+    ],
+    "is_active": true,
+    "lens_options": [
+      {
+        "id": "standard",
+        "name": "Standard clear",
+        "description": "Anti-scratch coated clear lenses",
+        "price_paise": 0
+      },
+      {
+        "id": "blue-light",
+        "name": "Blue light filtering",
+        "description": "Reduces digital eye strain",
+        "price_paise": 240000
+      },
+      {
+        "id": "photochromic",
+        "name": "Photochromic",
+        "description": "Darkens automatically in sunlight",
+        "price_paise": 432000
+      },
+      {
+        "id": "prescription",
+        "name": "Prescription-ready",
+        "description": "Single-vision, ground to your Rx",
+        "price_paise": 576000
+      }
+    ],
+    "variants": [
+      {
+        "id": "soho-geo-amber",
+        "color": "Dark Amber Havana",
+        "hex": "#784A22",
+        "color_tone": "warm",
+        "position": 1,
+        "sku": "SKU-SOHO-GEO-AMB",
+        "stock": 12,
+        "is_active": true
+      },
+      {
+        "id": "soho-geo-obsidian",
+        "color": "High-Gloss Obsidian",
+        "hex": "#101010",
+        "color_tone": "cool",
+        "position": 2,
+        "sku": "SKU-SOHO-GEO-OBS",
+        "stock": 18,
+        "is_active": true
+      },
+      {
+        "id": "soho-geo-olive",
+        "color": "Translucent Olive Glass",
+        "hex": "#5C6B47",
+        "color_tone": "warm",
+        "position": 3,
+        "sku": "SKU-SOHO-GEO-OLV",
+        "stock": 10,
+        "is_active": true
+      }
+    ]
+  },
+  {
+    "id": "bellamy-filigree-oval",
+    "name": "Bellamy Filigree Oval",
+    "brand": "C\u00e9leste Paris",
+    "catalogue_position": 38,
+    "is_featured": false,
+    "is_trending": false,
+    "description": "Delicate vintage oval wire frame featuring engraved coin-edge filigree around the eyewire, micro-screw hinges, and custom hypoallergenic silicone pads. Sizing 46-21-138mm.",
+    "shape": "oval",
+    "material": "Metal",
+    "gender": "women",
+    "price_paise": 1420000,
+    "image": "/models/glasses/previews/oval.png",
+    "images": [
+      "/models/glasses/previews/oval.png"
+    ],
+    "rating": 4.6,
+    "review_count": 112,
+    "frame_width_mm": 126,
+    "tags": [
+      "vintage",
+      "petite",
+      "filigree",
+      "delicate"
+    ],
+    "is_active": true,
+    "lens_options": [
+      {
+        "id": "standard",
+        "name": "Standard clear",
+        "description": "Anti-scratch coated clear lenses",
+        "price_paise": 0
+      },
+      {
+        "id": "blue-light",
+        "name": "Blue light filtering",
+        "description": "Reduces digital eye strain",
+        "price_paise": 240000
+      },
+      {
+        "id": "photochromic",
+        "name": "Photochromic",
+        "description": "Darkens automatically in sunlight",
+        "price_paise": 432000
+      },
+      {
+        "id": "prescription",
+        "name": "Prescription-ready",
+        "description": "Single-vision, ground to your Rx",
+        "price_paise": 576000
+      }
+    ],
+    "variants": [
+      {
+        "id": "bellamy-oval-antiquegold",
+        "color": "Antique Burnished Gold",
+        "hex": "#C5A059",
+        "color_tone": "warm",
+        "position": 1,
+        "sku": "SKU-BELLAMY-OV-AGD",
+        "stock": 15,
+        "is_active": true
+      },
+      {
+        "id": "bellamy-oval-sterlingsilver",
+        "color": "Sterling Silver Polish",
+        "hex": "#D0D3D4",
+        "color_tone": "cool",
+        "position": 2,
+        "sku": "SKU-BELLAMY-OV-SSV",
+        "stock": 17,
+        "is_active": true
+      },
+      {
+        "id": "bellamy-oval-rosecopper",
+        "color": "Rose Copper Hue",
+        "hex": "#B87333",
+        "color_tone": "neutral",
+        "position": 3,
+        "sku": "SKU-BELLAMY-OV-RCP",
+        "stock": 13,
+        "is_active": true
+      }
+    ]
+  },
+  {
+    "id": "montmartre-sculpted-cateye",
+    "name": "Montmartre Sculpted Cat-Eye",
+    "brand": "Maison Vue",
+    "catalogue_position": 39,
+    "is_featured": false,
+    "is_trending": true,
+    "description": "Dramatic French upswept cat-eye featuring laminated dual-tone acetate, sculpted brow arches, and signature 3-dot metal pin temples. Sizing 52-17-142mm.",
+    "shape": "cat-eye",
+    "material": "Acetate",
+    "gender": "women",
+    "price_paise": 1750000,
+    "image": "/models/glasses/previews/cat-eye.png",
+    "images": [
+      "/models/glasses/previews/cat-eye.png"
+    ],
+    "rating": 4.8,
+    "review_count": 178,
+    "frame_width_mm": 134,
+    "tags": [
+      "cat-eye",
+      "statement",
+      "french",
+      "sculpted"
+    ],
+    "is_active": true,
+    "lens_options": [
+      {
+        "id": "standard",
+        "name": "Standard clear",
+        "description": "Anti-scratch coated clear lenses",
+        "price_paise": 0
+      },
+      {
+        "id": "blue-light",
+        "name": "Blue light filtering",
+        "description": "Reduces digital eye strain",
+        "price_paise": 240000
+      },
+      {
+        "id": "photochromic",
+        "name": "Photochromic",
+        "description": "Darkens automatically in sunlight",
+        "price_paise": 432000
+      },
+      {
+        "id": "prescription",
+        "name": "Prescription-ready",
+        "description": "Single-vision, ground to your Rx",
+        "price_paise": 576000
+      }
+    ],
+    "variants": [
+      {
+        "id": "montmartre-cat-bordeaux",
+        "color": "Bordeaux Crimson Tortoise",
+        "hex": "#5C2434",
+        "color_tone": "cool",
+        "position": 1,
+        "sku": "SKU-MONTM-CAT-BDX",
+        "stock": 14,
+        "is_active": true
+      },
+      {
+        "id": "montmartre-cat-caramel",
+        "color": "Caramel Swirl",
+        "hex": "#995D3F",
+        "color_tone": "warm",
+        "position": 2,
+        "sku": "SKU-MONTM-CAT-CRM",
+        "stock": 20,
+        "is_active": true
+      },
+      {
+        "id": "montmartre-cat-crystal",
+        "color": "Smokey Crystal Horn",
+        "hex": "#8C857B",
+        "color_tone": "neutral",
+        "position": 3,
+        "sku": "SKU-MONTM-CAT-CSH",
+        "stock": 16,
+        "is_active": true
+      }
+    ]
+  },
+  {
+    "id": "tribeca-combination-browline",
+    "name": "Tribeca Browline Rectangle",
+    "brand": "Gotham Optics",
+    "catalogue_position": 40,
+    "is_featured": false,
+    "is_trending": false,
+    "description": "Mid-century iconic combination frame pairing a bold hand-polished acetate browline with titanium bottom eye wire and vintage cross-hatched bridge. Proportioned 51-19-145mm.",
+    "shape": "rectangle",
+    "material": "Mixed",
+    "gender": "men",
+    "price_paise": 1680000,
+    "image": "/models/glasses/previews/rectangle.png",
+    "images": [
+      "/models/glasses/previews/rectangle.png"
+    ],
+    "rating": 4.7,
+    "review_count": 210,
+    "frame_width_mm": 138,
+    "tags": [
+      "browline",
+      "combination",
+      "classic",
+      "executive"
+    ],
+    "is_active": true,
+    "lens_options": [
+      {
+        "id": "standard",
+        "name": "Standard clear",
+        "description": "Anti-scratch coated clear lenses",
+        "price_paise": 0
+      },
+      {
+        "id": "blue-light",
+        "name": "Blue light filtering",
+        "description": "Reduces digital eye strain",
+        "price_paise": 240000
+      },
+      {
+        "id": "photochromic",
+        "name": "Photochromic",
+        "description": "Darkens automatically in sunlight",
+        "price_paise": 432000
+      },
+      {
+        "id": "prescription",
+        "name": "Prescription-ready",
+        "description": "Single-vision, ground to your Rx",
+        "price_paise": 576000
+      }
+    ],
+    "variants": [
+      {
+        "id": "tribeca-rect-darkhavana",
+        "color": "Dark Havana & Gold",
+        "hex": "#6E4423",
+        "color_tone": "warm",
+        "position": 1,
+        "sku": "SKU-TRIBECA-REC-DHV",
+        "stock": 17,
+        "is_active": true
+      },
+      {
+        "id": "tribeca-rect-blacksteel",
+        "color": "Matte Black & Gunmetal",
+        "hex": "#2B2B2B",
+        "color_tone": "cool",
+        "position": 2,
+        "sku": "SKU-TRIBECA-REC-MBK",
+        "stock": 22,
+        "is_active": true
+      },
+      {
+        "id": "tribeca-rect-crystalnavy",
+        "color": "Crystal Navy & Silver",
+        "hex": "#30475E",
+        "color_tone": "cool",
+        "position": 3,
+        "sku": "SKU-TRIBECA-REC-NVY",
+        "stock": 14,
+        "is_active": true
+      }
+    ]
+  },
+  {
+    "id": "kyoto-octagonal-titanium",
+    "name": "Kyoto Milled Octagonal",
+    "brand": "Atelier Kanso",
+    "catalogue_position": 41,
+    "is_featured": false,
+    "is_trending": false,
+    "description": "Milled from a single block of high-density Japanese pure titanium in Fukui. Features subtle octagonal outer rims and rounded inner chambers for razor-sharp precision. Sizing 48-21-145mm.",
+    "shape": "geometric",
+    "material": "Titanium",
+    "gender": "unisex",
+    "price_paise": 2650000,
+    "image": "/models/glasses/previews/geometric.png",
+    "images": [
+      "/models/glasses/previews/geometric.png"
+    ],
+    "rating": 4.9,
+    "review_count": 84,
+    "frame_width_mm": 135,
+    "tags": [
+      "japanese-titanium",
+      "milled",
+      "octagonal",
+      "collector"
+    ],
+    "is_active": true,
+    "lens_options": [
+      {
+        "id": "standard",
+        "name": "Standard clear",
+        "description": "Anti-scratch coated clear lenses",
+        "price_paise": 0
+      },
+      {
+        "id": "blue-light",
+        "name": "Blue light filtering",
+        "description": "Reduces digital eye strain",
+        "price_paise": 240000
+      },
+      {
+        "id": "photochromic",
+        "name": "Photochromic",
+        "description": "Darkens automatically in sunlight",
+        "price_paise": 432000
+      },
+      {
+        "id": "prescription",
+        "name": "Prescription-ready",
+        "description": "Single-vision, ground to your Rx",
+        "price_paise": 576000
+      }
+    ],
+    "variants": [
+      {
+        "id": "kyoto-oct-pewter",
+        "color": "Antique Japanese Pewter",
+        "hex": "#5B6467",
+        "color_tone": "cool",
+        "position": 1,
+        "sku": "SKU-KYOTO-OCT-PWT",
+        "stock": 10,
+        "is_active": true
+      },
+      {
+        "id": "kyoto-oct-brushgold",
+        "color": "Brushed Champagne Gold",
+        "hex": "#D8C6A1",
+        "color_tone": "warm",
+        "position": 2,
+        "sku": "SKU-KYOTO-OCT-BGD",
+        "stock": 12,
+        "is_active": true
+      },
+      {
+        "id": "kyoto-oct-ruthenium",
+        "color": "Ruthenium Charcoal",
+        "hex": "#3C3F42",
+        "color_tone": "neutral",
+        "position": 3,
+        "sku": "SKU-KYOTO-OCT-RUT",
+        "stock": 9,
+        "is_active": true
+      }
+    ]
+  },
+  {
+    "id": "geneva-faceted-rimless",
+    "name": "Geneva Faceted Pilot Rimless",
+    "brand": "Horlogerie Eyewear",
+    "catalogue_position": 42,
+    "is_featured": false,
+    "is_trending": false,
+    "description": "Luxury pilot rimless frame inspired by haute horlogerie finishing, showcasing diamond-faceted lens perimeters and screwless C-decor titanium temple hinges. Sizing 57-16-140mm.",
+    "shape": "rimless",
+    "material": "Titanium",
+    "gender": "men",
+    "price_paise": 2850000,
+    "image": "/models/glasses/previews/rimless.png",
+    "images": [
+      "/models/glasses/previews/rimless.png"
+    ],
+    "rating": 4.9,
+    "review_count": 142,
+    "frame_width_mm": 142,
+    "tags": [
+      "luxury",
+      "horlogerie",
+      "faceted",
+      "rimless"
+    ],
+    "is_active": true,
+    "lens_options": [
+      {
+        "id": "standard",
+        "name": "Standard clear",
+        "description": "Anti-scratch coated clear lenses",
+        "price_paise": 0
+      },
+      {
+        "id": "blue-light",
+        "name": "Blue light filtering",
+        "description": "Reduces digital eye strain",
+        "price_paise": 240000
+      },
+      {
+        "id": "photochromic",
+        "name": "Photochromic",
+        "description": "Darkens automatically in sunlight",
+        "price_paise": 432000
+      },
+      {
+        "id": "prescription",
+        "name": "Prescription-ready",
+        "description": "Single-vision, ground to your Rx",
+        "price_paise": 576000
+      }
+    ],
+    "variants": [
+      {
+        "id": "geneva-pilot-yellowgold",
+        "color": "Polished 18K Yellow Gold",
+        "hex": "#E5C158",
+        "color_tone": "warm",
+        "position": 1,
+        "sku": "SKU-GENEVA-PLT-YGD",
+        "stock": 8,
+        "is_active": true
+      },
+      {
+        "id": "geneva-pilot-whiteplatinum",
+        "color": "Mirror Platinum",
+        "hex": "#E5E7EB",
+        "color_tone": "cool",
+        "position": 2,
+        "sku": "SKU-GENEVA-PLT-WPL",
+        "stock": 11,
+        "is_active": true
+      },
+      {
+        "id": "geneva-pilot-champagne",
+        "color": "Dual-Tone Champagne",
+        "hex": "#D2B48C",
+        "color_tone": "warm",
+        "position": 3,
+        "sku": "SKU-GENEVA-PLT-CHP",
+        "stock": 9,
+        "is_active": true
+      }
+    ]
+  },
+  {
+    "id": "sienna-beveled-butterfly",
+    "name": "Sienna Beveled Butterfly Cat-Eye",
+    "brand": "Bellagio Luxury",
+    "catalogue_position": 43,
+    "is_featured": false,
+    "is_trending": false,
+    "description": "Sculptural Italian acetate butterfly silhouette with integrated golden T-temple inlays and beveled inner rims, optimizing cheekbone elevation. Proportioned 51-18-140mm.",
+    "shape": "cat-eye",
+    "material": "Mixed",
+    "gender": "women",
+    "price_paise": 1920000,
+    "image": "/models/glasses/previews/cat-eye.png",
+    "images": [
+      "/models/glasses/previews/cat-eye.png"
+    ],
+    "rating": 4.7,
+    "review_count": 126,
+    "frame_width_mm": 132,
+    "tags": [
+      "butterfly",
+      "italian",
+      "beveled",
+      "luxury"
+    ],
+    "is_active": true,
+    "lens_options": [
+      {
+        "id": "standard",
+        "name": "Standard clear",
+        "description": "Anti-scratch coated clear lenses",
+        "price_paise": 0
+      },
+      {
+        "id": "blue-light",
+        "name": "Blue light filtering",
+        "description": "Reduces digital eye strain",
+        "price_paise": 240000
+      },
+      {
+        "id": "photochromic",
+        "name": "Photochromic",
+        "description": "Darkens automatically in sunlight",
+        "price_paise": 432000
+      },
+      {
+        "id": "prescription",
+        "name": "Prescription-ready",
+        "description": "Single-vision, ground to your Rx",
+        "price_paise": 576000
+      }
+    ],
+    "variants": [
+      {
+        "id": "sienna-cat-darktortoise",
+        "color": "Rich Havana Tortoise",
+        "hex": "#6D4C3D",
+        "color_tone": "warm",
+        "position": 1,
+        "sku": "SKU-SIENNA-CAT-TOR",
+        "stock": 14,
+        "is_active": true
+      },
+      {
+        "id": "sienna-cat-crystalrose",
+        "color": "Translucent Dusty Rose",
+        "hex": "#D9A5B3",
+        "color_tone": "neutral",
+        "position": 2,
+        "sku": "SKU-SIENNA-CAT-ROS",
+        "stock": 16,
+        "is_active": true
+      },
+      {
+        "id": "sienna-cat-midnight",
+        "color": "Midnight Blue Acetate",
+        "hex": "#1B263B",
+        "color_tone": "cool",
+        "position": 3,
+        "sku": "SKU-SIENNA-CAT-MID",
+        "stock": 12,
+        "is_active": true
+      }
+    ]
+  },
+  {
+    "id": "oxford-oversized-deep-square",
+    "name": "Oxford Deep Square Balancer",
+    "brand": "Savile Row Eyewear",
+    "catalogue_position": 44,
+    "is_featured": false,
+    "is_trending": false,
+    "description": "Substantial deep-profile square frame designed specifically to provide horizontal harmony to oblong and larger facial dimensions. Crafted with 10mm paddle temples. Sizing 55-19-150mm.",
+    "shape": "square",
+    "material": "Acetate",
+    "gender": "men",
+    "price_paise": 1790000,
+    "image": "/models/glasses/previews/square.png",
+    "images": [
+      "/models/glasses/previews/square.png"
+    ],
+    "rating": 4.6,
+    "review_count": 94,
+    "frame_width_mm": 148,
+    "tags": [
+      "wide-fit",
+      "deep-square",
+      "architectural",
+      "bold"
+    ],
+    "is_active": true,
+    "lens_options": [
+      {
+        "id": "standard",
+        "name": "Standard clear",
+        "description": "Anti-scratch coated clear lenses",
+        "price_paise": 0
+      },
+      {
+        "id": "blue-light",
+        "name": "Blue light filtering",
+        "description": "Reduces digital eye strain",
+        "price_paise": 240000
+      },
+      {
+        "id": "photochromic",
+        "name": "Photochromic",
+        "description": "Darkens automatically in sunlight",
+        "price_paise": 432000
+      },
+      {
+        "id": "prescription",
+        "name": "Prescription-ready",
+        "description": "Single-vision, ground to your Rx",
+        "price_paise": 576000
+      }
+    ],
+    "variants": [
+      {
+        "id": "oxford-sq-tokyotortoise",
+        "color": "Tokyo Demi Tortoise",
+        "hex": "#8C5E32",
+        "color_tone": "warm",
+        "position": 1,
+        "sku": "SKU-OXFORD-SQ-TKY",
+        "stock": 15,
+        "is_active": true
+      },
+      {
+        "id": "oxford-sq-charcoal",
+        "color": "Smoked Charcoal Acetate",
+        "hex": "#383D3B",
+        "color_tone": "cool",
+        "position": 2,
+        "sku": "SKU-OXFORD-SQ-CHR",
+        "stock": 18,
+        "is_active": true
+      },
+      {
+        "id": "oxford-sq-espresso",
+        "color": "Espresso Dark Roast",
+        "hex": "#4A3728",
+        "color_tone": "warm",
+        "position": 3,
+        "sku": "SKU-OXFORD-SQ-ESP",
+        "stock": 14,
+        "is_active": true
+      }
+    ]
+  },
+  {
+    "id": "nordic-folded-steel-oval",
+    "name": "Nordic Folded Steel Oval",
+    "brand": "Fjord Minimal",
+    "catalogue_position": 45,
+    "is_featured": false,
+    "is_trending": false,
+    "description": "Crafted in Berlin from a single 0.5mm sheet of surgical stainless steel with a patented screwless snap hinge. Exceptionally resilient and ultra-light. Proportioned 48-20-142mm.",
+    "shape": "oval",
+    "material": "Metal",
+    "gender": "unisex",
+    "price_paise": 2100000,
+    "image": "/models/glasses/previews/oval.png",
+    "images": [
+      "/models/glasses/previews/oval.png"
+    ],
+    "rating": 4.8,
+    "review_count": 106,
+    "frame_width_mm": 130,
+    "tags": [
+      "minimalist",
+      "sheet-steel",
+      "berlin",
+      "screwless"
+    ],
+    "is_active": true,
+    "lens_options": [
+      {
+        "id": "standard",
+        "name": "Standard clear",
+        "description": "Anti-scratch coated clear lenses",
+        "price_paise": 0
+      },
+      {
+        "id": "blue-light",
+        "name": "Blue light filtering",
+        "description": "Reduces digital eye strain",
+        "price_paise": 240000
+      },
+      {
+        "id": "photochromic",
+        "name": "Photochromic",
+        "description": "Darkens automatically in sunlight",
+        "price_paise": 432000
+      },
+      {
+        "id": "prescription",
+        "name": "Prescription-ready",
+        "description": "Single-vision, ground to your Rx",
+        "price_paise": 576000
+      }
+    ],
+    "variants": [
+      {
+        "id": "nordic-oval-rawcopper",
+        "color": "Brushed Raw Copper",
+        "hex": "#B36B42",
+        "color_tone": "warm",
+        "position": 1,
+        "sku": "SKU-NORDIC-OV-COP",
+        "stock": 11,
+        "is_active": true
+      },
+      {
+        "id": "nordic-oval-graphite",
+        "color": "Matte Graphite Grey",
+        "hex": "#4F5D75",
+        "color_tone": "cool",
+        "position": 2,
+        "sku": "SKU-NORDIC-OV-GRP",
+        "stock": 15,
+        "is_active": true
+      },
+      {
+        "id": "nordic-oval-champagnegold",
+        "color": "Pale Champagne Gold",
+        "hex": "#DFD5A5",
+        "color_tone": "neutral",
+        "position": 3,
+        "sku": "SKU-NORDIC-OV-CHG",
+        "stock": 13,
+        "is_active": true
+      }
+    ]
+  },
+  {
+    "id": "iconica-slim-hex-wire",
+    "name": "Iconica Slim Hexagonal Wire",
+    "brand": "Iconica Heritage",
+    "catalogue_position": 46,
+    "is_featured": false,
+    "is_trending": true,
+    "description": "A modern re-interpretation of the iconic slim metal wire frame with clean hexagonal angles, slender tubular temples, and self-adjusting silicone nose pads. Sizing 51-21-145mm.",
+    "shape": "geometric",
+    "material": "Metal",
+    "gender": "unisex",
+    "price_paise": 1540000,
+    "image": "/models/glasses/previews/geometric.png",
+    "images": [
+      "/models/glasses/previews/geometric.png"
+    ],
+    "rating": 4.8,
+    "review_count": 230,
+    "frame_width_mm": 138,
+    "tags": [
+      "hexagonal",
+      "slim-wire",
+      "heritage",
+      "trending"
+    ],
+    "is_active": true,
+    "lens_options": [
+      {
+        "id": "standard",
+        "name": "Standard clear",
+        "description": "Anti-scratch coated clear lenses",
+        "price_paise": 0
+      },
+      {
+        "id": "blue-light",
+        "name": "Blue light filtering",
+        "description": "Reduces digital eye strain",
+        "price_paise": 240000
+      },
+      {
+        "id": "photochromic",
+        "name": "Photochromic",
+        "description": "Darkens automatically in sunlight",
+        "price_paise": 432000
+      },
+      {
+        "id": "prescription",
+        "name": "Prescription-ready",
+        "description": "Single-vision, ground to your Rx",
+        "price_paise": 576000
+      }
+    ],
+    "variants": [
+      {
+        "id": "iconica-hex-aristagold",
+        "color": "Classic Arista Gold",
+        "hex": "#D4AF37",
+        "color_tone": "warm",
+        "position": 1,
+        "sku": "SKU-ICONICA-HEX-GLD",
+        "stock": 24,
+        "is_active": true
+      },
+      {
+        "id": "iconica-hex-chromesilver",
+        "color": "High-Polish Chrome Silver",
+        "hex": "#E8ECEF",
+        "color_tone": "cool",
+        "position": 2,
+        "sku": "SKU-ICONICA-HEX-SLV",
+        "stock": 19,
+        "is_active": true
+      },
+      {
+        "id": "iconica-hex-blackout",
+        "color": "Blackout Matte Enamel",
+        "hex": "#1A1A1A",
+        "color_tone": "neutral",
+        "position": 3,
+        "sku": "SKU-ICONICA-HEX-BLK",
+        "stock": 21,
+        "is_active": true
+      }
+    ]
+  },
+  {
+    "id": "hampton-narrow-rectangle",
+    "name": "Hampton Tailored Rectangle",
+    "brand": "Montauk Optical",
+    "catalogue_position": 47,
+    "is_featured": false,
+    "is_trending": false,
+    "description": "Tailored slim-profile rectangular frame precision-engineered for petite and narrow facial widths. Features soft chamfered outer rims and featherweight acetate cores. Sizing 47-17-138mm.",
+    "shape": "rectangle",
+    "material": "Acetate",
+    "gender": "women",
+    "price_paise": 1480000,
+    "image": "/models/glasses/previews/rectangle.png",
+    "images": [
+      "/models/glasses/previews/rectangle.png"
+    ],
+    "rating": 4.7,
+    "review_count": 118,
+    "frame_width_mm": 124,
+    "tags": [
+      "petite",
+      "tailored",
+      "rectangle",
+      "comfortable"
+    ],
+    "is_active": true,
+    "lens_options": [
+      {
+        "id": "standard",
+        "name": "Standard clear",
+        "description": "Anti-scratch coated clear lenses",
+        "price_paise": 0
+      },
+      {
+        "id": "blue-light",
+        "name": "Blue light filtering",
+        "description": "Reduces digital eye strain",
+        "price_paise": 240000
+      },
+      {
+        "id": "photochromic",
+        "name": "Photochromic",
+        "description": "Darkens automatically in sunlight",
+        "price_paise": 432000
+      },
+      {
+        "id": "prescription",
+        "name": "Prescription-ready",
+        "description": "Single-vision, ground to your Rx",
+        "price_paise": 576000
+      }
+    ],
+    "variants": [
+      {
+        "id": "hampton-rect-sandstone",
+        "color": "Sandstone Crystal",
+        "hex": "#DDD3C4",
+        "color_tone": "neutral",
+        "position": 1,
+        "sku": "SKU-HAMPTON-REC-SND",
+        "stock": 16,
+        "is_active": true
+      },
+      {
+        "id": "hampton-rect-darkwalnut",
+        "color": "Dark Walnut Acetate",
+        "hex": "#5C4033",
+        "color_tone": "warm",
+        "position": 2,
+        "sku": "SKU-HAMPTON-REC-WLN",
+        "stock": 14,
+        "is_active": true
+      },
+      {
+        "id": "hampton-rect-sapphire",
+        "color": "Deep Ocean Sapphire",
+        "hex": "#1D3557",
+        "color_tone": "cool",
+        "position": 3,
+        "sku": "SKU-HAMPTON-REC-SPH",
+        "stock": 13,
+        "is_active": true
+      }
+    ]
+  },
+  {
+    "id": "monaco-grand-double-bridge",
+    "name": "Monaco Grand Double-Bridge Aviator",
+    "brand": "Riviera Classics",
+    "catalogue_position": 48,
+    "is_featured": false,
+    "is_trending": false,
+    "description": "Commanding double-bridge aviator handcrafted with acetate eye rims and reinforced stainless steel bridge and temples, featuring spring hinges for adaptable fit. Sizing 56-18-145mm.",
+    "shape": "aviator",
+    "material": "Mixed",
+    "gender": "men",
+    "price_paise": 2350000,
+    "image": "/models/glasses/previews/aviator.png",
+    "images": [
+      "/models/glasses/previews/aviator.png"
+    ],
+    "rating": 4.8,
+    "review_count": 156,
+    "frame_width_mm": 146,
+    "tags": [
+      "double-bridge",
+      "grand-aviator",
+      "riviera",
+      "commanding"
+    ],
+    "is_active": true,
+    "lens_options": [
+      {
+        "id": "standard",
+        "name": "Standard clear",
+        "description": "Anti-scratch coated clear lenses",
+        "price_paise": 0
+      },
+      {
+        "id": "blue-light",
+        "name": "Blue light filtering",
+        "description": "Reduces digital eye strain",
+        "price_paise": 240000
+      },
+      {
+        "id": "photochromic",
+        "name": "Photochromic",
+        "description": "Darkens automatically in sunlight",
+        "price_paise": 432000
+      },
+      {
+        "id": "prescription",
+        "name": "Prescription-ready",
+        "description": "Single-vision, ground to your Rx",
+        "price_paise": 576000
+      }
+    ],
+    "variants": [
+      {
+        "id": "monaco-aviator-havana",
+        "color": "Golden Havana & Brass",
+        "hex": "#7D4E2D",
+        "color_tone": "warm",
+        "position": 1,
+        "sku": "SKU-MONACO-AV-HAV",
+        "stock": 15,
+        "is_active": true
+      },
+      {
+        "id": "monaco-aviator-onyx",
+        "color": "Onyx Gloss & Silver",
+        "hex": "#181818",
+        "color_tone": "cool",
+        "position": 2,
+        "sku": "SKU-MONACO-AV-ONX",
+        "stock": 18,
+        "is_active": true
+      },
+      {
+        "id": "monaco-aviator-cognac",
+        "color": "Cognac Tortoise & Rose Gold",
+        "hex": "#9E5A38",
+        "color_tone": "warm",
+        "position": 3,
+        "sku": "SKU-MONACO-AV-COG",
+        "stock": 12,
+        "is_active": true
+      }
+    ]
+  }
+]

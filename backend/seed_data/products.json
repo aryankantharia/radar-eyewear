@@ -1,0 +1,2630 @@
+[
+  {
+    "id": "harper-round",
+    "name": "Harper Round",
+    "brand": "Ridgeline",
+    "shape": "round",
+    "material": "acetate",
+    "gender": "unisex",
+    "price_paise": 1420800,
+    "frame_width_mm": 132,
+    "description": "Harper Round is a acetate round frame designed for everyday wear, balancing comfort with a distinct silhouette.",
+    "image": "/models/glasses/previews/round.png",
+    "images": [
+      "/models/glasses/previews/round.png"
+    ],
+    "rating": 4.7,
+    "review_count": 214,
+    "tags": [
+      "classic",
+      "everyday"
+    ],
+    "is_active": true,
+    "is_featured": true,
+    "is_trending": false,
+    "lens_options": [
+      {
+        "id": "standard",
+        "name": "Standard clear",
+        "description": "Anti-scratch coated clear lenses",
+        "pricePaise": 0
+      },
+      {
+        "id": "blue-light",
+        "name": "Blue light filtering",
+        "description": "Reduces digital eye strain",
+        "pricePaise": 240000
+      },
+      {
+        "id": "photochromic",
+        "name": "Photochromic",
+        "description": "Darkens automatically in sunlight",
+        "pricePaise": 432000
+      },
+      {
+        "id": "prescription",
+        "name": "Prescription-ready",
+        "description": "Single-vision, ground to your Rx",
+        "pricePaise": 576000
+      }
+    ],
+    "variants": [
+      {
+        "id": "harper-round-tortoise",
+        "color": "Tortoise",
+        "hex": "#8A5A2B",
+        "color_tone": "warm",
+        "position": 0,
+        "sku": "RADAR-001-01",
+        "stock": 20,
+        "is_active": true
+      },
+      {
+        "id": "harper-round-black",
+        "color": "Jet Black",
+        "hex": "#1C1917",
+        "color_tone": "cool",
+        "position": 1,
+        "sku": "RADAR-001-02",
+        "stock": 20,
+        "is_active": true
+      },
+      {
+        "id": "harper-round-crystal",
+        "color": "Crystal Clear",
+        "hex": "#E6E1D6",
+        "color_tone": "neutral",
+        "position": 2,
+        "sku": "RADAR-001-03",
+        "stock": 20,
+        "is_active": true
+      }
+    ],
+    "catalogue_position": 0
+  },
+  {
+    "id": "nell-round-petite",
+    "name": "Nell Round Petite",
+    "brand": "Ridgeline",
+    "shape": "round",
+    "material": "acetate",
+    "gender": "women",
+    "price_paise": 1228800,
+    "frame_width_mm": 122,
+    "description": "Nell Round Petite is a acetate round frame designed for everyday wear, balancing comfort with a distinct silhouette.",
+    "image": "/models/glasses/previews/round.png",
+    "images": [
+      "/models/glasses/previews/round.png"
+    ],
+    "rating": 4.5,
+    "review_count": 98,
+    "tags": [
+      "petite"
+    ],
+    "is_active": true,
+    "is_featured": false,
+    "is_trending": false,
+    "lens_options": [
+      {
+        "id": "standard",
+        "name": "Standard clear",
+        "description": "Anti-scratch coated clear lenses",
+        "pricePaise": 0
+      },
+      {
+        "id": "blue-light",
+        "name": "Blue light filtering",
+        "description": "Reduces digital eye strain",
+        "pricePaise": 240000
+      },
+      {
+        "id": "photochromic",
+        "name": "Photochromic",
+        "description": "Darkens automatically in sunlight",
+        "pricePaise": 432000
+      },
+      {
+        "id": "prescription",
+        "name": "Prescription-ready",
+        "description": "Single-vision, ground to your Rx",
+        "pricePaise": 576000
+      }
+    ],
+    "variants": [
+      {
+        "id": "nell-round-petite-tortoise",
+        "color": "Tortoise",
+        "hex": "#8A5A2B",
+        "color_tone": "warm",
+        "position": 0,
+        "sku": "RADAR-002-01",
+        "stock": 20,
+        "is_active": true
+      },
+      {
+        "id": "nell-round-petite-black",
+        "color": "Jet Black",
+        "hex": "#1C1917",
+        "color_tone": "cool",
+        "position": 1,
+        "sku": "RADAR-002-02",
+        "stock": 20,
+        "is_active": true
+      },
+      {
+        "id": "nell-round-petite-crystal",
+        "color": "Crystal Clear",
+        "hex": "#E6E1D6",
+        "color_tone": "neutral",
+        "position": 2,
+        "sku": "RADAR-002-03",
+        "stock": 20,
+        "is_active": true
+      }
+    ],
+    "catalogue_position": 1
+  },
+  {
+    "id": "foster-round-bold",
+    "name": "Foster Round Bold",
+    "brand": "Cove & Co",
+    "shape": "round",
+    "material": "mixed",
+    "gender": "men",
+    "price_paise": 1584000,
+    "frame_width_mm": 140,
+    "description": "Foster Round Bold is a mixed round frame designed for everyday wear, balancing comfort with a distinct silhouette.",
+    "image": "/models/glasses/previews/round.png",
+    "images": [
+      "/models/glasses/previews/round.png"
+    ],
+    "rating": 4.6,
+    "review_count": 121,
+    "tags": [
+      "bold"
+    ],
+    "is_active": true,
+    "is_featured": false,
+    "is_trending": false,
+    "lens_options": [
+      {
+        "id": "standard",
+        "name": "Standard clear",
+        "description": "Anti-scratch coated clear lenses",
+        "pricePaise": 0
+      },
+      {
+        "id": "blue-light",
+        "name": "Blue light filtering",
+        "description": "Reduces digital eye strain",
+        "pricePaise": 240000
+      },
+      {
+        "id": "photochromic",
+        "name": "Photochromic",
+        "description": "Darkens automatically in sunlight",
+        "pricePaise": 432000
+      },
+      {
+        "id": "prescription",
+        "name": "Prescription-ready",
+        "description": "Single-vision, ground to your Rx",
+        "pricePaise": 576000
+      }
+    ],
+    "variants": [
+      {
+        "id": "foster-round-bold-tortoise",
+        "color": "Tortoise",
+        "hex": "#8A5A2B",
+        "color_tone": "warm",
+        "position": 0,
+        "sku": "RADAR-003-01",
+        "stock": 20,
+        "is_active": true
+      },
+      {
+        "id": "foster-round-bold-black",
+        "color": "Jet Black",
+        "hex": "#1C1917",
+        "color_tone": "cool",
+        "position": 1,
+        "sku": "RADAR-003-02",
+        "stock": 20,
+        "is_active": true
+      },
+      {
+        "id": "foster-round-bold-olive",
+        "color": "Olive",
+        "hex": "#5C6B47",
+        "color_tone": "warm",
+        "position": 2,
+        "sku": "RADAR-003-03",
+        "stock": 20,
+        "is_active": true
+      }
+    ],
+    "catalogue_position": 2
+  },
+  {
+    "id": "sable-round-wire",
+    "name": "Sable Round Wire",
+    "brand": "Cove & Co",
+    "shape": "round",
+    "material": "metal",
+    "gender": "unisex",
+    "price_paise": 1132800,
+    "frame_width_mm": 130,
+    "description": "Sable Round Wire is a metal round frame designed for everyday wear, balancing comfort with a distinct silhouette.",
+    "image": "/models/glasses/previews/round.png",
+    "images": [
+      "/models/glasses/previews/round.png"
+    ],
+    "rating": 4.4,
+    "review_count": 76,
+    "tags": [
+      "lightweight"
+    ],
+    "is_active": true,
+    "is_featured": false,
+    "is_trending": true,
+    "lens_options": [
+      {
+        "id": "standard",
+        "name": "Standard clear",
+        "description": "Anti-scratch coated clear lenses",
+        "pricePaise": 0
+      },
+      {
+        "id": "blue-light",
+        "name": "Blue light filtering",
+        "description": "Reduces digital eye strain",
+        "pricePaise": 240000
+      },
+      {
+        "id": "photochromic",
+        "name": "Photochromic",
+        "description": "Darkens automatically in sunlight",
+        "pricePaise": 432000
+      },
+      {
+        "id": "prescription",
+        "name": "Prescription-ready",
+        "description": "Single-vision, ground to your Rx",
+        "pricePaise": 576000
+      }
+    ],
+    "variants": [
+      {
+        "id": "sable-round-wire-gold",
+        "color": "Polished Gold",
+        "hex": "#C9A24B",
+        "color_tone": "warm",
+        "position": 0,
+        "sku": "RADAR-004-01",
+        "stock": 20,
+        "is_active": true
+      },
+      {
+        "id": "sable-round-wire-silver",
+        "color": "Brushed Silver",
+        "hex": "#B9C0C6",
+        "color_tone": "cool",
+        "position": 1,
+        "sku": "RADAR-004-02",
+        "stock": 20,
+        "is_active": true
+      },
+      {
+        "id": "sable-round-wire-rosegold",
+        "color": "Rose Gold",
+        "hex": "#C99C88",
+        "color_tone": "neutral",
+        "position": 2,
+        "sku": "RADAR-004-03",
+        "stock": 20,
+        "is_active": true
+      }
+    ],
+    "catalogue_position": 3
+  },
+  {
+    "id": "nolan-square",
+    "name": "Nolan Square",
+    "brand": "Ridgeline",
+    "shape": "square",
+    "material": "acetate",
+    "gender": "unisex",
+    "price_paise": 1459200,
+    "frame_width_mm": 138,
+    "description": "Nolan Square is a acetate square frame designed for everyday wear, balancing comfort with a distinct silhouette.",
+    "image": "/models/glasses/previews/square.png",
+    "images": [
+      "/models/glasses/previews/square.png"
+    ],
+    "rating": 4.8,
+    "review_count": 302,
+    "tags": [
+      "bold",
+      "statement"
+    ],
+    "is_active": true,
+    "is_featured": false,
+    "is_trending": true,
+    "lens_options": [
+      {
+        "id": "standard",
+        "name": "Standard clear",
+        "description": "Anti-scratch coated clear lenses",
+        "pricePaise": 0
+      },
+      {
+        "id": "blue-light",
+        "name": "Blue light filtering",
+        "description": "Reduces digital eye strain",
+        "pricePaise": 240000
+      },
+      {
+        "id": "photochromic",
+        "name": "Photochromic",
+        "description": "Darkens automatically in sunlight",
+        "pricePaise": 432000
+      },
+      {
+        "id": "prescription",
+        "name": "Prescription-ready",
+        "description": "Single-vision, ground to your Rx",
+        "pricePaise": 576000
+      }
+    ],
+    "variants": [
+      {
+        "id": "nolan-square-tortoise",
+        "color": "Tortoise",
+        "hex": "#8A5A2B",
+        "color_tone": "warm",
+        "position": 0,
+        "sku": "RADAR-005-01",
+        "stock": 20,
+        "is_active": true
+      },
+      {
+        "id": "nolan-square-black",
+        "color": "Jet Black",
+        "hex": "#1C1917",
+        "color_tone": "cool",
+        "position": 1,
+        "sku": "RADAR-005-02",
+        "stock": 20,
+        "is_active": true
+      },
+      {
+        "id": "nolan-square-crystal",
+        "color": "Crystal Clear",
+        "hex": "#E6E1D6",
+        "color_tone": "neutral",
+        "position": 2,
+        "sku": "RADAR-005-03",
+        "stock": 20,
+        "is_active": true
+      }
+    ],
+    "catalogue_position": 4
+  },
+  {
+    "id": "vale-square-petite",
+    "name": "Vale Square Petite",
+    "brand": "Ridgeline",
+    "shape": "square",
+    "material": "acetate",
+    "gender": "women",
+    "price_paise": 1267200,
+    "frame_width_mm": 124,
+    "description": "Vale Square Petite is a acetate square frame designed for everyday wear, balancing comfort with a distinct silhouette.",
+    "image": "/models/glasses/previews/square.png",
+    "images": [
+      "/models/glasses/previews/square.png"
+    ],
+    "rating": 4.5,
+    "review_count": 87,
+    "tags": [
+      "petite"
+    ],
+    "is_active": true,
+    "is_featured": false,
+    "is_trending": false,
+    "lens_options": [
+      {
+        "id": "standard",
+        "name": "Standard clear",
+        "description": "Anti-scratch coated clear lenses",
+        "pricePaise": 0
+      },
+      {
+        "id": "blue-light",
+        "name": "Blue light filtering",
+        "description": "Reduces digital eye strain",
+        "pricePaise": 240000
+      },
+      {
+        "id": "photochromic",
+        "name": "Photochromic",
+        "description": "Darkens automatically in sunlight",
+        "pricePaise": 432000
+      },
+      {
+        "id": "prescription",
+        "name": "Prescription-ready",
+        "description": "Single-vision, ground to your Rx",
+        "pricePaise": 576000
+      }
+    ],
+    "variants": [
+      {
+        "id": "vale-square-petite-tortoise",
+        "color": "Tortoise",
+        "hex": "#8A5A2B",
+        "color_tone": "warm",
+        "position": 0,
+        "sku": "RADAR-006-01",
+        "stock": 20,
+        "is_active": true
+      },
+      {
+        "id": "vale-square-petite-black",
+        "color": "Jet Black",
+        "hex": "#1C1917",
+        "color_tone": "cool",
+        "position": 1,
+        "sku": "RADAR-006-02",
+        "stock": 20,
+        "is_active": true
+      },
+      {
+        "id": "vale-square-petite-crystal",
+        "color": "Crystal Clear",
+        "hex": "#E6E1D6",
+        "color_tone": "neutral",
+        "position": 2,
+        "sku": "RADAR-006-03",
+        "stock": 20,
+        "is_active": true
+      }
+    ],
+    "catalogue_position": 5
+  },
+  {
+    "id": "rook-bold-square",
+    "name": "Rook Bold Square",
+    "brand": "Cove & Co",
+    "shape": "square",
+    "material": "mixed",
+    "gender": "men",
+    "price_paise": 1651200,
+    "frame_width_mm": 144,
+    "description": "Rook Bold Square is a mixed square frame designed for everyday wear, balancing comfort with a distinct silhouette.",
+    "image": "/models/glasses/previews/square.png",
+    "images": [
+      "/models/glasses/previews/square.png"
+    ],
+    "rating": 4.6,
+    "review_count": 143,
+    "tags": [
+      "bold"
+    ],
+    "is_active": true,
+    "is_featured": false,
+    "is_trending": false,
+    "lens_options": [
+      {
+        "id": "standard",
+        "name": "Standard clear",
+        "description": "Anti-scratch coated clear lenses",
+        "pricePaise": 0
+      },
+      {
+        "id": "blue-light",
+        "name": "Blue light filtering",
+        "description": "Reduces digital eye strain",
+        "pricePaise": 240000
+      },
+      {
+        "id": "photochromic",
+        "name": "Photochromic",
+        "description": "Darkens automatically in sunlight",
+        "pricePaise": 432000
+      },
+      {
+        "id": "prescription",
+        "name": "Prescription-ready",
+        "description": "Single-vision, ground to your Rx",
+        "pricePaise": 576000
+      }
+    ],
+    "variants": [
+      {
+        "id": "rook-bold-square-tortoise",
+        "color": "Tortoise",
+        "hex": "#8A5A2B",
+        "color_tone": "warm",
+        "position": 0,
+        "sku": "RADAR-007-01",
+        "stock": 20,
+        "is_active": true
+      },
+      {
+        "id": "rook-bold-square-black",
+        "color": "Jet Black",
+        "hex": "#1C1917",
+        "color_tone": "cool",
+        "position": 1,
+        "sku": "RADAR-007-02",
+        "stock": 20,
+        "is_active": true
+      },
+      {
+        "id": "rook-bold-square-olive",
+        "color": "Olive",
+        "hex": "#5C6B47",
+        "color_tone": "warm",
+        "position": 2,
+        "sku": "RADAR-007-03",
+        "stock": 20,
+        "is_active": true
+      }
+    ],
+    "catalogue_position": 6
+  },
+  {
+    "id": "dax-square-steel",
+    "name": "Dax Square Steel",
+    "brand": "Cove & Co",
+    "shape": "square",
+    "material": "metal",
+    "gender": "men",
+    "price_paise": 1324800,
+    "frame_width_mm": 136,
+    "description": "Dax Square Steel is a metal square frame designed for everyday wear, balancing comfort with a distinct silhouette.",
+    "image": "/models/glasses/previews/square.png",
+    "images": [
+      "/models/glasses/previews/square.png"
+    ],
+    "rating": 4.3,
+    "review_count": 64,
+    "tags": [
+      "minimal"
+    ],
+    "is_active": true,
+    "is_featured": false,
+    "is_trending": false,
+    "lens_options": [
+      {
+        "id": "standard",
+        "name": "Standard clear",
+        "description": "Anti-scratch coated clear lenses",
+        "pricePaise": 0
+      },
+      {
+        "id": "blue-light",
+        "name": "Blue light filtering",
+        "description": "Reduces digital eye strain",
+        "pricePaise": 240000
+      },
+      {
+        "id": "photochromic",
+        "name": "Photochromic",
+        "description": "Darkens automatically in sunlight",
+        "pricePaise": 432000
+      },
+      {
+        "id": "prescription",
+        "name": "Prescription-ready",
+        "description": "Single-vision, ground to your Rx",
+        "pricePaise": 576000
+      }
+    ],
+    "variants": [
+      {
+        "id": "dax-square-steel-gold",
+        "color": "Polished Gold",
+        "hex": "#C9A24B",
+        "color_tone": "warm",
+        "position": 0,
+        "sku": "RADAR-008-01",
+        "stock": 20,
+        "is_active": true
+      },
+      {
+        "id": "dax-square-steel-silver",
+        "color": "Brushed Silver",
+        "hex": "#B9C0C6",
+        "color_tone": "cool",
+        "position": 1,
+        "sku": "RADAR-008-02",
+        "stock": 20,
+        "is_active": true
+      },
+      {
+        "id": "dax-square-steel-rosegold",
+        "color": "Rose Gold",
+        "hex": "#C99C88",
+        "color_tone": "neutral",
+        "position": 2,
+        "sku": "RADAR-008-03",
+        "stock": 20,
+        "is_active": true
+      }
+    ],
+    "catalogue_position": 7
+  },
+  {
+    "id": "sutton-rectangle",
+    "name": "Sutton Rectangle",
+    "brand": "Ridgeline",
+    "shape": "rectangle",
+    "material": "acetate",
+    "gender": "unisex",
+    "price_paise": 1392000,
+    "frame_width_mm": 136,
+    "description": "Sutton Rectangle is a acetate rectangle frame designed for everyday wear, balancing comfort with a distinct silhouette.",
+    "image": "/models/glasses/previews/rectangle.png",
+    "images": [
+      "/models/glasses/previews/rectangle.png"
+    ],
+    "rating": 4.6,
+    "review_count": 189,
+    "tags": [
+      "office",
+      "classic"
+    ],
+    "is_active": true,
+    "is_featured": true,
+    "is_trending": false,
+    "lens_options": [
+      {
+        "id": "standard",
+        "name": "Standard clear",
+        "description": "Anti-scratch coated clear lenses",
+        "pricePaise": 0
+      },
+      {
+        "id": "blue-light",
+        "name": "Blue light filtering",
+        "description": "Reduces digital eye strain",
+        "pricePaise": 240000
+      },
+      {
+        "id": "photochromic",
+        "name": "Photochromic",
+        "description": "Darkens automatically in sunlight",
+        "pricePaise": 432000
+      },
+      {
+        "id": "prescription",
+        "name": "Prescription-ready",
+        "description": "Single-vision, ground to your Rx",
+        "pricePaise": 576000
+      }
+    ],
+    "variants": [
+      {
+        "id": "sutton-rectangle-tortoise",
+        "color": "Tortoise",
+        "hex": "#8A5A2B",
+        "color_tone": "warm",
+        "position": 0,
+        "sku": "RADAR-009-01",
+        "stock": 20,
+        "is_active": true
+      },
+      {
+        "id": "sutton-rectangle-black",
+        "color": "Jet Black",
+        "hex": "#1C1917",
+        "color_tone": "cool",
+        "position": 1,
+        "sku": "RADAR-009-02",
+        "stock": 20,
+        "is_active": true
+      },
+      {
+        "id": "sutton-rectangle-crystal",
+        "color": "Crystal Clear",
+        "hex": "#E6E1D6",
+        "color_tone": "neutral",
+        "position": 2,
+        "sku": "RADAR-009-03",
+        "stock": 20,
+        "is_active": true
+      }
+    ],
+    "catalogue_position": 8
+  },
+  {
+    "id": "marlow-rectangle-slim",
+    "name": "Marlow Rectangle Slim",
+    "brand": "Ridgeline",
+    "shape": "rectangle",
+    "material": "titanium",
+    "gender": "unisex",
+    "price_paise": 1804800,
+    "frame_width_mm": 128,
+    "description": "Marlow Rectangle Slim is a titanium rectangle frame designed for everyday wear, balancing comfort with a distinct silhouette.",
+    "image": "/models/glasses/previews/rectangle.png",
+    "images": [
+      "/models/glasses/previews/rectangle.png"
+    ],
+    "rating": 4.7,
+    "review_count": 132,
+    "tags": [
+      "lightweight"
+    ],
+    "is_active": true,
+    "is_featured": false,
+    "is_trending": false,
+    "lens_options": [
+      {
+        "id": "standard",
+        "name": "Standard clear",
+        "description": "Anti-scratch coated clear lenses",
+        "pricePaise": 0
+      },
+      {
+        "id": "blue-light",
+        "name": "Blue light filtering",
+        "description": "Reduces digital eye strain",
+        "pricePaise": 240000
+      },
+      {
+        "id": "photochromic",
+        "name": "Photochromic",
+        "description": "Darkens automatically in sunlight",
+        "pricePaise": 432000
+      },
+      {
+        "id": "prescription",
+        "name": "Prescription-ready",
+        "description": "Single-vision, ground to your Rx",
+        "pricePaise": 576000
+      }
+    ],
+    "variants": [
+      {
+        "id": "marlow-rectangle-slim-gunmetal",
+        "color": "Gunmetal",
+        "hex": "#4B4E52",
+        "color_tone": "cool",
+        "position": 0,
+        "sku": "RADAR-010-01",
+        "stock": 20,
+        "is_active": true
+      },
+      {
+        "id": "marlow-rectangle-slim-champagne",
+        "color": "Champagne",
+        "hex": "#D8C6A1",
+        "color_tone": "warm",
+        "position": 1,
+        "sku": "RADAR-010-02",
+        "stock": 20,
+        "is_active": true
+      },
+      {
+        "id": "marlow-rectangle-slim-graphite",
+        "color": "Graphite",
+        "hex": "#75726C",
+        "color_tone": "neutral",
+        "position": 2,
+        "sku": "RADAR-010-03",
+        "stock": 20,
+        "is_active": true
+      }
+    ],
+    "catalogue_position": 9
+  },
+  {
+    "id": "costa-rectangle-bold",
+    "name": "Costa Rectangle Bold",
+    "brand": "Cove & Co",
+    "shape": "rectangle",
+    "material": "acetate",
+    "gender": "men",
+    "price_paise": 1516800,
+    "frame_width_mm": 142,
+    "description": "Costa Rectangle Bold is a acetate rectangle frame designed for everyday wear, balancing comfort with a distinct silhouette.",
+    "image": "/models/glasses/previews/rectangle.png",
+    "images": [
+      "/models/glasses/previews/rectangle.png"
+    ],
+    "rating": 4.4,
+    "review_count": 58,
+    "tags": [
+      "bold"
+    ],
+    "is_active": true,
+    "is_featured": false,
+    "is_trending": false,
+    "lens_options": [
+      {
+        "id": "standard",
+        "name": "Standard clear",
+        "description": "Anti-scratch coated clear lenses",
+        "pricePaise": 0
+      },
+      {
+        "id": "blue-light",
+        "name": "Blue light filtering",
+        "description": "Reduces digital eye strain",
+        "pricePaise": 240000
+      },
+      {
+        "id": "photochromic",
+        "name": "Photochromic",
+        "description": "Darkens automatically in sunlight",
+        "pricePaise": 432000
+      },
+      {
+        "id": "prescription",
+        "name": "Prescription-ready",
+        "description": "Single-vision, ground to your Rx",
+        "pricePaise": 576000
+      }
+    ],
+    "variants": [
+      {
+        "id": "costa-rectangle-bold-tortoise",
+        "color": "Tortoise",
+        "hex": "#8A5A2B",
+        "color_tone": "warm",
+        "position": 0,
+        "sku": "RADAR-011-01",
+        "stock": 20,
+        "is_active": true
+      },
+      {
+        "id": "costa-rectangle-bold-black",
+        "color": "Jet Black",
+        "hex": "#1C1917",
+        "color_tone": "cool",
+        "position": 1,
+        "sku": "RADAR-011-02",
+        "stock": 20,
+        "is_active": true
+      },
+      {
+        "id": "costa-rectangle-bold-crystal",
+        "color": "Crystal Clear",
+        "hex": "#E6E1D6",
+        "color_tone": "neutral",
+        "position": 2,
+        "sku": "RADAR-011-03",
+        "stock": 20,
+        "is_active": true
+      }
+    ],
+    "catalogue_position": 10
+  },
+  {
+    "id": "wren-rectangle-petite",
+    "name": "Wren Rectangle Petite",
+    "brand": "Ridgeline",
+    "shape": "rectangle",
+    "material": "acetate",
+    "gender": "women",
+    "price_paise": 1228800,
+    "frame_width_mm": 120,
+    "description": "Wren Rectangle Petite is a acetate rectangle frame designed for everyday wear, balancing comfort with a distinct silhouette.",
+    "image": "/models/glasses/previews/rectangle.png",
+    "images": [
+      "/models/glasses/previews/rectangle.png"
+    ],
+    "rating": 4.5,
+    "review_count": 91,
+    "tags": [
+      "petite"
+    ],
+    "is_active": true,
+    "is_featured": false,
+    "is_trending": false,
+    "lens_options": [
+      {
+        "id": "standard",
+        "name": "Standard clear",
+        "description": "Anti-scratch coated clear lenses",
+        "pricePaise": 0
+      },
+      {
+        "id": "blue-light",
+        "name": "Blue light filtering",
+        "description": "Reduces digital eye strain",
+        "pricePaise": 240000
+      },
+      {
+        "id": "photochromic",
+        "name": "Photochromic",
+        "description": "Darkens automatically in sunlight",
+        "pricePaise": 432000
+      },
+      {
+        "id": "prescription",
+        "name": "Prescription-ready",
+        "description": "Single-vision, ground to your Rx",
+        "pricePaise": 576000
+      }
+    ],
+    "variants": [
+      {
+        "id": "wren-rectangle-petite-tortoise",
+        "color": "Tortoise",
+        "hex": "#8A5A2B",
+        "color_tone": "warm",
+        "position": 0,
+        "sku": "RADAR-012-01",
+        "stock": 20,
+        "is_active": true
+      },
+      {
+        "id": "wren-rectangle-petite-black",
+        "color": "Jet Black",
+        "hex": "#1C1917",
+        "color_tone": "cool",
+        "position": 1,
+        "sku": "RADAR-012-02",
+        "stock": 20,
+        "is_active": true
+      },
+      {
+        "id": "wren-rectangle-petite-crystal",
+        "color": "Crystal Clear",
+        "hex": "#E6E1D6",
+        "color_tone": "neutral",
+        "position": 2,
+        "sku": "RADAR-012-03",
+        "stock": 20,
+        "is_active": true
+      }
+    ],
+    "catalogue_position": 11
+  },
+  {
+    "id": "ivy-cat-eye",
+    "name": "Ivy Cat-Eye",
+    "brand": "Ridgeline",
+    "shape": "cat-eye",
+    "material": "acetate",
+    "gender": "women",
+    "price_paise": 1420800,
+    "frame_width_mm": 126,
+    "description": "Ivy Cat-Eye is a acetate cat eye frame designed for everyday wear, balancing comfort with a distinct silhouette.",
+    "image": "/models/glasses/previews/cat-eye.png",
+    "images": [
+      "/models/glasses/previews/cat-eye.png"
+    ],
+    "rating": 4.8,
+    "review_count": 256,
+    "tags": [
+      "feminine",
+      "statement"
+    ],
+    "is_active": true,
+    "is_featured": true,
+    "is_trending": false,
+    "lens_options": [
+      {
+        "id": "standard",
+        "name": "Standard clear",
+        "description": "Anti-scratch coated clear lenses",
+        "pricePaise": 0
+      },
+      {
+        "id": "blue-light",
+        "name": "Blue light filtering",
+        "description": "Reduces digital eye strain",
+        "pricePaise": 240000
+      },
+      {
+        "id": "photochromic",
+        "name": "Photochromic",
+        "description": "Darkens automatically in sunlight",
+        "pricePaise": 432000
+      },
+      {
+        "id": "prescription",
+        "name": "Prescription-ready",
+        "description": "Single-vision, ground to your Rx",
+        "pricePaise": 576000
+      }
+    ],
+    "variants": [
+      {
+        "id": "ivy-cat-eye-tortoise",
+        "color": "Tortoise",
+        "hex": "#8A5A2B",
+        "color_tone": "warm",
+        "position": 0,
+        "sku": "RADAR-013-01",
+        "stock": 20,
+        "is_active": true
+      },
+      {
+        "id": "ivy-cat-eye-black",
+        "color": "Jet Black",
+        "hex": "#1C1917",
+        "color_tone": "cool",
+        "position": 1,
+        "sku": "RADAR-013-02",
+        "stock": 20,
+        "is_active": true
+      },
+      {
+        "id": "ivy-cat-eye-crystal",
+        "color": "Crystal Clear",
+        "hex": "#E6E1D6",
+        "color_tone": "neutral",
+        "position": 2,
+        "sku": "RADAR-013-03",
+        "stock": 20,
+        "is_active": true
+      }
+    ],
+    "catalogue_position": 12
+  },
+  {
+    "id": "reeve-cat-eye-sharp",
+    "name": "Reeve Cat-Eye Sharp",
+    "brand": "Cove & Co",
+    "shape": "cat-eye",
+    "material": "acetate",
+    "gender": "women",
+    "price_paise": 1555200,
+    "frame_width_mm": 130,
+    "description": "Reeve Cat-Eye Sharp is a acetate cat eye frame designed for everyday wear, balancing comfort with a distinct silhouette.",
+    "image": "/models/glasses/previews/cat-eye.png",
+    "images": [
+      "/models/glasses/previews/cat-eye.png"
+    ],
+    "rating": 4.6,
+    "review_count": 112,
+    "tags": [
+      "bold"
+    ],
+    "is_active": true,
+    "is_featured": false,
+    "is_trending": false,
+    "lens_options": [
+      {
+        "id": "standard",
+        "name": "Standard clear",
+        "description": "Anti-scratch coated clear lenses",
+        "pricePaise": 0
+      },
+      {
+        "id": "blue-light",
+        "name": "Blue light filtering",
+        "description": "Reduces digital eye strain",
+        "pricePaise": 240000
+      },
+      {
+        "id": "photochromic",
+        "name": "Photochromic",
+        "description": "Darkens automatically in sunlight",
+        "pricePaise": 432000
+      },
+      {
+        "id": "prescription",
+        "name": "Prescription-ready",
+        "description": "Single-vision, ground to your Rx",
+        "pricePaise": 576000
+      }
+    ],
+    "variants": [
+      {
+        "id": "reeve-cat-eye-sharp-tortoise",
+        "color": "Tortoise",
+        "hex": "#8A5A2B",
+        "color_tone": "warm",
+        "position": 0,
+        "sku": "RADAR-014-01",
+        "stock": 20,
+        "is_active": true
+      },
+      {
+        "id": "reeve-cat-eye-sharp-black",
+        "color": "Jet Black",
+        "hex": "#1C1917",
+        "color_tone": "cool",
+        "position": 1,
+        "sku": "RADAR-014-02",
+        "stock": 20,
+        "is_active": true
+      },
+      {
+        "id": "reeve-cat-eye-sharp-crystal",
+        "color": "Crystal Clear",
+        "hex": "#E6E1D6",
+        "color_tone": "neutral",
+        "position": 2,
+        "sku": "RADAR-014-03",
+        "stock": 20,
+        "is_active": true
+      }
+    ],
+    "catalogue_position": 13
+  },
+  {
+    "id": "briar-cat-eye-petite",
+    "name": "Briar Cat-Eye Petite",
+    "brand": "Ridgeline",
+    "shape": "cat-eye",
+    "material": "acetate",
+    "gender": "women",
+    "price_paise": 1286400,
+    "frame_width_mm": 118,
+    "description": "Briar Cat-Eye Petite is a acetate cat eye frame designed for everyday wear, balancing comfort with a distinct silhouette.",
+    "image": "/models/glasses/previews/cat-eye.png",
+    "images": [
+      "/models/glasses/previews/cat-eye.png"
+    ],
+    "rating": 4.5,
+    "review_count": 74,
+    "tags": [
+      "petite"
+    ],
+    "is_active": true,
+    "is_featured": false,
+    "is_trending": false,
+    "lens_options": [
+      {
+        "id": "standard",
+        "name": "Standard clear",
+        "description": "Anti-scratch coated clear lenses",
+        "pricePaise": 0
+      },
+      {
+        "id": "blue-light",
+        "name": "Blue light filtering",
+        "description": "Reduces digital eye strain",
+        "pricePaise": 240000
+      },
+      {
+        "id": "photochromic",
+        "name": "Photochromic",
+        "description": "Darkens automatically in sunlight",
+        "pricePaise": 432000
+      },
+      {
+        "id": "prescription",
+        "name": "Prescription-ready",
+        "description": "Single-vision, ground to your Rx",
+        "pricePaise": 576000
+      }
+    ],
+    "variants": [
+      {
+        "id": "briar-cat-eye-petite-tortoise",
+        "color": "Tortoise",
+        "hex": "#8A5A2B",
+        "color_tone": "warm",
+        "position": 0,
+        "sku": "RADAR-015-01",
+        "stock": 20,
+        "is_active": true
+      },
+      {
+        "id": "briar-cat-eye-petite-black",
+        "color": "Jet Black",
+        "hex": "#1C1917",
+        "color_tone": "cool",
+        "position": 1,
+        "sku": "RADAR-015-02",
+        "stock": 20,
+        "is_active": true
+      },
+      {
+        "id": "briar-cat-eye-petite-crystal",
+        "color": "Crystal Clear",
+        "hex": "#E6E1D6",
+        "color_tone": "neutral",
+        "position": 2,
+        "sku": "RADAR-015-03",
+        "stock": 20,
+        "is_active": true
+      }
+    ],
+    "catalogue_position": 14
+  },
+  {
+    "id": "lark-cat-eye-oversized",
+    "name": "Lark Cat-Eye Oversized",
+    "brand": "Cove & Co",
+    "shape": "cat-eye",
+    "material": "mixed",
+    "gender": "women",
+    "price_paise": 1708800,
+    "frame_width_mm": 138,
+    "description": "Lark Cat-Eye Oversized is a mixed cat eye frame designed for everyday wear, balancing comfort with a distinct silhouette.",
+    "image": "/models/glasses/previews/cat-eye.png",
+    "images": [
+      "/models/glasses/previews/cat-eye.png"
+    ],
+    "rating": 4.7,
+    "review_count": 168,
+    "tags": [
+      "oversized"
+    ],
+    "is_active": true,
+    "is_featured": false,
+    "is_trending": true,
+    "lens_options": [
+      {
+        "id": "standard",
+        "name": "Standard clear",
+        "description": "Anti-scratch coated clear lenses",
+        "pricePaise": 0
+      },
+      {
+        "id": "blue-light",
+        "name": "Blue light filtering",
+        "description": "Reduces digital eye strain",
+        "pricePaise": 240000
+      },
+      {
+        "id": "photochromic",
+        "name": "Photochromic",
+        "description": "Darkens automatically in sunlight",
+        "pricePaise": 432000
+      },
+      {
+        "id": "prescription",
+        "name": "Prescription-ready",
+        "description": "Single-vision, ground to your Rx",
+        "pricePaise": 576000
+      }
+    ],
+    "variants": [
+      {
+        "id": "lark-cat-eye-oversized-tortoise",
+        "color": "Tortoise",
+        "hex": "#8A5A2B",
+        "color_tone": "warm",
+        "position": 0,
+        "sku": "RADAR-016-01",
+        "stock": 20,
+        "is_active": true
+      },
+      {
+        "id": "lark-cat-eye-oversized-black",
+        "color": "Jet Black",
+        "hex": "#1C1917",
+        "color_tone": "cool",
+        "position": 1,
+        "sku": "RADAR-016-02",
+        "stock": 20,
+        "is_active": true
+      },
+      {
+        "id": "lark-cat-eye-oversized-olive",
+        "color": "Olive",
+        "hex": "#5C6B47",
+        "color_tone": "warm",
+        "position": 2,
+        "sku": "RADAR-016-03",
+        "stock": 20,
+        "is_active": true
+      }
+    ],
+    "catalogue_position": 15
+  },
+  {
+    "id": "quinn-aviator",
+    "name": "Quinn Aviator",
+    "brand": "Ridgeline",
+    "shape": "aviator",
+    "material": "metal",
+    "gender": "unisex",
+    "price_paise": 1516800,
+    "frame_width_mm": 138,
+    "description": "Quinn Aviator is a metal aviator frame designed for everyday wear, balancing comfort with a distinct silhouette.",
+    "image": "/models/glasses/previews/aviator.png",
+    "images": [
+      "/models/glasses/previews/aviator.png"
+    ],
+    "rating": 4.7,
+    "review_count": 241,
+    "tags": [
+      "classic"
+    ],
+    "is_active": true,
+    "is_featured": false,
+    "is_trending": true,
+    "lens_options": [
+      {
+        "id": "standard",
+        "name": "Standard clear",
+        "description": "Anti-scratch coated clear lenses",
+        "pricePaise": 0
+      },
+      {
+        "id": "blue-light",
+        "name": "Blue light filtering",
+        "description": "Reduces digital eye strain",
+        "pricePaise": 240000
+      },
+      {
+        "id": "photochromic",
+        "name": "Photochromic",
+        "description": "Darkens automatically in sunlight",
+        "pricePaise": 432000
+      },
+      {
+        "id": "prescription",
+        "name": "Prescription-ready",
+        "description": "Single-vision, ground to your Rx",
+        "pricePaise": 576000
+      }
+    ],
+    "variants": [
+      {
+        "id": "quinn-aviator-gold",
+        "color": "Polished Gold",
+        "hex": "#C9A24B",
+        "color_tone": "warm",
+        "position": 0,
+        "sku": "RADAR-017-01",
+        "stock": 20,
+        "is_active": true
+      },
+      {
+        "id": "quinn-aviator-silver",
+        "color": "Brushed Silver",
+        "hex": "#B9C0C6",
+        "color_tone": "cool",
+        "position": 1,
+        "sku": "RADAR-017-02",
+        "stock": 20,
+        "is_active": true
+      },
+      {
+        "id": "quinn-aviator-rosegold",
+        "color": "Rose Gold",
+        "hex": "#C99C88",
+        "color_tone": "neutral",
+        "position": 2,
+        "sku": "RADAR-017-03",
+        "stock": 20,
+        "is_active": true
+      }
+    ],
+    "catalogue_position": 16
+  },
+  {
+    "id": "dune-aviator-classic",
+    "name": "Dune Aviator Classic",
+    "brand": "Cove & Co",
+    "shape": "aviator",
+    "material": "metal",
+    "gender": "men",
+    "price_paise": 1612800,
+    "frame_width_mm": 144,
+    "description": "Dune Aviator Classic is a metal aviator frame designed for everyday wear, balancing comfort with a distinct silhouette.",
+    "image": "/models/glasses/previews/aviator.png",
+    "images": [
+      "/models/glasses/previews/aviator.png"
+    ],
+    "rating": 4.6,
+    "review_count": 176,
+    "tags": [
+      "classic"
+    ],
+    "is_active": true,
+    "is_featured": false,
+    "is_trending": false,
+    "lens_options": [
+      {
+        "id": "standard",
+        "name": "Standard clear",
+        "description": "Anti-scratch coated clear lenses",
+        "pricePaise": 0
+      },
+      {
+        "id": "blue-light",
+        "name": "Blue light filtering",
+        "description": "Reduces digital eye strain",
+        "pricePaise": 240000
+      },
+      {
+        "id": "photochromic",
+        "name": "Photochromic",
+        "description": "Darkens automatically in sunlight",
+        "pricePaise": 432000
+      },
+      {
+        "id": "prescription",
+        "name": "Prescription-ready",
+        "description": "Single-vision, ground to your Rx",
+        "pricePaise": 576000
+      }
+    ],
+    "variants": [
+      {
+        "id": "dune-aviator-classic-gold",
+        "color": "Polished Gold",
+        "hex": "#C9A24B",
+        "color_tone": "warm",
+        "position": 0,
+        "sku": "RADAR-018-01",
+        "stock": 20,
+        "is_active": true
+      },
+      {
+        "id": "dune-aviator-classic-silver",
+        "color": "Brushed Silver",
+        "hex": "#B9C0C6",
+        "color_tone": "cool",
+        "position": 1,
+        "sku": "RADAR-018-02",
+        "stock": 20,
+        "is_active": true
+      },
+      {
+        "id": "dune-aviator-classic-rosegold",
+        "color": "Rose Gold",
+        "hex": "#C99C88",
+        "color_tone": "neutral",
+        "position": 2,
+        "sku": "RADAR-018-03",
+        "stock": 20,
+        "is_active": true
+      }
+    ],
+    "catalogue_position": 17
+  },
+  {
+    "id": "mira-aviator-petite",
+    "name": "Mira Aviator Petite",
+    "brand": "Ridgeline",
+    "shape": "aviator",
+    "material": "metal",
+    "gender": "women",
+    "price_paise": 1363200,
+    "frame_width_mm": 126,
+    "description": "Mira Aviator Petite is a metal aviator frame designed for everyday wear, balancing comfort with a distinct silhouette.",
+    "image": "/models/glasses/previews/aviator.png",
+    "images": [
+      "/models/glasses/previews/aviator.png"
+    ],
+    "rating": 4.4,
+    "review_count": 69,
+    "tags": [
+      "petite"
+    ],
+    "is_active": true,
+    "is_featured": false,
+    "is_trending": false,
+    "lens_options": [
+      {
+        "id": "standard",
+        "name": "Standard clear",
+        "description": "Anti-scratch coated clear lenses",
+        "pricePaise": 0
+      },
+      {
+        "id": "blue-light",
+        "name": "Blue light filtering",
+        "description": "Reduces digital eye strain",
+        "pricePaise": 240000
+      },
+      {
+        "id": "photochromic",
+        "name": "Photochromic",
+        "description": "Darkens automatically in sunlight",
+        "pricePaise": 432000
+      },
+      {
+        "id": "prescription",
+        "name": "Prescription-ready",
+        "description": "Single-vision, ground to your Rx",
+        "pricePaise": 576000
+      }
+    ],
+    "variants": [
+      {
+        "id": "mira-aviator-petite-gold",
+        "color": "Polished Gold",
+        "hex": "#C9A24B",
+        "color_tone": "warm",
+        "position": 0,
+        "sku": "RADAR-019-01",
+        "stock": 20,
+        "is_active": true
+      },
+      {
+        "id": "mira-aviator-petite-silver",
+        "color": "Brushed Silver",
+        "hex": "#B9C0C6",
+        "color_tone": "cool",
+        "position": 1,
+        "sku": "RADAR-019-02",
+        "stock": 20,
+        "is_active": true
+      },
+      {
+        "id": "mira-aviator-petite-rosegold",
+        "color": "Rose Gold",
+        "hex": "#C99C88",
+        "color_tone": "neutral",
+        "position": 2,
+        "sku": "RADAR-019-03",
+        "stock": 20,
+        "is_active": true
+      }
+    ],
+    "catalogue_position": 18
+  },
+  {
+    "id": "arlo-aviator-titanium",
+    "name": "Arlo Aviator Titanium",
+    "brand": "Cove & Co",
+    "shape": "aviator",
+    "material": "titanium",
+    "gender": "unisex",
+    "price_paise": 1900800,
+    "frame_width_mm": 136,
+    "description": "Arlo Aviator Titanium is a titanium aviator frame designed for everyday wear, balancing comfort with a distinct silhouette.",
+    "image": "/models/glasses/previews/aviator.png",
+    "images": [
+      "/models/glasses/previews/aviator.png"
+    ],
+    "rating": 4.8,
+    "review_count": 133,
+    "tags": [
+      "lightweight"
+    ],
+    "is_active": true,
+    "is_featured": true,
+    "is_trending": false,
+    "lens_options": [
+      {
+        "id": "standard",
+        "name": "Standard clear",
+        "description": "Anti-scratch coated clear lenses",
+        "pricePaise": 0
+      },
+      {
+        "id": "blue-light",
+        "name": "Blue light filtering",
+        "description": "Reduces digital eye strain",
+        "pricePaise": 240000
+      },
+      {
+        "id": "photochromic",
+        "name": "Photochromic",
+        "description": "Darkens automatically in sunlight",
+        "pricePaise": 432000
+      },
+      {
+        "id": "prescription",
+        "name": "Prescription-ready",
+        "description": "Single-vision, ground to your Rx",
+        "pricePaise": 576000
+      }
+    ],
+    "variants": [
+      {
+        "id": "arlo-aviator-titanium-gunmetal",
+        "color": "Gunmetal",
+        "hex": "#4B4E52",
+        "color_tone": "cool",
+        "position": 0,
+        "sku": "RADAR-020-01",
+        "stock": 20,
+        "is_active": true
+      },
+      {
+        "id": "arlo-aviator-titanium-champagne",
+        "color": "Champagne",
+        "hex": "#D8C6A1",
+        "color_tone": "warm",
+        "position": 1,
+        "sku": "RADAR-020-02",
+        "stock": 20,
+        "is_active": true
+      },
+      {
+        "id": "arlo-aviator-titanium-graphite",
+        "color": "Graphite",
+        "hex": "#75726C",
+        "color_tone": "neutral",
+        "position": 2,
+        "sku": "RADAR-020-03",
+        "stock": 20,
+        "is_active": true
+      }
+    ],
+    "catalogue_position": 19
+  },
+  {
+    "id": "elm-oval",
+    "name": "Elm Oval",
+    "brand": "Ridgeline",
+    "shape": "oval",
+    "material": "acetate",
+    "gender": "unisex",
+    "price_paise": 1324800,
+    "frame_width_mm": 128,
+    "description": "Elm Oval is a acetate oval frame designed for everyday wear, balancing comfort with a distinct silhouette.",
+    "image": "/models/glasses/previews/oval.png",
+    "images": [
+      "/models/glasses/previews/oval.png"
+    ],
+    "rating": 4.5,
+    "review_count": 104,
+    "tags": [
+      "everyday"
+    ],
+    "is_active": true,
+    "is_featured": false,
+    "is_trending": false,
+    "lens_options": [
+      {
+        "id": "standard",
+        "name": "Standard clear",
+        "description": "Anti-scratch coated clear lenses",
+        "pricePaise": 0
+      },
+      {
+        "id": "blue-light",
+        "name": "Blue light filtering",
+        "description": "Reduces digital eye strain",
+        "pricePaise": 240000
+      },
+      {
+        "id": "photochromic",
+        "name": "Photochromic",
+        "description": "Darkens automatically in sunlight",
+        "pricePaise": 432000
+      },
+      {
+        "id": "prescription",
+        "name": "Prescription-ready",
+        "description": "Single-vision, ground to your Rx",
+        "pricePaise": 576000
+      }
+    ],
+    "variants": [
+      {
+        "id": "elm-oval-tortoise",
+        "color": "Tortoise",
+        "hex": "#8A5A2B",
+        "color_tone": "warm",
+        "position": 0,
+        "sku": "RADAR-021-01",
+        "stock": 20,
+        "is_active": true
+      },
+      {
+        "id": "elm-oval-black",
+        "color": "Jet Black",
+        "hex": "#1C1917",
+        "color_tone": "cool",
+        "position": 1,
+        "sku": "RADAR-021-02",
+        "stock": 20,
+        "is_active": true
+      },
+      {
+        "id": "elm-oval-crystal",
+        "color": "Crystal Clear",
+        "hex": "#E6E1D6",
+        "color_tone": "neutral",
+        "position": 2,
+        "sku": "RADAR-021-03",
+        "stock": 20,
+        "is_active": true
+      }
+    ],
+    "catalogue_position": 20
+  },
+  {
+    "id": "sage-oval-soft",
+    "name": "Sage Oval Soft",
+    "brand": "Ridgeline",
+    "shape": "oval",
+    "material": "acetate",
+    "gender": "women",
+    "price_paise": 1228800,
+    "frame_width_mm": 122,
+    "description": "Sage Oval Soft is a acetate oval frame designed for everyday wear, balancing comfort with a distinct silhouette.",
+    "image": "/models/glasses/previews/oval.png",
+    "images": [
+      "/models/glasses/previews/oval.png"
+    ],
+    "rating": 4.4,
+    "review_count": 62,
+    "tags": [
+      "soft"
+    ],
+    "is_active": true,
+    "is_featured": false,
+    "is_trending": false,
+    "lens_options": [
+      {
+        "id": "standard",
+        "name": "Standard clear",
+        "description": "Anti-scratch coated clear lenses",
+        "pricePaise": 0
+      },
+      {
+        "id": "blue-light",
+        "name": "Blue light filtering",
+        "description": "Reduces digital eye strain",
+        "pricePaise": 240000
+      },
+      {
+        "id": "photochromic",
+        "name": "Photochromic",
+        "description": "Darkens automatically in sunlight",
+        "pricePaise": 432000
+      },
+      {
+        "id": "prescription",
+        "name": "Prescription-ready",
+        "description": "Single-vision, ground to your Rx",
+        "pricePaise": 576000
+      }
+    ],
+    "variants": [
+      {
+        "id": "sage-oval-soft-tortoise",
+        "color": "Tortoise",
+        "hex": "#8A5A2B",
+        "color_tone": "warm",
+        "position": 0,
+        "sku": "RADAR-022-01",
+        "stock": 20,
+        "is_active": true
+      },
+      {
+        "id": "sage-oval-soft-black",
+        "color": "Jet Black",
+        "hex": "#1C1917",
+        "color_tone": "cool",
+        "position": 1,
+        "sku": "RADAR-022-02",
+        "stock": 20,
+        "is_active": true
+      },
+      {
+        "id": "sage-oval-soft-crystal",
+        "color": "Crystal Clear",
+        "hex": "#E6E1D6",
+        "color_tone": "neutral",
+        "position": 2,
+        "sku": "RADAR-022-03",
+        "stock": 20,
+        "is_active": true
+      }
+    ],
+    "catalogue_position": 21
+  },
+  {
+    "id": "teo-oval-bold",
+    "name": "Teo Oval Bold",
+    "brand": "Cove & Co",
+    "shape": "oval",
+    "material": "mixed",
+    "gender": "men",
+    "price_paise": 1488000,
+    "frame_width_mm": 140,
+    "description": "Teo Oval Bold is a mixed oval frame designed for everyday wear, balancing comfort with a distinct silhouette.",
+    "image": "/models/glasses/previews/oval.png",
+    "images": [
+      "/models/glasses/previews/oval.png"
+    ],
+    "rating": 4.5,
+    "review_count": 88,
+    "tags": [
+      "bold"
+    ],
+    "is_active": true,
+    "is_featured": false,
+    "is_trending": false,
+    "lens_options": [
+      {
+        "id": "standard",
+        "name": "Standard clear",
+        "description": "Anti-scratch coated clear lenses",
+        "pricePaise": 0
+      },
+      {
+        "id": "blue-light",
+        "name": "Blue light filtering",
+        "description": "Reduces digital eye strain",
+        "pricePaise": 240000
+      },
+      {
+        "id": "photochromic",
+        "name": "Photochromic",
+        "description": "Darkens automatically in sunlight",
+        "pricePaise": 432000
+      },
+      {
+        "id": "prescription",
+        "name": "Prescription-ready",
+        "description": "Single-vision, ground to your Rx",
+        "pricePaise": 576000
+      }
+    ],
+    "variants": [
+      {
+        "id": "teo-oval-bold-tortoise",
+        "color": "Tortoise",
+        "hex": "#8A5A2B",
+        "color_tone": "warm",
+        "position": 0,
+        "sku": "RADAR-023-01",
+        "stock": 20,
+        "is_active": true
+      },
+      {
+        "id": "teo-oval-bold-black",
+        "color": "Jet Black",
+        "hex": "#1C1917",
+        "color_tone": "cool",
+        "position": 1,
+        "sku": "RADAR-023-02",
+        "stock": 20,
+        "is_active": true
+      },
+      {
+        "id": "teo-oval-bold-olive",
+        "color": "Olive",
+        "hex": "#5C6B47",
+        "color_tone": "warm",
+        "position": 2,
+        "sku": "RADAR-023-03",
+        "stock": 20,
+        "is_active": true
+      }
+    ],
+    "catalogue_position": 22
+  },
+  {
+    "id": "cass-oval-titanium",
+    "name": "Cass Oval Titanium",
+    "brand": "Cove & Co",
+    "shape": "oval",
+    "material": "titanium",
+    "gender": "unisex",
+    "price_paise": 1708800,
+    "frame_width_mm": 132,
+    "description": "Cass Oval Titanium is a titanium oval frame designed for everyday wear, balancing comfort with a distinct silhouette.",
+    "image": "/models/glasses/previews/oval.png",
+    "images": [
+      "/models/glasses/previews/oval.png"
+    ],
+    "rating": 4.7,
+    "review_count": 119,
+    "tags": [
+      "lightweight"
+    ],
+    "is_active": true,
+    "is_featured": false,
+    "is_trending": false,
+    "lens_options": [
+      {
+        "id": "standard",
+        "name": "Standard clear",
+        "description": "Anti-scratch coated clear lenses",
+        "pricePaise": 0
+      },
+      {
+        "id": "blue-light",
+        "name": "Blue light filtering",
+        "description": "Reduces digital eye strain",
+        "pricePaise": 240000
+      },
+      {
+        "id": "photochromic",
+        "name": "Photochromic",
+        "description": "Darkens automatically in sunlight",
+        "pricePaise": 432000
+      },
+      {
+        "id": "prescription",
+        "name": "Prescription-ready",
+        "description": "Single-vision, ground to your Rx",
+        "pricePaise": 576000
+      }
+    ],
+    "variants": [
+      {
+        "id": "cass-oval-titanium-gunmetal",
+        "color": "Gunmetal",
+        "hex": "#4B4E52",
+        "color_tone": "cool",
+        "position": 0,
+        "sku": "RADAR-024-01",
+        "stock": 20,
+        "is_active": true
+      },
+      {
+        "id": "cass-oval-titanium-champagne",
+        "color": "Champagne",
+        "hex": "#D8C6A1",
+        "color_tone": "warm",
+        "position": 1,
+        "sku": "RADAR-024-02",
+        "stock": 20,
+        "is_active": true
+      },
+      {
+        "id": "cass-oval-titanium-graphite",
+        "color": "Graphite",
+        "hex": "#75726C",
+        "color_tone": "neutral",
+        "position": 2,
+        "sku": "RADAR-024-03",
+        "stock": 20,
+        "is_active": true
+      }
+    ],
+    "catalogue_position": 23
+  },
+  {
+    "id": "fenn-geometric",
+    "name": "Fenn Geometric",
+    "brand": "Ridgeline",
+    "shape": "geometric",
+    "material": "acetate",
+    "gender": "unisex",
+    "price_paise": 1516800,
+    "frame_width_mm": 136,
+    "description": "Fenn Geometric is a acetate geometric frame designed for everyday wear, balancing comfort with a distinct silhouette.",
+    "image": "/models/glasses/previews/geometric.png",
+    "images": [
+      "/models/glasses/previews/geometric.png"
+    ],
+    "rating": 4.6,
+    "review_count": 143,
+    "tags": [
+      "modern"
+    ],
+    "is_active": true,
+    "is_featured": false,
+    "is_trending": true,
+    "lens_options": [
+      {
+        "id": "standard",
+        "name": "Standard clear",
+        "description": "Anti-scratch coated clear lenses",
+        "pricePaise": 0
+      },
+      {
+        "id": "blue-light",
+        "name": "Blue light filtering",
+        "description": "Reduces digital eye strain",
+        "pricePaise": 240000
+      },
+      {
+        "id": "photochromic",
+        "name": "Photochromic",
+        "description": "Darkens automatically in sunlight",
+        "pricePaise": 432000
+      },
+      {
+        "id": "prescription",
+        "name": "Prescription-ready",
+        "description": "Single-vision, ground to your Rx",
+        "pricePaise": 576000
+      }
+    ],
+    "variants": [
+      {
+        "id": "fenn-geometric-tortoise",
+        "color": "Tortoise",
+        "hex": "#8A5A2B",
+        "color_tone": "warm",
+        "position": 0,
+        "sku": "RADAR-025-01",
+        "stock": 20,
+        "is_active": true
+      },
+      {
+        "id": "fenn-geometric-black",
+        "color": "Jet Black",
+        "hex": "#1C1917",
+        "color_tone": "cool",
+        "position": 1,
+        "sku": "RADAR-025-02",
+        "stock": 20,
+        "is_active": true
+      },
+      {
+        "id": "fenn-geometric-crystal",
+        "color": "Crystal Clear",
+        "hex": "#E6E1D6",
+        "color_tone": "neutral",
+        "position": 2,
+        "sku": "RADAR-025-03",
+        "stock": 20,
+        "is_active": true
+      }
+    ],
+    "catalogue_position": 24
+  },
+  {
+    "id": "pace-hex-bold",
+    "name": "Pace Hex Bold",
+    "brand": "Cove & Co",
+    "shape": "geometric",
+    "material": "acetate",
+    "gender": "men",
+    "price_paise": 1612800,
+    "frame_width_mm": 142,
+    "description": "Pace Hex Bold is a acetate geometric frame designed for everyday wear, balancing comfort with a distinct silhouette.",
+    "image": "/models/glasses/previews/geometric.png",
+    "images": [
+      "/models/glasses/previews/geometric.png"
+    ],
+    "rating": 4.5,
+    "review_count": 77,
+    "tags": [
+      "bold"
+    ],
+    "is_active": true,
+    "is_featured": false,
+    "is_trending": false,
+    "lens_options": [
+      {
+        "id": "standard",
+        "name": "Standard clear",
+        "description": "Anti-scratch coated clear lenses",
+        "pricePaise": 0
+      },
+      {
+        "id": "blue-light",
+        "name": "Blue light filtering",
+        "description": "Reduces digital eye strain",
+        "pricePaise": 240000
+      },
+      {
+        "id": "photochromic",
+        "name": "Photochromic",
+        "description": "Darkens automatically in sunlight",
+        "pricePaise": 432000
+      },
+      {
+        "id": "prescription",
+        "name": "Prescription-ready",
+        "description": "Single-vision, ground to your Rx",
+        "pricePaise": 576000
+      }
+    ],
+    "variants": [
+      {
+        "id": "pace-hex-bold-tortoise",
+        "color": "Tortoise",
+        "hex": "#8A5A2B",
+        "color_tone": "warm",
+        "position": 0,
+        "sku": "RADAR-026-01",
+        "stock": 20,
+        "is_active": true
+      },
+      {
+        "id": "pace-hex-bold-black",
+        "color": "Jet Black",
+        "hex": "#1C1917",
+        "color_tone": "cool",
+        "position": 1,
+        "sku": "RADAR-026-02",
+        "stock": 20,
+        "is_active": true
+      },
+      {
+        "id": "pace-hex-bold-crystal",
+        "color": "Crystal Clear",
+        "hex": "#E6E1D6",
+        "color_tone": "neutral",
+        "position": 2,
+        "sku": "RADAR-026-03",
+        "stock": 20,
+        "is_active": true
+      }
+    ],
+    "catalogue_position": 25
+  },
+  {
+    "id": "wynn-geometric-petite",
+    "name": "Wynn Geometric Petite",
+    "brand": "Ridgeline",
+    "shape": "geometric",
+    "material": "acetate",
+    "gender": "women",
+    "price_paise": 1324800,
+    "frame_width_mm": 122,
+    "description": "Wynn Geometric Petite is a acetate geometric frame designed for everyday wear, balancing comfort with a distinct silhouette.",
+    "image": "/models/glasses/previews/geometric.png",
+    "images": [
+      "/models/glasses/previews/geometric.png"
+    ],
+    "rating": 4.4,
+    "review_count": 53,
+    "tags": [
+      "petite"
+    ],
+    "is_active": true,
+    "is_featured": false,
+    "is_trending": false,
+    "lens_options": [
+      {
+        "id": "standard",
+        "name": "Standard clear",
+        "description": "Anti-scratch coated clear lenses",
+        "pricePaise": 0
+      },
+      {
+        "id": "blue-light",
+        "name": "Blue light filtering",
+        "description": "Reduces digital eye strain",
+        "pricePaise": 240000
+      },
+      {
+        "id": "photochromic",
+        "name": "Photochromic",
+        "description": "Darkens automatically in sunlight",
+        "pricePaise": 432000
+      },
+      {
+        "id": "prescription",
+        "name": "Prescription-ready",
+        "description": "Single-vision, ground to your Rx",
+        "pricePaise": 576000
+      }
+    ],
+    "variants": [
+      {
+        "id": "wynn-geometric-petite-tortoise",
+        "color": "Tortoise",
+        "hex": "#8A5A2B",
+        "color_tone": "warm",
+        "position": 0,
+        "sku": "RADAR-027-01",
+        "stock": 20,
+        "is_active": true
+      },
+      {
+        "id": "wynn-geometric-petite-black",
+        "color": "Jet Black",
+        "hex": "#1C1917",
+        "color_tone": "cool",
+        "position": 1,
+        "sku": "RADAR-027-02",
+        "stock": 20,
+        "is_active": true
+      },
+      {
+        "id": "wynn-geometric-petite-crystal",
+        "color": "Crystal Clear",
+        "hex": "#E6E1D6",
+        "color_tone": "neutral",
+        "position": 2,
+        "sku": "RADAR-027-03",
+        "stock": 20,
+        "is_active": true
+      }
+    ],
+    "catalogue_position": 26
+  },
+  {
+    "id": "ridge-geometric-titanium",
+    "name": "Ridge Geometric Titanium",
+    "brand": "Cove & Co",
+    "shape": "geometric",
+    "material": "titanium",
+    "gender": "unisex",
+    "price_paise": 1804800,
+    "frame_width_mm": 134,
+    "description": "Ridge Geometric Titanium is a titanium geometric frame designed for everyday wear, balancing comfort with a distinct silhouette.",
+    "image": "/models/glasses/previews/geometric.png",
+    "images": [
+      "/models/glasses/previews/geometric.png"
+    ],
+    "rating": 4.7,
+    "review_count": 96,
+    "tags": [
+      "modern"
+    ],
+    "is_active": true,
+    "is_featured": false,
+    "is_trending": false,
+    "lens_options": [
+      {
+        "id": "standard",
+        "name": "Standard clear",
+        "description": "Anti-scratch coated clear lenses",
+        "pricePaise": 0
+      },
+      {
+        "id": "blue-light",
+        "name": "Blue light filtering",
+        "description": "Reduces digital eye strain",
+        "pricePaise": 240000
+      },
+      {
+        "id": "photochromic",
+        "name": "Photochromic",
+        "description": "Darkens automatically in sunlight",
+        "pricePaise": 432000
+      },
+      {
+        "id": "prescription",
+        "name": "Prescription-ready",
+        "description": "Single-vision, ground to your Rx",
+        "pricePaise": 576000
+      }
+    ],
+    "variants": [
+      {
+        "id": "ridge-geometric-titanium-gunmetal",
+        "color": "Gunmetal",
+        "hex": "#4B4E52",
+        "color_tone": "cool",
+        "position": 0,
+        "sku": "RADAR-028-01",
+        "stock": 20,
+        "is_active": true
+      },
+      {
+        "id": "ridge-geometric-titanium-champagne",
+        "color": "Champagne",
+        "hex": "#D8C6A1",
+        "color_tone": "warm",
+        "position": 1,
+        "sku": "RADAR-028-02",
+        "stock": 20,
+        "is_active": true
+      },
+      {
+        "id": "ridge-geometric-titanium-graphite",
+        "color": "Graphite",
+        "hex": "#75726C",
+        "color_tone": "neutral",
+        "position": 2,
+        "sku": "RADAR-028-03",
+        "stock": 20,
+        "is_active": true
+      }
+    ],
+    "catalogue_position": 27
+  },
+  {
+    "id": "finch-rimless",
+    "name": "Finch Rimless",
+    "brand": "Ridgeline",
+    "shape": "rimless",
+    "material": "titanium",
+    "gender": "unisex",
+    "price_paise": 1612800,
+    "frame_width_mm": 132,
+    "description": "Finch Rimless is a titanium rimless frame designed for everyday wear, balancing comfort with a distinct silhouette.",
+    "image": "/models/glasses/previews/rimless.png",
+    "images": [
+      "/models/glasses/previews/rimless.png"
+    ],
+    "rating": 4.6,
+    "review_count": 121,
+    "tags": [
+      "minimal"
+    ],
+    "is_active": true,
+    "is_featured": true,
+    "is_trending": false,
+    "lens_options": [
+      {
+        "id": "standard",
+        "name": "Standard clear",
+        "description": "Anti-scratch coated clear lenses",
+        "pricePaise": 0
+      },
+      {
+        "id": "blue-light",
+        "name": "Blue light filtering",
+        "description": "Reduces digital eye strain",
+        "pricePaise": 240000
+      },
+      {
+        "id": "photochromic",
+        "name": "Photochromic",
+        "description": "Darkens automatically in sunlight",
+        "pricePaise": 432000
+      },
+      {
+        "id": "prescription",
+        "name": "Prescription-ready",
+        "description": "Single-vision, ground to your Rx",
+        "pricePaise": 576000
+      }
+    ],
+    "variants": [
+      {
+        "id": "finch-rimless-gunmetal",
+        "color": "Gunmetal",
+        "hex": "#4B4E52",
+        "color_tone": "cool",
+        "position": 0,
+        "sku": "RADAR-029-01",
+        "stock": 20,
+        "is_active": true
+      },
+      {
+        "id": "finch-rimless-champagne",
+        "color": "Champagne",
+        "hex": "#D8C6A1",
+        "color_tone": "warm",
+        "position": 1,
+        "sku": "RADAR-029-02",
+        "stock": 20,
+        "is_active": true
+      },
+      {
+        "id": "finch-rimless-graphite",
+        "color": "Graphite",
+        "hex": "#75726C",
+        "color_tone": "neutral",
+        "position": 2,
+        "sku": "RADAR-029-03",
+        "stock": 20,
+        "is_active": true
+      }
+    ],
+    "catalogue_position": 28
+  },
+  {
+    "id": "loro-rimless-light",
+    "name": "Lor\u00f3 Rimless Light",
+    "brand": "Cove & Co",
+    "shape": "rimless",
+    "material": "titanium",
+    "gender": "women",
+    "price_paise": 1708800,
+    "frame_width_mm": 124,
+    "description": "Lor\u00f3 Rimless Light is a titanium rimless frame designed for everyday wear, balancing comfort with a distinct silhouette.",
+    "image": "/models/glasses/previews/rimless.png",
+    "images": [
+      "/models/glasses/previews/rimless.png"
+    ],
+    "rating": 4.5,
+    "review_count": 84,
+    "tags": [
+      "lightweight"
+    ],
+    "is_active": true,
+    "is_featured": false,
+    "is_trending": false,
+    "lens_options": [
+      {
+        "id": "standard",
+        "name": "Standard clear",
+        "description": "Anti-scratch coated clear lenses",
+        "pricePaise": 0
+      },
+      {
+        "id": "blue-light",
+        "name": "Blue light filtering",
+        "description": "Reduces digital eye strain",
+        "pricePaise": 240000
+      },
+      {
+        "id": "photochromic",
+        "name": "Photochromic",
+        "description": "Darkens automatically in sunlight",
+        "pricePaise": 432000
+      },
+      {
+        "id": "prescription",
+        "name": "Prescription-ready",
+        "description": "Single-vision, ground to your Rx",
+        "pricePaise": 576000
+      }
+    ],
+    "variants": [
+      {
+        "id": "loro-rimless-light-gunmetal",
+        "color": "Gunmetal",
+        "hex": "#4B4E52",
+        "color_tone": "cool",
+        "position": 0,
+        "sku": "RADAR-030-01",
+        "stock": 20,
+        "is_active": true
+      },
+      {
+        "id": "loro-rimless-light-champagne",
+        "color": "Champagne",
+        "hex": "#D8C6A1",
+        "color_tone": "warm",
+        "position": 1,
+        "sku": "RADAR-030-02",
+        "stock": 20,
+        "is_active": true
+      },
+      {
+        "id": "loro-rimless-light-graphite",
+        "color": "Graphite",
+        "hex": "#75726C",
+        "color_tone": "neutral",
+        "position": 2,
+        "sku": "RADAR-030-03",
+        "stock": 20,
+        "is_active": true
+      }
+    ],
+    "catalogue_position": 29
+  },
+  {
+    "id": "bay-rimless-classic",
+    "name": "Bay Rimless Classic",
+    "brand": "Ridgeline",
+    "shape": "rimless",
+    "material": "titanium",
+    "gender": "men",
+    "price_paise": 1651200,
+    "frame_width_mm": 140,
+    "description": "Bay Rimless Classic is a titanium rimless frame designed for everyday wear, balancing comfort with a distinct silhouette.",
+    "image": "/models/glasses/previews/rimless.png",
+    "images": [
+      "/models/glasses/previews/rimless.png"
+    ],
+    "rating": 4.4,
+    "review_count": 67,
+    "tags": [
+      "minimal"
+    ],
+    "is_active": true,
+    "is_featured": false,
+    "is_trending": false,
+    "lens_options": [
+      {
+        "id": "standard",
+        "name": "Standard clear",
+        "description": "Anti-scratch coated clear lenses",
+        "pricePaise": 0
+      },
+      {
+        "id": "blue-light",
+        "name": "Blue light filtering",
+        "description": "Reduces digital eye strain",
+        "pricePaise": 240000
+      },
+      {
+        "id": "photochromic",
+        "name": "Photochromic",
+        "description": "Darkens automatically in sunlight",
+        "pricePaise": 432000
+      },
+      {
+        "id": "prescription",
+        "name": "Prescription-ready",
+        "description": "Single-vision, ground to your Rx",
+        "pricePaise": 576000
+      }
+    ],
+    "variants": [
+      {
+        "id": "bay-rimless-classic-gunmetal",
+        "color": "Gunmetal",
+        "hex": "#4B4E52",
+        "color_tone": "cool",
+        "position": 0,
+        "sku": "RADAR-031-01",
+        "stock": 20,
+        "is_active": true
+      },
+      {
+        "id": "bay-rimless-classic-champagne",
+        "color": "Champagne",
+        "hex": "#D8C6A1",
+        "color_tone": "warm",
+        "position": 1,
+        "sku": "RADAR-031-02",
+        "stock": 20,
+        "is_active": true
+      },
+      {
+        "id": "bay-rimless-classic-graphite",
+        "color": "Graphite",
+        "hex": "#75726C",
+        "color_tone": "neutral",
+        "position": 2,
+        "sku": "RADAR-031-03",
+        "stock": 20,
+        "is_active": true
+      }
+    ],
+    "catalogue_position": 30
+  },
+  {
+    "id": "marin-rimless-slim",
+    "name": "Marin Rimless Slim",
+    "brand": "Cove & Co",
+    "shape": "rimless",
+    "material": "titanium",
+    "gender": "unisex",
+    "price_paise": 1804800,
+    "frame_width_mm": 128,
+    "description": "Marin Rimless Slim is a titanium rimless frame designed for everyday wear, balancing comfort with a distinct silhouette.",
+    "image": "/models/glasses/previews/rimless.png",
+    "images": [
+      "/models/glasses/previews/rimless.png"
+    ],
+    "rating": 4.6,
+    "review_count": 102,
+    "tags": [
+      "lightweight"
+    ],
+    "is_active": true,
+    "is_featured": false,
+    "is_trending": true,
+    "lens_options": [
+      {
+        "id": "standard",
+        "name": "Standard clear",
+        "description": "Anti-scratch coated clear lenses",
+        "pricePaise": 0
+      },
+      {
+        "id": "blue-light",
+        "name": "Blue light filtering",
+        "description": "Reduces digital eye strain",
+        "pricePaise": 240000
+      },
+      {
+        "id": "photochromic",
+        "name": "Photochromic",
+        "description": "Darkens automatically in sunlight",
+        "pricePaise": 432000
+      },
+      {
+        "id": "prescription",
+        "name": "Prescription-ready",
+        "description": "Single-vision, ground to your Rx",
+        "pricePaise": 576000
+      }
+    ],
+    "variants": [
+      {
+        "id": "marin-rimless-slim-gunmetal",
+        "color": "Gunmetal",
+        "hex": "#4B4E52",
+        "color_tone": "cool",
+        "position": 0,
+        "sku": "RADAR-032-01",
+        "stock": 20,
+        "is_active": true
+      },
+      {
+        "id": "marin-rimless-slim-champagne",
+        "color": "Champagne",
+        "hex": "#D8C6A1",
+        "color_tone": "warm",
+        "position": 1,
+        "sku": "RADAR-032-02",
+        "stock": 20,
+        "is_active": true
+      },
+      {
+        "id": "marin-rimless-slim-graphite",
+        "color": "Graphite",
+        "hex": "#75726C",
+        "color_tone": "neutral",
+        "position": 2,
+        "sku": "RADAR-032-03",
+        "stock": 20,
+        "is_active": true
+      }
+    ],
+    "catalogue_position": 31
+  }
+]

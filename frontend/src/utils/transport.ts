@@ -145,16 +145,36 @@ export const api = {
   adminOrders: (page = 1, pageSize = 20, status?: string) => send<OrderPage>(`/admin/orders?${queryString({page, pageSize, status})}`),
   updateOrderStatus: (orderId: string, status: string) => send<{order: Order}>(`/admin/orders/${encodeURIComponent(orderId)}`, json('PATCH', {status})),
   adminStats: () => send<AdminStats>('/admin/stats'),
-  adminDbTables: () => send<{tables: Array<{name: string; rowCount: number; columns: string[]}>}>('/admin/db/tables'),
-  adminDbTableRows: (table: string, page = 1, pageSize = 25) => send<{
+  adminDbTables: () => send<{
+    dialect: string;
+    tables: Array<{
+      name: string;
+      rowCount: number;
+      columns: string[];
+      editable: boolean;
+      columnMeta: Array<{name: string; type: string; nullable: boolean; primaryKey: boolean; editable: boolean}>;
+    }>;
+  }>('/admin/db/tables'),
+  adminDbTableRows: (
+    table: string,
+    page = 1,
+    pageSize = 25,
+    opts?: {sortBy?: string; sortDir?: 'asc' | 'desc'; q?: string},
+  ) => send<{
+    dialect: string;
     table: string;
+    primaryKey: string | null;
+    editable: boolean;
     columns: string[];
+    columnMeta: Array<{name: string; type: string; nullable: boolean; primaryKey: boolean; editable: boolean}>;
     rows: Record<string, unknown>[];
     total: number;
     page: number;
     pageSize: number;
     totalPages: number;
-  }>(`/admin/db/table/${encodeURIComponent(table)}?${queryString({page, pageSize})}`),
+  }>(`/admin/db/table/${encodeURIComponent(table)}?${queryString({page, pageSize, ...opts})}`),
+  adminDbUpdateRow: (table: string, rowId: string, updates: Record<string, unknown>) =>
+    send<{updated: boolean}>(`/admin/db/table/${encodeURIComponent(table)}/${encodeURIComponent(rowId)}`, json('PATCH', {updates})),
 }
 
 export const LENSES: Record<LensId, {label: string; pricePaise: number}> = {

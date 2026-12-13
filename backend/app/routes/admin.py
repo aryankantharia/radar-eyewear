@@ -297,22 +297,38 @@ ALLOWED_DB_TABLES = (
     'order_items',
     'refresh_sessions',
 )
+EDITABLE_DB_TABLES = {'products', 'variants', 'orders'}
 REDACTED_DB_COLUMNS = {'password_hash', 'token_hash'}
+
+
+class DbColumnMeta(APIModel):
+    name: str
+    type: str
+    nullable: bool
+    primary_key: bool
+    editable: bool
 
 
 class DbTableSummary(APIModel):
     name: str
     row_count: int
     columns: list[str]
+    column_meta: list[DbColumnMeta]
+    editable: bool
 
 
 class DbTablesOut(APIModel):
+    dialect: str
     tables: list[DbTableSummary]
 
 
 class DbTableRowsOut(APIModel):
+    dialect: str
     table: str
+    primary_key: str | None
+    editable: bool
     columns: list[str]
+    column_meta: list[DbColumnMeta]
     rows: list[dict[str, object | None]]
     total: int
     page: int
@@ -320,22 +336,55 @@ class DbTableRowsOut(APIModel):
     total_pages: int
 
 
+class DbRowPatch(APIModel):
+    updates: dict[str, object | None]
+
+
+def _inspect_table_columns(inspector, table_name: str) -> tuple[list[str], list[DbColumnMeta], str | None]:
+    pk_cols = set(inspector.get_pk_constraint(table_name).get('constrained_columns') or [])
+    primary_key = next(iter(pk_cols), None)
+    editable_table = table_name in EDITABLE_DB_TABLES
+    cols: list[str] = []
+    meta: list[DbColumnMeta] = []
+    for col in inspector.get_columns(table_name):
+        name = col['name']
+        if name in REDACTED_DB_COLUMNS:
+            continue
+        is_pk = name in pk_cols
+        cols.append(name)
+        meta.append(
+            DbColumnMeta(
+                name=name,
+                type=str(col['type']),
+                nullable=bool(col.get('nullable', True)),
+                primary_key=is_pk,
+                editable=editable_table and not is_pk and name not in {'created_at', 'updated_at'},
+            )
+        )
+    return cols, meta, primary_key
+
+
 @router.get('/db/tables', response_model=DbTablesOut)
 def admin_db_tables(db: Annotated[Session, Depends(get_db)]) -> DbTablesOut:
-    inspector = inspect(db.get_bind())
+    bind = db.get_bind()
+    inspector = inspect(bind)
     existing = set(inspector.get_table_names())
     summaries: list[DbTableSummary] = []
     for table in ALLOWED_DB_TABLES:
         if table not in existing:
             continue
-        cols = [
-            col['name']
-            for col in inspector.get_columns(table)
-            if col['name'] not in REDACTED_DB_COLUMNS
-        ]
+        cols, meta, _ = _inspect_table_columns(inspector, table)
         count = int(db.execute(text(f'SELECT COUNT(*) FROM "{table}"')).scalar() or 0)
-        summaries.append(DbTableSummary(name=table, row_count=count, columns=cols))
-    return DbTablesOut(tables=summaries)
+        summaries.append(
+            DbTableSummary(
+                name=table,
+                row_count=count,
+                columns=cols,
+                column_meta=meta,
+                editable=table in EDITABLE_DB_TABLES,
+            )
+        )
+    return DbTablesOut(dialect=bind.dialect.name, tables=summaries)
 
 
 @router.get('/db/table/{table_name}', response_model=DbTableRowsOut)
@@ -344,23 +393,36 @@ def admin_db_table_rows(
     db: Annotated[Session, Depends(get_db)],
     page: Annotated[int, Query(ge=1, le=100000)] = 1,
     page_size: Annotated[int, Query(alias='pageSize', ge=1, le=100)] = 25,
+    sort_by: Annotated[str | None, Query(alias='sortBy')] = None,
+    sort_dir: Annotated[Literal['asc', 'desc'], Query(alias='sortDir')] = 'asc',
+    q: Annotated[str | None, Query(max_length=120)] = None,
 ) -> DbTableRowsOut:
     if table_name not in ALLOWED_DB_TABLES:
         raise APIError(404, 'TABLE_NOT_FOUND', 'Unknown or restricted database table.')
-    inspector = inspect(db.get_bind())
+    bind = db.get_bind()
+    inspector = inspect(bind)
     if table_name not in set(inspector.get_table_names()):
         raise APIError(404, 'TABLE_NOT_FOUND', 'Table does not exist.')
-    cols = [
-        col['name']
-        for col in inspector.get_columns(table_name)
-        if col['name'] not in REDACTED_DB_COLUMNS
-    ]
+    cols, meta, primary_key = _inspect_table_columns(inspector, table_name)
     quoted_cols = ', '.join(f'"{c}"' for c in cols)
-    total = int(db.execute(text(f'SELECT COUNT(*) FROM "{table_name}"')).scalar() or 0)
+
+    where_sql = ''
+    params: dict[str, object] = {}
+    if q and q.strip():
+        like_clauses = ' OR '.join(f'LOWER(CAST("{c}" AS TEXT)) LIKE :q' for c in cols)
+        where_sql = f' WHERE ({like_clauses})'
+        params['q'] = f'%{q.strip().lower()}%'
+
+    order_sql = ''
+    if sort_by and sort_by in cols:
+        direction = 'DESC' if sort_dir == 'desc' else 'ASC'
+        order_sql = f' ORDER BY "{sort_by}" {direction}'
+
+    total = int(db.execute(text(f'SELECT COUNT(*) FROM "{table_name}"{where_sql}'), params).scalar() or 0)
     offset = (page - 1) * page_size
     result = db.execute(
-        text(f'SELECT {quoted_cols} FROM "{table_name}" LIMIT :limit OFFSET :offset'),
-        {'limit': page_size, 'offset': offset},
+        text(f'SELECT {quoted_cols} FROM "{table_name}"{where_sql}{order_sql} LIMIT :limit OFFSET :offset'),
+        {**params, 'limit': page_size, 'offset': offset},
     )
     rows: list[dict[str, object | None]] = []
     for row in result.mappings():
@@ -370,12 +432,49 @@ def admin_db_table_rows(
         rows.append(clean)
     total_pages = max(1, (total + page_size - 1) // page_size)
     return DbTableRowsOut(
+        dialect=bind.dialect.name,
         table=table_name,
+        primary_key=primary_key,
+        editable=table_name in EDITABLE_DB_TABLES,
         columns=cols,
+        column_meta=meta,
         rows=rows,
         total=total,
         page=page,
         page_size=page_size,
         total_pages=total_pages,
     )
+
+
+@router.patch('/db/table/{table_name}/{row_id}')
+def admin_db_update_row(
+    table_name: str,
+    row_id: str,
+    payload: DbRowPatch,
+    db: Annotated[Session, Depends(get_db)],
+) -> dict[str, bool]:
+    if table_name not in EDITABLE_DB_TABLES:
+        raise APIError(403, 'TABLE_READ_ONLY', 'This table is read-only in the database studio.')
+    inspector = inspect(db.get_bind())
+    if table_name not in set(inspector.get_table_names()):
+        raise APIError(404, 'TABLE_NOT_FOUND', 'Table does not exist.')
+    cols, meta, primary_key = _inspect_table_columns(inspector, table_name)
+    if not primary_key:
+        raise APIError(400, 'NO_PRIMARY_KEY', 'Table has no primary key for row updates.')
+    editable_cols = {m.name for m in meta if m.editable}
+    clean_updates = {k: v for k, v in payload.updates.items() if k in editable_cols and k in cols}
+    if not clean_updates:
+        raise APIError(400, 'NO_VALID_COLUMNS', 'No editable columns were provided.')
+
+    set_clause = ', '.join(f'"{col}" = :val_{i}' for i, col in enumerate(clean_updates.keys()))
+    params: dict[str, object | None] = {f'val_{i}': val for i, val in enumerate(clean_updates.values())}
+    params['pk_id'] = int(row_id) if row_id.isdigit() and primary_key == 'id' and table_name == 'users' else row_id
+    res = db.execute(
+        text(f'UPDATE "{table_name}" SET {set_clause} WHERE "{primary_key}" = :pk_id'),
+        params,
+    )
+    if res.rowcount == 0:
+        raise APIError(404, 'ROW_NOT_FOUND', 'Record not found.')
+    commit_catalogue(db)
+    return {'updated': True}
 

@@ -62,8 +62,8 @@ os.environ.setdefault("ENVIRONMENT", "development")
 # Auto-create tables and seed PostgreSQL on cold start if empty
 if os.environ["DATABASE_URL"].startswith(("postgres://", "postgresql://", "postgresql+")):
     from sqlalchemy import inspect as sa_inspect, select as sa_select
-    from app.database import Base, make_engine, make_session_factory
-    from app.models import Product
+    from app.database import make_engine, make_session_factory
+    from app.models import Base, Product
     from app.seed import seed_database
 
     _boot_engine = make_engine(os.environ["DATABASE_URL"])

@@ -141,9 +141,8 @@ export function ThreeGlassesViewer({
   const [showTrackingMesh, setShowTrackingMesh] = useState(true);
   const [faceDetected, setFaceDetected] = useState(false);
 
-  // Try-On Mode: Webcam vs Demo Model Face
+  // Try-On Mode: Webcam vs Uploaded Photo fallback
   const [useModelFace, setUseModelFace] = useState(false);
-  const [selectedModelIndex, setSelectedModelIndex] = useState(0);
   const [customPhotoUrl, setCustomPhotoUrl] = useState<string | null>(null);
 
   // Camera & FaceLandmarker via standard hooks
@@ -201,8 +200,8 @@ export function ThreeGlassesViewer({
         landmarks: PRESET_MODELS[0].landmarks
       };
     }
-    return PRESET_MODELS[selectedModelIndex] || PRESET_MODELS[0];
-  }, [selectedModelIndex, customPhotoUrl]);
+    return PRESET_MODELS[0];
+  }, [customPhotoUrl]);
 
   // 1. Initialize Three.js Orthographic Scene
   useEffect(() => {
@@ -759,30 +758,10 @@ export function ThreeGlassesViewer({
         </div>
       </div>
 
-      {/* Model Face Selector Bar (visible when in Model Face mode) */}
+      {/* Photo Upload Fallback Bar (visible when camera is unavailable) */}
       {useModelFace && (
         <div className="z-20 flex items-center justify-between gap-2 border-b border-white/10 bg-amber-950/40 px-3.5 py-1.5 backdrop-blur-md">
-          <div className="flex items-center gap-1.5 overflow-x-auto text-xs py-0.5">
-            <span className="text-[10px] uppercase tracking-wider font-semibold text-amber-300 mr-1 shrink-0">
-              Model:
-            </span>
-            {PRESET_MODELS.map((m, idx) => (
-              <button
-                key={m.id}
-                onClick={() => {
-                  setCustomPhotoUrl(null);
-                  setSelectedModelIndex(idx);
-                }}
-                className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium transition-all shrink-0 ${
-                  !customPhotoUrl && selectedModelIndex === idx
-                    ? 'bg-amber-500 text-white font-semibold'
-                    : 'bg-black/40 text-amber-100 hover:bg-black/60'
-                }`}
-              >
-                {m.name}
-              </button>
-            ))}
-
+          <div className="flex items-center gap-2 overflow-x-auto text-xs py-0.5">
             <button
               onClick={() => fileInputRef.current?.click()}
               className="flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] font-medium text-white hover:bg-white/20 shrink-0"

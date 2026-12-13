@@ -40,9 +40,9 @@ export function Admin() {
   // Tabs: 'overview' | 'products' | 'orders'
   const [activeTab, setActiveTab] = useState<'overview' | 'products' | 'orders'>('overview');
 
-  // Login form state for quick admin access
-  const [loginEmail, setLoginEmail] = useState('admin@radar.com');
-  const [loginPassword, setLoginPassword] = useState('AdminRadar2026!');
+  // Login form state for admin access
+  const [loginEmail, setLoginEmail] = useState('');
+  const [loginPassword, setLoginPassword] = useState('');
   const [isLoggingIn, setIsLoggingIn] = useState(false);
 
   // Admin Data States
@@ -435,12 +435,6 @@ export function Admin() {
               {isLoggingIn ? 'Authenticating...' : 'Sign In as Administrator'}
             </button>
           </form>
-
-          <div className="mt-6 pt-5 border-t border-line text-center">
-            <p className="text-[11px] text-ink-400">
-              Pre-configured admin login: <code className="bg-surface-100 px-1 py-0.5 rounded text-ink-700">admin@radar.com</code> / <code className="bg-surface-100 px-1 py-0.5 rounded text-ink-700">AdminRadar2026!</code>
-            </p>
-          </div>
         </div>
       </div>
     );

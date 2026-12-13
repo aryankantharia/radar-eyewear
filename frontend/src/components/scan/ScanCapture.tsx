@@ -1,12 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   CameraOffIcon,
-  SparklesIcon,
   Volume2Icon,
   VolumeXIcon,
   Loader2Icon,
   ScanLineIcon,
-  Maximize2Icon,
   RefreshCwIcon,
   UserXIcon,
   CheckCircle2Icon
@@ -32,117 +30,6 @@ interface ScanCaptureProps {
 
 const STABLE_FRAMES_REQUIRED = 65; // ~2.5 - 3 seconds for smooth, authentic biometric analysis
 
-interface DemoProfileOption {
-  id: string;
-  name: string;
-  avatar: string;
-  result: FaceAnalysisResult;
-  description: string;
-}
-
-const DEMO_PROFILES: DemoProfileOption[] = [
-  {
-    id: 'priya',
-    name: 'Priya',
-    avatar: '👩🏽',
-    description: 'Oval face • Medium • Warm undertone • Monk 4',
-    result: {
-      faceShape: 'oval',
-      faceShapeConfidence: 0.94,
-      measurements: {
-        faceWidthMm: 134,
-        faceHeightMm: 185,
-        jawWidthMm: 116,
-        foreheadWidthMm: 122,
-        pupillaryDistanceMm: 63
-      },
-      sizeCategory: 'medium',
-      monkTone: 4,
-      undertone: 'warm'
-    }
-  },
-  {
-    id: 'marcus',
-    name: 'Marcus',
-    avatar: '👨🏿',
-    description: 'Square face • Wide • Cool undertone • Monk 7',
-    result: {
-      faceShape: 'square',
-      faceShapeConfidence: 0.92,
-      measurements: {
-        faceWidthMm: 146,
-        faceHeightMm: 182,
-        jawWidthMm: 138,
-        foreheadWidthMm: 134,
-        pupillaryDistanceMm: 65
-      },
-      sizeCategory: 'wide',
-      monkTone: 7,
-      undertone: 'cool'
-    }
-  },
-  {
-    id: 'elena',
-    name: 'Elena',
-    avatar: '👩🏻',
-    description: 'Heart face • Narrow • Cool undertone • Monk 2',
-    result: {
-      faceShape: 'heart',
-      faceShapeConfidence: 0.91,
-      measurements: {
-        faceWidthMm: 125,
-        faceHeightMm: 176,
-        jawWidthMm: 104,
-        foreheadWidthMm: 126,
-        pupillaryDistanceMm: 62
-      },
-      sizeCategory: 'narrow',
-      monkTone: 2,
-      undertone: 'cool'
-    }
-  },
-  {
-    id: 'aarav',
-    name: 'Aarav',
-    avatar: '👨🏽',
-    description: 'Round face • Medium • Warm undertone • Monk 5',
-    result: {
-      faceShape: 'round',
-      faceShapeConfidence: 0.89,
-      measurements: {
-        faceWidthMm: 138,
-        faceHeightMm: 174,
-        jawWidthMm: 124,
-        foreheadWidthMm: 126,
-        pupillaryDistanceMm: 63
-      },
-      sizeCategory: 'medium',
-      monkTone: 5,
-      undertone: 'warm'
-    }
-  },
-  {
-    id: 'kai',
-    name: 'Kai',
-    avatar: '🧑🏼',
-    description: 'Diamond face • Medium • Neutral undertone • Monk 3',
-    result: {
-      faceShape: 'diamond',
-      faceShapeConfidence: 0.90,
-      measurements: {
-        faceWidthMm: 136,
-        faceHeightMm: 188,
-        jawWidthMm: 110,
-        foreheadWidthMm: 114,
-        pupillaryDistanceMm: 63
-      },
-      sizeCategory: 'medium',
-      monkTone: 3,
-      undertone: 'neutral'
-    }
-  }
-];
-
 export function ScanCapture({ onCaptured, onFallbackToManual }: ScanCaptureProps) {
   const { videoRef, status: cameraStatus, start, stop } = useCamera();
   const { landmarkerRef, status: modelStatus } = useFaceLandmarker(true, 2);
@@ -157,8 +44,6 @@ export function ScanCapture({ onCaptured, onFallbackToManual }: ScanCaptureProps
   const [captureProgress, setCaptureProgress] = useState(0);
   const [currentStage, setCurrentStage] = useState('Align your face in the guide');
   const [runtimeError, setRuntimeError] = useState(false);
-  const [showDemoModal, setShowDemoModal] = useState(false);
-  const [isSimulatingDemo, setIsSimulatingDemo] = useState(false);
   const [slowInit, setSlowInit] = useState(false);
 
   const [liveTelemetry, setLiveTelemetry] = useState<{
@@ -228,169 +113,9 @@ export function ScanCapture({ onCaptured, onFallbackToManual }: ScanCaptureProps
     }
   }, [cameraStatus, modelStatus]);
 
-  // Handle instant demo profile simulation
-  const handleSelectDemo = (demo: DemoProfileOption) => {
-    setShowDemoModal(false);
-    setIsSimulatingDemo(true);
-    let step = 0;
-    const totalSteps = 36;
-
-    const interval = window.setInterval(() => {
-      step += 1;
-      const progress = step / totalSteps;
-      setCaptureProgress(progress);
-      setFaceDetected(true);
-
-      if (progress < 0.25) {
-        setCurrentStage('Aligning 3D facial landmark mesh (478 pts)…');
-        setLiveTelemetry({ shape: 'Calibrating…', widthMm: demo.result.measurements.faceWidthMm, ipdMm: 63 });
-      } else if (progress < 0.6) {
-        setCurrentStage('Computing temple width, jaw angle & facial proportions…');
-        setLiveTelemetry({
-          shape: demo.result.faceShape,
-          widthMm: demo.result.measurements.faceWidthMm,
-          ipdMm: demo.result.measurements.pupillaryDistanceMm
-        });
-        if (step % 7 === 0) playScanBlip(820);
-      } else if (progress < 0.9) {
-        setCurrentStage('Evaluating skin chromaticity, Monk Scale & undertone…');
-        setLiveTelemetry({
-          shape: demo.result.faceShape,
-          widthMm: demo.result.measurements.faceWidthMm,
-          ipdMm: demo.result.measurements.pupillaryDistanceMm,
-          undertone: demo.result.undertone,
-          monkTone: demo.result.monkTone
-        });
-        if (step % 7 === 0) playScanBlip(950);
-      } else {
-        setCurrentStage('Calibrating optical geometry & synthesis complete!');
-      }
-
-      if (step >= totalSteps) {
-        window.clearInterval(interval);
-        playScanSuccessChime();
-        setTimeout(() => {
-          onCaptured(demo.result);
-        }, 400);
-      }
-    }, 55);
-  };
-
-  // Holographic canvas animation during demo simulation
-  useEffect(() => {
-    if (!isSimulatingDemo) return;
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    let animId: number;
-    let sweepY = 0.2;
-    let sweepDir = 1;
-
-    const renderSim = () => {
-      if (canvas.width !== 640 || canvas.height !== 480) {
-        canvas.width = 640;
-        canvas.height = 480;
-      }
-      const w = canvas.width;
-      const h = canvas.height;
-
-      ctx.clearRect(0, 0, w, h);
-
-      ctx.save();
-      // Grid
-      ctx.strokeStyle = 'rgba(77, 124, 15, 0.12)';
-      ctx.lineWidth = 1;
-      for (let x = 0; x < w; x += 36) {
-        ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, h);
-        ctx.stroke();
-      }
-      for (let y = 0; y < h; y += 36) {
-        ctx.beginPath();
-        ctx.moveTo(0, y);
-        ctx.lineTo(w, y);
-        ctx.stroke();
-      }
-
-      // Facial wireframe silhouette
-      const cx = w / 2;
-      const cy = h * 0.48;
-      const rx = 100;
-      const ry = 140;
-
-      ctx.strokeStyle = 'rgba(77, 124, 15, 0.5)';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
-      ctx.stroke();
-
-      // Feature dots
-      ctx.fillStyle = '#4D7C0F';
-      const simPoints = [
-        { x: cx - 40, y: cy - 22 },
-        { x: cx + 40, y: cy - 22 },
-        { x: cx - 36, y: cy - 20 },
-        { x: cx + 36, y: cy - 20 },
-        { x: cx, y: cy + 12 },
-        { x: cx - 26, y: cy + 50 },
-        { x: cx + 26, y: cy + 50 },
-        { x: cx, y: cy + 54 },
-        { x: cx - 82, y: cy - 25 },
-        { x: cx + 82, y: cy - 25 },
-        { x: cx - 68, y: cy + 62 },
-        { x: cx + 68, y: cy + 62 },
-        { x: cx, y: cy + 115 }
-      ];
-
-      simPoints.forEach((pt) => {
-        ctx.beginPath();
-        ctx.arc(pt.x, pt.y, 3, 0, Math.PI * 2);
-        ctx.fill();
-      });
-
-      // Eye line
-      ctx.beginPath();
-      ctx.moveTo(cx - 48, cy - 22);
-      ctx.lineTo(cx + 48, cy - 22);
-      ctx.strokeStyle = 'rgba(77, 124, 15, 0.7)';
-      ctx.stroke();
-
-      // Sweeping laser
-      sweepY += 0.018 * sweepDir;
-      if (sweepY > 0.82) sweepDir = -1;
-      if (sweepY < 0.18) sweepDir = 1;
-
-      const laserPixelY = h * sweepY;
-      const laserGrad = ctx.createLinearGradient(0, laserPixelY - 14, 0, laserPixelY + 14);
-      laserGrad.addColorStop(0, 'rgba(77, 124, 15, 0)');
-      laserGrad.addColorStop(0.5, 'rgba(77, 124, 15, 0.55)');
-      laserGrad.addColorStop(1, 'rgba(77, 124, 15, 0)');
-
-      ctx.fillStyle = laserGrad;
-      ctx.fillRect(0, laserPixelY - 14, w, 28);
-
-      ctx.strokeStyle = '#4D7C0F';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(0, laserPixelY);
-      ctx.lineTo(w, laserPixelY);
-      ctx.stroke();
-
-      ctx.restore();
-
-      animId = requestAnimationFrame(renderSim);
-    };
-
-    animId = requestAnimationFrame(renderSim);
-    return () => cancelAnimationFrame(animId);
-  }, [isSimulatingDemo]);
-
   // Main camera detection loop with real-time biometric canvas rendering
   useEffect(() => {
-    if (cameraStatus !== 'granted' || modelStatus !== 'ready' || isSimulatingDemo) return;
+    if (cameraStatus !== 'granted' || modelStatus !== 'ready') return;
 
     let scanLaserY = 0.2;
     let scanLaserDir = 1;
@@ -622,7 +347,7 @@ export function ScanCapture({ onCaptured, onFallbackToManual }: ScanCaptureProps
     return () => {
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
     };
-  }, [cameraStatus, modelStatus, landmarkerRef, onCaptured, videoRef, isSimulatingDemo]);
+  }, [cameraStatus, modelStatus, landmarkerRef, onCaptured, videoRef]);
 
   // Denied / Error fallback card
   if (cameraStatus === 'denied' || cameraStatus === 'unavailable' || modelStatus === 'error' || runtimeError) {
@@ -636,24 +361,16 @@ export function ScanCapture({ onCaptured, onFallbackToManual }: ScanCaptureProps
         </h2>
         <p className="mt-2 text-xs sm:text-sm text-ink-600 leading-relaxed">
           {modelStatus === 'error'
-            ? "The on-device face scan engine couldn't load. You can try our Instant AI Scan Demo with realistic face profiles or enter details manually."
-            : "Camera permission is currently blocked or unavailable. You can allow it in your browser's address bar, or immediately experience the AI recommendation engine with our instant demo profiles."}
+            ? "The on-device face scan engine couldn't load. Please retry or enter your measurements manually."
+            : "Camera permission is currently blocked or unavailable. Please allow camera access in your browser's address bar, or enter your measurements manually."}
         </p>
 
         <div className="mt-6 flex flex-col gap-2.5">
           <button
-            onClick={() => setShowDemoModal(true)}
-            className="inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-scan px-6 text-sm font-semibold text-white shadow-lift transition-all hover:bg-scan-700 hover:shadow-md"
-          >
-            <SparklesIcon className="h-4 w-4" />
-            <span>Choose an Instant Demo Face</span>
-          </button>
-
-          <button
             onClick={start}
-            className="flex items-center justify-center gap-2 rounded-full border border-line bg-paper px-6 py-3 text-xs font-semibold text-ink-700 hover:bg-surface"
+            className="inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-scan px-6 text-sm font-semibold text-white shadow-lift transition-all hover:bg-scan-700"
           >
-            <RefreshCwIcon className="h-3.5 w-3.5 text-scan" />
+            <RefreshCwIcon className="h-4 w-4" />
             <span>Retry Camera Access</span>
           </button>
 
@@ -664,54 +381,6 @@ export function ScanCapture({ onCaptured, onFallbackToManual }: ScanCaptureProps
             Enter details manually without camera
           </button>
         </div>
-
-        {/* Demo Modal */}
-        {showDemoModal && renderDemoModal()}
-      </div>
-    );
-  }
-
-  function renderDemoModal() {
-    return (
-      <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs animate-in fade-in">
-        <div className="w-full max-w-md rounded-3xl bg-surface p-6 shadow-lift text-left border border-line">
-          <div className="flex items-center justify-between border-b border-line pb-4">
-            <div>
-              <h3 className="font-display text-xl text-ink font-semibold">Test Instant Scan Demo</h3>
-              <p className="text-xs text-ink-500">Pick any face shape to test real-time optical recommendations</p>
-            </div>
-            <button
-              onClick={() => setShowDemoModal(false)}
-              className="rounded-full p-1.5 text-ink-500 hover:bg-paper"
-            >
-              ✕
-            </button>
-          </div>
-
-          <div className="mt-4 space-y-2.5">
-            {DEMO_PROFILES.map((demo) => (
-              <button
-                key={demo.id}
-                onClick={() => handleSelectDemo(demo)}
-                className="flex w-full items-center gap-3.5 rounded-2xl border border-line bg-paper p-3.5 text-left transition-all hover:border-scan hover:bg-scan-50"
-              >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-surface text-2xl shadow-xs">
-                  {demo.avatar}
-                </span>
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2">
-                    <p className="font-semibold text-ink text-sm">{demo.name}</p>
-                    <span className="rounded-full bg-scan-100 px-2 py-0.5 text-[10px] font-semibold text-scan-800 capitalize">
-                      {demo.result.faceShape}
-                    </span>
-                  </div>
-                  <p className="text-xs text-ink-500 truncate mt-0.5">{demo.description}</p>
-                </div>
-                <Maximize2Icon className="h-4 w-4 text-scan opacity-60" />
-              </button>
-            ))}
-          </div>
-        </div>
       </div>
     );
   }
@@ -721,13 +390,13 @@ export function ScanCapture({ onCaptured, onFallbackToManual }: ScanCaptureProps
       {/* Top Header Bar */}
       <div className="flex items-center justify-between px-1">
         <div className="flex items-center gap-2">
-          {faceDetected || isSimulatingDemo ? (
+          {faceDetected ? (
             <CheckCircle2Icon className="h-4 w-4 text-emerald-600 animate-pulse" />
           ) : (
             <span className="flex h-2.5 w-2.5 rounded-full bg-amber-400 animate-ping" />
           )}
           <span className="text-xs font-bold uppercase tracking-wider text-ink-700">
-            {faceDetected || isSimulatingDemo
+            {faceDetected
               ? 'Face Detected • 478 Landmarks'
               : 'Searching • No Face Found'}
           </span>
@@ -740,13 +409,6 @@ export function ScanCapture({ onCaptured, onFallbackToManual }: ScanCaptureProps
           >
             {soundOn ? <Volume2Icon className="h-3.5 w-3.5 text-scan" /> : <VolumeXIcon className="h-3.5 w-3.5" />}
             <span className="font-medium">{soundOn ? 'Audio On' : 'Muted'}</span>
-          </button>
-          <button
-            onClick={() => setShowDemoModal(true)}
-            className="flex items-center gap-1.5 rounded-full border border-scan/30 bg-scan-50 px-3.5 py-1.5 text-xs font-semibold text-scan-800 hover:bg-scan-100 shadow-2xs transition-colors"
-          >
-            <SparklesIcon className="h-3.5 w-3.5 text-scan" />
-            <span>Demo Faces</span>
           </button>
         </div>
       </div>
@@ -768,17 +430,17 @@ export function ScanCapture({ onCaptured, onFallbackToManual }: ScanCaptureProps
         {/* HUD Targeting Brackets */}
         <div className="pointer-events-none absolute inset-6 flex flex-col justify-between">
           <div className="flex justify-between">
-            <span className={`h-6 w-6 border-l-2 border-t-2 transition-colors duration-300 ${faceDetected || isSimulatingDemo ? 'border-scan' : 'border-amber-400/60'}`} />
-            <span className={`h-6 w-6 border-r-2 border-t-2 transition-colors duration-300 ${faceDetected || isSimulatingDemo ? 'border-scan' : 'border-amber-400/60'}`} />
+            <span className={`h-6 w-6 border-l-2 border-t-2 transition-colors duration-300 ${faceDetected ? 'border-scan' : 'border-amber-400/60'}`} />
+            <span className={`h-6 w-6 border-r-2 border-t-2 transition-colors duration-300 ${faceDetected ? 'border-scan' : 'border-amber-400/60'}`} />
           </div>
           <div className="flex justify-between">
-            <span className={`h-6 w-6 border-l-2 border-b-2 transition-colors duration-300 ${faceDetected || isSimulatingDemo ? 'border-scan' : 'border-amber-400/60'}`} />
-            <span className={`h-6 w-6 border-r-2 border-b-2 transition-colors duration-300 ${faceDetected || isSimulatingDemo ? 'border-scan' : 'border-amber-400/60'}`} />
+            <span className={`h-6 w-6 border-l-2 border-b-2 transition-colors duration-300 ${faceDetected ? 'border-scan' : 'border-amber-400/60'}`} />
+            <span className={`h-6 w-6 border-r-2 border-b-2 transition-colors duration-300 ${faceDetected ? 'border-scan' : 'border-amber-400/60'}`} />
           </div>
         </div>
 
         {/* Prominent "No Face Found" Alert Overlay */}
-        {!faceDetected && !isSimulatingDemo && cameraStatus === 'granted' && modelStatus === 'ready' && (
+        {!faceDetected && cameraStatus === 'granted' && modelStatus === 'ready' && (
           <div className="absolute inset-0 z-10 flex flex-col items-center justify-center p-6 text-center pointer-events-none animate-in fade-in duration-200">
             <div className="flex flex-col items-center rounded-2xl bg-ink-950/80 px-6 py-4.5 backdrop-blur-md border border-amber-500/40 text-white shadow-lift max-w-xs">
               <div className="flex h-11 w-11 items-center justify-center rounded-full bg-amber-500/20 text-amber-400 mb-2.5 border border-amber-500/30">
@@ -800,35 +462,28 @@ export function ScanCapture({ onCaptured, onFallbackToManual }: ScanCaptureProps
             rx="92"
             ry="128"
             fill="none"
-            stroke={faceDetected || isSimulatingDemo ? '#4D7C0F' : 'rgba(245, 158, 11, 0.65)'}
-            strokeWidth={faceDetected || isSimulatingDemo ? '2.5' : '1.8'}
-            strokeDasharray={faceDetected || isSimulatingDemo ? undefined : '8 6'}
+            stroke={faceDetected ? '#4D7C0F' : 'rgba(245, 158, 11, 0.65)'}
+            strokeWidth={faceDetected ? '2.5' : '1.8'}
+            strokeDasharray={faceDetected ? undefined : '8 6'}
             className="transition-all duration-300"
           />
         </svg>
 
         {/* Loading / Requesting Camera Overlay */}
-        {(cameraStatus === 'requesting' || modelStatus === 'loading') && !isSimulatingDemo && (
+        {(cameraStatus === 'requesting' || modelStatus === 'loading') && (
           <div className="absolute inset-0 flex flex-col items-center justify-center p-6 bg-ink-950/85 text-white backdrop-blur-sm text-center">
             <Loader2Icon className="h-8 w-8 animate-spin text-scan" />
             <span className="mt-3 text-xs font-bold tracking-wider uppercase text-white/95">
               {cameraStatus === 'requesting' ? 'Initializing High-Res Camera…' : 'Loading On-Device 478pt Mesh…'}
             </span>
 
-            {/* Slow initialization guidance with immediate action options */}
+            {/* Slow initialization guidance with immediate action option */}
             {slowInit && (
               <div className="mt-4 max-w-sm rounded-2xl bg-white/10 p-3.5 text-xs text-white/90 backdrop-blur-md border border-white/15 animate-in fade-in">
                 <p className="leading-snug">
-                  Please tap <strong>Allow</strong> on your browser&apos;s camera prompt, or proceed immediately without camera:
+                  Please tap <strong>Allow</strong> on your browser&apos;s camera prompt, or enter your measurements manually:
                 </p>
                 <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
-                  <button
-                    onClick={() => setShowDemoModal(true)}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-scan px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs hover:bg-scan-700 transition-colors"
-                  >
-                    <SparklesIcon className="h-3 w-3" />
-                    <span>Try Demo Face</span>
-                  </button>
                   <button
                     onClick={onFallbackToManual}
                     className="inline-flex items-center rounded-full border border-white/30 bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-white/20 transition-colors"
@@ -842,7 +497,7 @@ export function ScanCapture({ onCaptured, onFallbackToManual }: ScanCaptureProps
         )}
 
         {/* Real-time Telemetry Pill */}
-        {(faceDetected || isSimulatingDemo) && (
+        {faceDetected && (
           <div className="absolute top-4 left-4 right-4 flex items-center justify-between text-[11px] font-mono text-white/90 z-10">
             <div className="flex items-center gap-1.5 rounded-full bg-black/65 px-3 py-1 backdrop-blur-md border border-white/10">
               <ScanLineIcon className="h-3 w-3 text-emerald-400" />
@@ -857,7 +512,7 @@ export function ScanCapture({ onCaptured, onFallbackToManual }: ScanCaptureProps
         )}
 
         {/* Bottom Multi-Stage Progress Card */}
-        {(cameraStatus === 'granted' || isSimulatingDemo) && (
+        {cameraStatus === 'granted' && (
           <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950 via-slate-950/80 to-transparent p-5">
             <div className="flex items-center justify-between text-xs text-white">
               <span className="font-medium tracking-wide">{currentStage}</span>
@@ -872,7 +527,7 @@ export function ScanCapture({ onCaptured, onFallbackToManual }: ScanCaptureProps
               />
             </div>
             <p className="mt-2 text-center text-[11px] text-white/70">
-              {faceDetected || isSimulatingDemo
+              {faceDetected
                 ? '✓ Face Detected • Hold steady to complete scan'
                 : 'Center your face within the guide frame to start scan'}
             </p>
@@ -881,15 +536,7 @@ export function ScanCapture({ onCaptured, onFallbackToManual }: ScanCaptureProps
       </div>
 
       {/* Below Viewport Actions */}
-      <div className="mt-4 flex flex-col sm:flex-row items-center justify-between gap-3 px-1 text-xs">
-        <button
-          onClick={() => setShowDemoModal(true)}
-          className="inline-flex items-center gap-2 rounded-full border border-scan/25 bg-scan-50 px-4 py-2 font-semibold text-scan-800 hover:bg-scan-100 transition-colors shadow-2xs"
-        >
-          <SparklesIcon className="h-3.5 w-3.5 text-scan" />
-          <span>Instant Demo Profiles (Priya, Marcus, Elena, Kai)</span>
-        </button>
-
+      <div className="mt-4 flex items-center justify-end px-1 text-xs">
         <button
           onClick={onFallbackToManual}
           className="font-medium text-ink-500 hover:text-ink hover:underline"
@@ -897,9 +544,6 @@ export function ScanCapture({ onCaptured, onFallbackToManual }: ScanCaptureProps
           Enter measurements manually
         </button>
       </div>
-
-      {/* Demo Selection Modal */}
-      {showDemoModal && renderDemoModal()}
     </div>
   );
 }

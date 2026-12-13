@@ -145,6 +145,16 @@ export const api = {
   adminOrders: (page = 1, pageSize = 20, status?: string) => send<OrderPage>(`/admin/orders?${queryString({page, pageSize, status})}`),
   updateOrderStatus: (orderId: string, status: string) => send<{order: Order}>(`/admin/orders/${encodeURIComponent(orderId)}`, json('PATCH', {status})),
   adminStats: () => send<AdminStats>('/admin/stats'),
+  adminDbTables: () => send<{tables: Array<{name: string; rowCount: number; columns: string[]}>}>('/admin/db/tables'),
+  adminDbTableRows: (table: string, page = 1, pageSize = 25) => send<{
+    table: string;
+    columns: string[];
+    rows: Record<string, unknown>[];
+    total: number;
+    page: number;
+    pageSize: number;
+    totalPages: number;
+  }>(`/admin/db/table/${encodeURIComponent(table)}?${queryString({page, pageSize})}`),
 }
 
 export const LENSES: Record<LensId, {label: string; pricePaise: number}> = {

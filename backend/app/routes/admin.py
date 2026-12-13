@@ -4,7 +4,7 @@ from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, Query, Response, status
 from pydantic import Field, field_validator, model_validator
-from sqlalchemy import func, select
+from sqlalchemy import func, inspect, select, text
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, selectinload
 
@@ -286,5 +286,96 @@ def admin_stats(db: Annotated[Session, Depends(get_db)]) -> AdminStats:
         active_products=active_products,
         low_stock_variants=low_stock,
         recent_orders=[order_out(o) for o in recent],
+    )
+
+
+ALLOWED_DB_TABLES = (
+    'products',
+    'variants',
+    'users',
+    'orders',
+    'order_items',
+    'refresh_sessions',
+)
+REDACTED_DB_COLUMNS = {'password_hash', 'token_hash'}
+
+
+class DbTableSummary(APIModel):
+    name: str
+    row_count: int
+    columns: list[str]
+
+
+class DbTablesOut(APIModel):
+    tables: list[DbTableSummary]
+
+
+class DbTableRowsOut(APIModel):
+    table: str
+    columns: list[str]
+    rows: list[dict[str, object | None]]
+    total: int
+    page: int
+    page_size: int
+    total_pages: int
+
+
+@router.get('/db/tables', response_model=DbTablesOut)
+def admin_db_tables(db: Annotated[Session, Depends(get_db)]) -> DbTablesOut:
+    inspector = inspect(db.get_bind())
+    existing = set(inspector.get_table_names())
+    summaries: list[DbTableSummary] = []
+    for table in ALLOWED_DB_TABLES:
+        if table not in existing:
+            continue
+        cols = [
+            col['name']
+            for col in inspector.get_columns(table)
+            if col['name'] not in REDACTED_DB_COLUMNS
+        ]
+        count = int(db.execute(text(f'SELECT COUNT(*) FROM "{table}"')).scalar() or 0)
+        summaries.append(DbTableSummary(name=table, row_count=count, columns=cols))
+    return DbTablesOut(tables=summaries)
+
+
+@router.get('/db/table/{table_name}', response_model=DbTableRowsOut)
+def admin_db_table_rows(
+    table_name: str,
+    db: Annotated[Session, Depends(get_db)],
+    page: Annotated[int, Query(ge=1, le=100000)] = 1,
+    page_size: Annotated[int, Query(alias='pageSize', ge=1, le=100)] = 25,
+) -> DbTableRowsOut:
+    if table_name not in ALLOWED_DB_TABLES:
+        raise APIError(404, 'TABLE_NOT_FOUND', 'Unknown or restricted database table.')
+    inspector = inspect(db.get_bind())
+    if table_name not in set(inspector.get_table_names()):
+        raise APIError(404, 'TABLE_NOT_FOUND', 'Table does not exist.')
+    cols = [
+        col['name']
+        for col in inspector.get_columns(table_name)
+        if col['name'] not in REDACTED_DB_COLUMNS
+    ]
+    quoted_cols = ', '.join(f'"{c}"' for c in cols)
+    total = int(db.execute(text(f'SELECT COUNT(*) FROM "{table_name}"')).scalar() or 0)
+    offset = (page - 1) * page_size
+    result = db.execute(
+        text(f'SELECT {quoted_cols} FROM "{table_name}" LIMIT :limit OFFSET :offset'),
+        {'limit': page_size, 'offset': offset},
+    )
+    rows: list[dict[str, object | None]] = []
+    for row in result.mappings():
+        clean: dict[str, object | None] = {}
+        for k, v in row.items():
+            clean[k] = v if isinstance(v, (str, int, float, bool)) or v is None else str(v)
+        rows.append(clean)
+    total_pages = max(1, (total + page_size - 1) // page_size)
+    return DbTableRowsOut(
+        table=table_name,
+        columns=cols,
+        rows=rows,
+        total=total,
+        page=page,
+        page_size=page_size,
+        total_pages=total_pages,
     )
 

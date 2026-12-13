@@ -10,7 +10,7 @@
     "shape": "square",
     "material": "Acetate",
     "gender": "unisex",
-    "price_paise": 1650000,
+    "price_paise": 825000,
     "image": "/models/glasses/previews/square.png",
     "images": [
       "/models/glasses/previews/square.png"
@@ -95,7 +95,7 @@
     "shape": "round",
     "material": "Acetate",
     "gender": "unisex",
-    "price_paise": 1580000,
+    "price_paise": 790000,
     "image": "/models/glasses/previews/round.png",
     "images": [
       "/models/glasses/previews/round.png"
@@ -180,7 +180,7 @@
     "shape": "aviator",
     "material": "Titanium",
     "gender": "unisex",
-    "price_paise": 2240000,
+    "price_paise": 1120000,
     "image": "/models/glasses/previews/aviator.png",
     "images": [
       "/models/glasses/previews/aviator.png"
@@ -265,7 +265,7 @@
     "shape": "rimless",
     "material": "Titanium",
     "gender": "unisex",
-    "price_paise": 2490000,
+    "price_paise": 1245000,
     "image": "/models/glasses/previews/rimless.png",
     "images": [
       "/models/glasses/previews/rimless.png"
@@ -350,7 +350,7 @@
     "shape": "geometric",
     "material": "Acetate",
     "gender": "unisex",
-    "price_paise": 1890000,
+    "price_paise": 945000,
     "image": "/models/glasses/previews/geometric.png",
     "images": [
       "/models/glasses/previews/geometric.png"
@@ -435,7 +435,7 @@
     "shape": "oval",
     "material": "Metal",
     "gender": "women",
-    "price_paise": 1420000,
+    "price_paise": 710000,
     "image": "/models/glasses/previews/oval.png",
     "images": [
       "/models/glasses/previews/oval.png"
@@ -520,7 +520,7 @@
     "shape": "cat-eye",
     "material": "Acetate",
     "gender": "women",
-    "price_paise": 1750000,
+    "price_paise": 875000,
     "image": "/models/glasses/previews/cat-eye.png",
     "images": [
       "/models/glasses/previews/cat-eye.png"
@@ -605,7 +605,7 @@
     "shape": "rectangle",
     "material": "Mixed",
     "gender": "men",
-    "price_paise": 1680000,
+    "price_paise": 840000,
     "image": "/models/glasses/previews/rectangle.png",
     "images": [
       "/models/glasses/previews/rectangle.png"
@@ -690,7 +690,7 @@
     "shape": "geometric",
     "material": "Titanium",
     "gender": "unisex",
-    "price_paise": 2650000,
+    "price_paise": 1325000,
     "image": "/models/glasses/previews/geometric.png",
     "images": [
       "/models/glasses/previews/geometric.png"
@@ -775,7 +775,7 @@
     "shape": "rimless",
     "material": "Titanium",
     "gender": "men",
-    "price_paise": 2850000,
+    "price_paise": 1425000,
     "image": "/models/glasses/previews/rimless.png",
     "images": [
       "/models/glasses/previews/rimless.png"
@@ -860,7 +860,7 @@
     "shape": "cat-eye",
     "material": "Mixed",
     "gender": "women",
-    "price_paise": 1920000,
+    "price_paise": 960000,
     "image": "/models/glasses/previews/cat-eye.png",
     "images": [
       "/models/glasses/previews/cat-eye.png"
@@ -945,7 +945,7 @@
     "shape": "square",
     "material": "Acetate",
     "gender": "men",
-    "price_paise": 1790000,
+    "price_paise": 895000,
     "image": "/models/glasses/previews/square.png",
     "images": [
       "/models/glasses/previews/square.png"
@@ -1030,7 +1030,7 @@
     "shape": "oval",
     "material": "Metal",
     "gender": "unisex",
-    "price_paise": 2100000,
+    "price_paise": 1050000,
     "image": "/models/glasses/previews/oval.png",
     "images": [
       "/models/glasses/previews/oval.png"
@@ -1115,7 +1115,7 @@
     "shape": "geometric",
     "material": "Metal",
     "gender": "unisex",
-    "price_paise": 1540000,
+    "price_paise": 770000,
     "image": "/models/glasses/previews/geometric.png",
     "images": [
       "/models/glasses/previews/geometric.png"
@@ -1200,7 +1200,7 @@
     "shape": "rectangle",
     "material": "Acetate",
     "gender": "women",
-    "price_paise": 1480000,
+    "price_paise": 740000,
     "image": "/models/glasses/previews/rectangle.png",
     "images": [
       "/models/glasses/previews/rectangle.png"
@@ -1285,7 +1285,7 @@
     "shape": "aviator",
     "material": "Mixed",
     "gender": "men",
-    "price_paise": 2350000,
+    "price_paise": 1175000,
     "image": "/models/glasses/previews/aviator.png",
     "images": [
       "/models/glasses/previews/aviator.png"

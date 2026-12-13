@@ -305,7 +305,8 @@ export function ThreeGlassesViewer({
           : activeLens?.id === 'photochromic'
             ? '#4A3B2C'
             : '#1E293B',
-      lensOpacity: activeLens?.id === 'standard' ? 0.20 : 0.45
+      lensOpacity: activeLens?.id === 'standard' ? 0.20 : 0.45,
+      modelUrl: activeProduct.tags?.find((t) => t.startsWith('model:'))?.slice(6) || undefined
     };
 
     // Show studio-textured fallback immediately, then swap in real GLTF 3D model once loaded

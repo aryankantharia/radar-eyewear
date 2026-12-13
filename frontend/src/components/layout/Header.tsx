@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, NavLink, useNavigate } from '../../navigation';
-import { ShoppingBagIcon, UserIcon, MenuIcon, XIcon, ScanFaceIcon, ShieldCheckIcon } from 'lucide-react';
+import { ShoppingBagIcon, UserIcon, MenuIcon, XIcon, ScanFaceIcon } from 'lucide-react';
 import { useCart } from '../../contexts/CartContext';
 import { useAuth } from '../../contexts/AuthContext';
 
@@ -15,7 +15,7 @@ const NAV_LINKS = [
 
 export function Header() {
   const { itemCount } = useCart();
-  const { isAuthenticated, user } = useAuth();
+  const { isAuthenticated } = useAuth();
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -52,16 +52,6 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          {user?.role === 'admin' && (
-            <Link
-              to="/admin"
-              className="flex items-center gap-1 rounded-full bg-primary-100 px-3 py-1.5 text-xs font-bold text-primary-800 transition-colors hover:bg-primary-200"
-              aria-label="Admin Portal"
-            >
-              <ShieldCheckIcon className="h-3.5 w-3.5" />
-              <span>Admin</span>
-            </Link>
-          )}
           <button
             onClick={() => navigate('/scan')}
             className="hidden items-center gap-1.5 rounded-full bg-scan px-4 py-2 text-sm font-semibold text-white transition-colors duration-150 hover:bg-scan-700 sm:flex">
@@ -113,16 +103,6 @@ export function Header() {
             
                 {link.label}
               </NavLink>
-          )}
-          {user?.role === 'admin' && (
-            <NavLink
-              to="/admin"
-              onClick={() => setMenuOpen(false)}
-              className="flex items-center gap-2 text-base font-bold text-primary-700"
-            >
-              <ShieldCheckIcon className="h-4 w-4" />
-              Admin Portal
-            </NavLink>
           )}
             <button
             onClick={() => {

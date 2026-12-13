@@ -15,7 +15,7 @@ export interface AdminStats {totalRevenuePaise: number; totalOrders: number; tot
 export interface Recommendation {product: Product; score: number; reasons: string[]; matchScore: number; fitRating: 'Great' | 'Okay' | 'Tight' | 'Loose'; recommendedVariantId: string; breakdown: {shape: number; fit: number; colour: number; history: number; popularity: number}}
 export interface FaceProfile {faceShape: string; faceWidth: number; undertone: string; limit?: number; purchasedProductIds?: string[]}
 export type VariantInput = Omit<Variant, 'productId'>
-export interface ProductInput {id: string; name: string; description: string; shape: string; gender: string; pricePaise: number; image: string; images: string[]; rating?: number; reviewCount?: number; frameWidthMm: number; material: string; tags: string[]; isActive: boolean; variants: VariantInput[]}
+export interface ProductInput {id: string; name: string; brand?: string; description: string; shape: string; gender: string; pricePaise: number; image: string; images: string[]; rating?: number; reviewCount?: number; frameWidthMm: number; material: string; tags: string[]; isActive: boolean; isFeatured?: boolean; isTrending?: boolean; variants: VariantInput[]}
 interface AuthResponse {user: User; accessToken: string; tokenType: string; expiresIn: number}
 export class APIError extends Error {
   constructor(public code: string, message: string, public details: unknown = null, public status = 0) {super(message); this.name = 'APIError'}

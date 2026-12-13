@@ -12,12 +12,27 @@ import {
   ExternalLinkIcon,
   LogOutIcon,
   CheckIcon,
-  SlidersIcon
+  SlidersIcon,
+  PencilIcon,
+  Trash2Icon,
+  BoxIcon
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { useAuth } from '../contexts/AuthContext';
 import { api, type Product, type Order, type AdminStats } from '../utils/transport';
 import { formatInr } from '../utils/currency';
+
+const MODEL_3D_PRESETS = [
+  { label: 'Auto-match by frame shape', value: '' },
+  { label: 'Classic Square (.glb)', value: '/models/glasses/glasses-5c.glb' },
+  { label: 'Round Vintage (.glb)', value: '/models/glasses/glasses-7.glb' },
+  { label: 'Aviator Wireframe (.glb)', value: '/models/glasses/glasses-11c.glb' },
+  { label: 'Cat-Eye Sculpted (.glb)', value: '/models/glasses/glasses-12.glb' },
+  { label: 'Oval Minimal (.glb)', value: '/models/glasses/glasses-6.glb' },
+  { label: 'Geometric Browline (.glb)', value: '/models/glasses/glasses-7c.glb' },
+  { label: 'Rimless Titanium (.glb)', value: '/models/glasses/glasses-1-.glb' },
+  { label: 'Bold Acetate (.glb)', value: '/models/glasses/glasses-8c.glb' },
+];
 
 export function Admin() {
   const { user, login, logout, isLoading: authLoading } = useAuth();
@@ -44,14 +59,38 @@ export function Admin() {
   const [newProdName, setNewProdName] = useState('');
   const [newProdBrand, setNewProdBrand] = useState('Radar Signature');
   const [newProdShape, setNewProdShape] = useState('square');
+  const [newProdGender, setNewProdGender] = useState<'unisex' | 'men' | 'women'>('unisex');
   const [newProdMaterial, setNewProdMaterial] = useState('acetate');
-  const [newProdPrice, setNewProdPrice] = useState(12499);
+  const [newProdPrice, setNewProdPrice] = useState(4999);
   const [newProdWidth, setNewProdWidth] = useState(136);
+  const [newProdImage, setNewProdImage] = useState('');
+  const [newProdModel3D, setNewProdModel3D] = useState('');
   const [newProdDesc, setNewProdDesc] = useState('');
   const [newProdColor, setNewProdColor] = useState('Jet Black');
   const [newProdHex, setNewProdHex] = useState('#1C1917');
   const [newProdStock, setNewProdStock] = useState(25);
   const [isSubmittingProduct, setIsSubmittingProduct] = useState(false);
+
+  // Edit Product Modal State
+  const [editingProduct, setEditingProduct] = useState<Product | null>(null);
+  const [editName, setEditName] = useState('');
+  const [editBrand, setEditBrand] = useState('');
+  const [editShape, setEditShape] = useState('square');
+  const [editGender, setEditGender] = useState<'unisex' | 'men' | 'women'>('unisex');
+  const [editMaterial, setEditMaterial] = useState('acetate');
+  const [editPrice, setEditPrice] = useState(4999);
+  const [editWidth, setEditWidth] = useState(136);
+  const [editImage, setEditImage] = useState('');
+  const [editModel3D, setEditModel3D] = useState('');
+  const [editDesc, setEditDesc] = useState('');
+  const [editIsActive, setEditIsActive] = useState(true);
+  const [editIsFeatured, setEditIsFeatured] = useState(false);
+  const [editIsTrending, setEditIsTrending] = useState(false);
+  const [isSavingEdit, setIsSavingEdit] = useState(false);
+  const [newVarColor, setNewVarColor] = useState('');
+  const [newVarHex, setNewVarHex] = useState('#1C1917');
+  const [newVarStock, setNewVarStock] = useState(15);
+  const [isAddingVariant, setIsAddingVariant] = useState(false);
 
   // Stock edit tracking
   const [editingStock, setEditingStock] = useState<Record<string, number>>({});
@@ -169,19 +208,23 @@ export function Admin() {
     const sku = `SKU-${slug.toUpperCase().slice(0, 8)}-01`;
 
     try {
+      const imgUrl = newProdImage.trim() || `/frames/${newProdShape}.png`;
+      const tags = ['New Arrival', 'Handcrafted', newProdShape];
+      if (newProdModel3D.trim()) tags.push(`model:${newProdModel3D.trim()}`);
+
       const payload = {
         id: slug,
         name: newProdName,
         brand: newProdBrand,
         description: newProdDesc || `Handcrafted ${newProdShape} frame engineered in ${newProdMaterial} for optical precision.`,
         shape: newProdShape,
-        gender: 'unisex',
+        gender: newProdGender,
         pricePaise: Math.round(newProdPrice * 100),
-        image: `/frames/${newProdShape}.png`,
-        images: [`/frames/${newProdShape}.png`],
+        image: imgUrl,
+        images: [imgUrl],
         frameWidthMm: Number(newProdWidth),
         material: newProdMaterial,
-        tags: ['New Arrival', 'Handcrafted', newProdShape],
+        tags,
         isActive: true,
         variants: [
           {
@@ -202,11 +245,104 @@ export function Admin() {
       setShowAddProductModal(false);
       setNewProdName('');
       setNewProdDesc('');
+      setNewProdImage('');
+      setNewProdModel3D('');
       loadAdminData();
     } catch {
       toast.error('Failed to create new product. Check slug uniqueness.');
     } finally {
       setIsSubmittingProduct(false);
+    }
+  };
+
+  const openEditModal = (product: Product) => {
+    setEditingProduct(product);
+    setEditName(product.name);
+    setEditBrand(product.brand);
+    setEditShape(product.shape);
+    setEditGender((product.gender as 'unisex' | 'men' | 'women') || 'unisex');
+    setEditMaterial(product.material);
+    setEditPrice(Math.round(product.pricePaise / 100));
+    setEditWidth(product.frameWidthMm);
+    setEditImage(product.image);
+    setEditModel3D(product.tags?.find((t) => t.startsWith('model:'))?.slice(6) || '');
+    setEditDesc(product.description);
+    setEditIsActive(product.isActive);
+    setEditIsFeatured(product.isFeatured);
+    setEditIsTrending(product.isTrending);
+    setNewVarColor('');
+    setNewVarHex('#1C1917');
+    setNewVarStock(15);
+  };
+
+  const handleUpdateProduct = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!editingProduct) return;
+    setIsSavingEdit(true);
+    try {
+      const cleanTags = (editingProduct.tags || []).filter((t) => !t.startsWith('model:'));
+      if (editModel3D.trim()) cleanTags.push(`model:${editModel3D.trim()}`);
+      const img = editImage.trim() || editingProduct.image;
+      await api.updateProduct(editingProduct.id, {
+        name: editName.trim(),
+        brand: editBrand.trim(),
+        shape: editShape,
+        gender: editGender,
+        material: editMaterial,
+        pricePaise: Math.round(editPrice * 100),
+        frameWidthMm: Number(editWidth),
+        image: img,
+        images: [img, ...(editingProduct.images || []).filter((x) => x !== img)].slice(0, 6),
+        description: editDesc.trim(),
+        tags: cleanTags,
+        isActive: editIsActive,
+        isFeatured: editIsFeatured,
+        isTrending: editIsTrending,
+      });
+      toast.success(`Updated "${editName}"`);
+      setEditingProduct(null);
+      loadAdminData();
+    } catch {
+      toast.error('Failed to save frame updates.');
+    } finally {
+      setIsSavingEdit(false);
+    }
+  };
+
+  const handleDeleteProduct = async (product: Product) => {
+    if (!window.confirm(`Remove "${product.name}" from the storefront catalogue?`)) return;
+    try {
+      await api.deleteProduct(product.id);
+      toast.success(`Removed "${product.name}" from storefront.`);
+      loadAdminData();
+    } catch {
+      toast.error('Failed to remove frame.');
+    }
+  };
+
+  const handleAddVariant = async () => {
+    if (!editingProduct || !newVarColor.trim()) return;
+    setIsAddingVariant(true);
+    const varSlug = `${editingProduct.id}-${newVarColor.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')}`;
+    const sku = `SKU-${varSlug.toUpperCase().slice(0, 12)}-${Math.floor(10 + Math.random() * 89)}`;
+    try {
+      const res = await api.createVariant(editingProduct.id, {
+        id: varSlug,
+        color: newVarColor.trim(),
+        hex: newVarHex,
+        colorTone: 'neutral',
+        sku,
+        stock: Number(newVarStock),
+        isActive: true,
+      });
+      setEditingProduct(res.product);
+      setNewVarColor('');
+      toast.success(`Added ${newVarColor} variant`);
+      loadAdminData();
+    } catch {
+      toast.error('Failed to add variant (check color name uniqueness).');
+    } finally {
+      setIsAddingVariant(false);
     }
   };
 
@@ -304,50 +440,91 @@ export function Admin() {
   // Authenticated Admin Dashboard
   return (
     <div className="min-h-screen bg-surface-50 pb-20">
-      {/* Top Banner Header */}
-      <div className="border-b border-line bg-surface">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6">
-          <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-primary-600 text-white shadow-sm">
-              <ShieldCheckIcon className="h-5 w-5" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h1 className="font-display text-lg font-bold text-ink">Radar Store Manager</h1>
-                <span className="rounded-full bg-primary-100 px-2.5 py-0.5 text-[10px] font-bold text-primary-800">
-                  ADMIN
-                </span>
+      {/* Dedicated Admin Top Navigation Bar */}
+      <header className="sticky top-0 z-40 border-b border-ink-800/15 bg-ink text-white shadow-sm">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+          <div className="flex items-center gap-6">
+            <div className="flex items-center gap-2.5">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary-600 text-white shadow-xs">
+                <ShieldCheckIcon className="h-4.5 w-4.5" />
               </div>
-              <p className="text-xs text-ink-500">
-                Logged in as {user.name} ({user.email})
-              </p>
+              <div>
+                <div className="flex items-center gap-2">
+                  <span className="font-display text-sm font-bold tracking-tight text-white">Radar Admin</span>
+                  <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-bold text-emerald-300">
+                    POSTGRES LIVE
+                  </span>
+                </div>
+                <p className="text-[11px] text-white/60">
+                  {user.email}
+                </p>
+              </div>
             </div>
+
+            {/* Admin Primary Navigation */}
+            <nav className="hidden items-center gap-1 md:flex" aria-label="Admin navigation">
+              <button
+                onClick={() => setActiveTab('overview')}
+                className={`inline-flex !min-h-0 h-8 items-center rounded-lg px-3 text-xs font-semibold transition-colors ${
+                  activeTab === 'overview' ? 'bg-white/15 text-white' : 'text-white/70 hover:bg-white/10 hover:text-white'
+                }`}
+              >
+                Overview
+              </button>
+              <button
+                onClick={() => setActiveTab('products')}
+                className={`inline-flex !min-h-0 h-8 items-center rounded-lg px-3 text-xs font-semibold transition-colors ${
+                  activeTab === 'products' ? 'bg-white/15 text-white' : 'text-white/70 hover:bg-white/10 hover:text-white'
+                }`}
+              >
+                Frames & 3D ({products.length})
+              </button>
+              <button
+                onClick={() => setActiveTab('orders')}
+                className={`inline-flex !min-h-0 h-8 items-center rounded-lg px-3 text-xs font-semibold transition-colors ${
+                  activeTab === 'orders' ? 'bg-white/15 text-white' : 'text-white/70 hover:bg-white/10 hover:text-white'
+                }`}
+              >
+                Orders ({ordersTotal || orders.length})
+              </button>
+            </nav>
           </div>
 
           <div className="flex items-center gap-2">
             <button
+              onClick={() => {
+                setActiveTab('products');
+                setShowAddProductModal(true);
+              }}
+              className="inline-flex !min-h-0 h-8 items-center gap-1.5 rounded-full bg-primary-600 px-3 text-xs font-semibold text-white hover:bg-primary-500"
+            >
+              <PlusIcon className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Add Frame</span>
+            </button>
+
+            <button
               onClick={loadAdminData}
               disabled={isLoadingData}
-              className="flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-ink-700 hover:bg-surface-100"
+              className="inline-flex !min-h-0 h-8 items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 text-xs font-semibold text-white hover:bg-white/20"
               title="Refresh Data"
             >
               <RefreshCwIcon className={`h-3.5 w-3.5 ${isLoadingData ? 'animate-spin' : ''}`} />
-              <span className="hidden sm:inline">Refresh</span>
+              <span className="hidden lg:inline">Refresh</span>
             </button>
 
             <a
               href="/shop"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-ink-700 hover:bg-surface-100"
+              className="inline-flex !min-h-0 h-8 items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 text-xs font-semibold text-white hover:bg-white/20"
             >
               <ExternalLinkIcon className="h-3.5 w-3.5" />
-              <span>Storefront</span>
+              <span className="hidden sm:inline">Storefront</span>
             </a>
 
             <button
               onClick={() => logout()}
-              className="flex items-center gap-1.5 rounded-full border border-red-200 bg-red-50 px-3 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-100"
+              className="inline-flex !min-h-0 h-8 items-center gap-1.5 rounded-full border border-red-400/30 bg-red-500/20 px-3 text-xs font-semibold text-red-200 hover:bg-red-500/30"
             >
               <LogOutIcon className="h-3.5 w-3.5" />
               <span>Sign Out</span>
@@ -355,8 +532,8 @@ export function Admin() {
           </div>
         </div>
 
-        {/* Tab Navigation */}
-        <div className="mx-auto flex max-w-7xl gap-6 px-4 sm:px-6">
+        {/* Mobile Admin Sub-Navigation */}
+        <div className="mx-auto flex max-w-7xl gap-4 border-t border-white/10 px-4 sm:px-6 md:hidden">
           <button
             onClick={() => setActiveTab('overview')}
             className={`border-b-2 py-3 text-xs font-semibold transition-all ${
@@ -388,7 +565,7 @@ export function Admin() {
             Orders & Fulfillment ({ordersTotal || orders.length})
           </button>
         </div>
-      </div>
+      </header>
 
       <div className="mx-auto max-w-7xl px-4 pt-6 sm:px-6">
         {/* ========================================================= */}
@@ -661,9 +838,16 @@ export function Admin() {
                         {/* Specs */}
                         <td className="py-4">
                           <div className="space-y-1">
-                            <span className="inline-block rounded-md bg-surface-100 px-2 py-0.5 text-[10px] font-medium text-ink-600 uppercase">
-                              {p.shape}
-                            </span>
+                            <div className="flex items-center gap-1.5">
+                              <span className="inline-block rounded-md bg-surface-100 px-2 py-0.5 text-[10px] font-medium text-ink-600 uppercase">
+                                {p.shape}
+                              </span>
+                              {p.tags?.some((t) => t.startsWith('model:')) && (
+                                <span className="inline-flex items-center gap-0.5 rounded-md bg-primary-100 px-1.5 py-0.5 text-[9px] font-bold text-primary-800">
+                                  <BoxIcon className="h-2.5 w-2.5" /> 3D GLB
+                                </span>
+                              )}
+                            </div>
                             <p className="text-[11px] text-ink-500 capitalize">{p.material} • {p.frameWidthMm}mm</p>
                           </div>
                         </td>
@@ -740,15 +924,33 @@ export function Admin() {
 
                         {/* Actions */}
                         <td className="py-4 pr-6 text-right">
-                          <a
-                            href={`/product/${p.id}`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="rounded-lg border border-line px-2.5 py-1 text-[11px] font-medium text-ink-600 hover:bg-surface-100 inline-flex items-center gap-1"
-                          >
-                            <span>Preview</span>
-                            <ExternalLinkIcon className="h-3 w-3" />
-                          </a>
+                          <div className="inline-flex items-center justify-end gap-1.5">
+                            <button
+                              onClick={() => openEditModal(p)}
+                              className="inline-flex !min-h-0 h-8 items-center gap-1 rounded-lg border border-line bg-surface px-2.5 text-[11px] font-semibold text-ink-700 hover:bg-surface-100"
+                              title="Edit Frame"
+                            >
+                              <PencilIcon className="h-3 w-3" />
+                              <span>Edit</span>
+                            </button>
+                            <button
+                              onClick={() => handleDeleteProduct(p)}
+                              className="inline-flex !min-h-0 h-8 items-center gap-1 rounded-lg border border-red-200 bg-red-50 px-2.5 text-[11px] font-semibold text-red-700 hover:bg-red-100"
+                              title="Remove Frame"
+                            >
+                              <Trash2Icon className="h-3 w-3" />
+                              <span>Remove</span>
+                            </button>
+                            <a
+                              href={`/product/${p.id}`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex !min-h-0 h-8 items-center gap-1 rounded-lg border border-line px-2.5 text-[11px] font-medium text-ink-600 hover:bg-surface-100"
+                            >
+                              <span>Preview</span>
+                              <ExternalLinkIcon className="h-3 w-3" />
+                            </a>
+                          </div>
                         </td>
                       </tr>
                     ))}
@@ -952,7 +1154,7 @@ export function Admin() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-3 gap-3">
                 <div>
                   <label className="block text-xs font-semibold text-ink-700">Shape</label>
                   <select
@@ -967,6 +1169,20 @@ export function Admin() {
                     <option value="cat-eye">Cat Eye</option>
                     <option value="geometric">Geometric</option>
                     <option value="rimless">Rimless</option>
+                    <option value="oval">Oval</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-ink-700">Gender</label>
+                  <select
+                    value={newProdGender}
+                    onChange={(e) => setNewProdGender(e.target.value as 'unisex' | 'men' | 'women')}
+                    className="mt-1 w-full rounded-xl border border-line px-3 py-2 text-xs text-ink focus:border-primary-600 focus:outline-none"
+                  >
+                    <option value="unisex">Unisex</option>
+                    <option value="men">Men</option>
+                    <option value="women">Women</option>
                   </select>
                 </div>
 
@@ -1049,6 +1265,41 @@ export function Admin() {
               </div>
 
               <div>
+                <label className="block text-xs font-semibold text-ink-700">3D Model Format (.glb / .gltf)</label>
+                <div className="mt-1 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  <select
+                    value={MODEL_3D_PRESETS.some((m) => m.value === newProdModel3D) ? newProdModel3D : ''}
+                    onChange={(e) => setNewProdModel3D(e.target.value)}
+                    className="w-full rounded-xl border border-line px-3 py-2 text-xs text-ink focus:border-primary-600 focus:outline-none"
+                  >
+                    {MODEL_3D_PRESETS.map((m) => (
+                      <option key={m.label} value={m.value}>
+                        {m.label}
+                      </option>
+                    ))}
+                  </select>
+                  <input
+                    type="text"
+                    placeholder="Or custom /models/.../frame.glb URL"
+                    value={newProdModel3D}
+                    onChange={(e) => setNewProdModel3D(e.target.value)}
+                    className="w-full rounded-xl border border-line px-3 py-2 font-mono text-xs text-ink focus:border-primary-600 focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-ink-700">Image URL (optional)</label>
+                <input
+                  type="text"
+                  placeholder={`/frames/${newProdShape}.png`}
+                  value={newProdImage}
+                  onChange={(e) => setNewProdImage(e.target.value)}
+                  className="mt-1 w-full rounded-xl border border-line px-3 py-2 font-mono text-xs text-ink focus:border-primary-600 focus:outline-none"
+                />
+              </div>
+
+              <div>
                 <label className="block text-xs font-semibold text-ink-700">Description</label>
                 <textarea
                   rows={2}
@@ -1073,6 +1324,237 @@ export function Admin() {
                   className="rounded-full bg-primary-600 px-5 py-2 text-xs font-semibold text-white shadow-sm hover:bg-primary-700 disabled:opacity-50"
                 >
                   {isSubmittingProduct ? 'Creating...' : 'Publish to Store'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* ========================================================= */}
+      {/* EDIT FRAME MODAL                                          */}
+      {/* ========================================================= */}
+      {editingProduct && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs">
+          <div className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-3xl border border-line bg-surface p-6 shadow-2xl">
+            <div className="flex items-center justify-between border-b border-line pb-4">
+              <div>
+                <h3 className="font-display text-base font-bold text-ink">Edit Frame • {editingProduct.name}</h3>
+                <p className="text-[11px] font-mono text-ink-400">#{editingProduct.id}</p>
+              </div>
+              <button
+                onClick={() => setEditingProduct(null)}
+                className="rounded-full p-1 text-ink-400 hover:bg-surface-100 hover:text-ink"
+              >
+                ✕
+              </button>
+            </div>
+
+            <form onSubmit={handleUpdateProduct} className="mt-4 space-y-4">
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-semibold text-ink-700">Frame Name</label>
+                  <input
+                    type="text"
+                    value={editName}
+                    onChange={(e) => setEditName(e.target.value)}
+                    required
+                    className="mt-1 w-full rounded-xl border border-line px-3 py-2 text-xs text-ink focus:border-primary-600 focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-ink-700">Brand</label>
+                  <input
+                    type="text"
+                    value={editBrand}
+                    onChange={(e) => setEditBrand(e.target.value)}
+                    required
+                    className="mt-1 w-full rounded-xl border border-line px-3 py-2 text-xs text-ink focus:border-primary-600 focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-3 gap-3">
+                <div>
+                  <label className="block text-xs font-semibold text-ink-700">Shape</label>
+                  <select
+                    value={editShape}
+                    onChange={(e) => setEditShape(e.target.value)}
+                    className="mt-1 w-full rounded-xl border border-line px-3 py-2 text-xs text-ink focus:border-primary-600 focus:outline-none"
+                  >
+                    <option value="square">Square</option>
+                    <option value="round">Round</option>
+                    <option value="aviator">Aviator</option>
+                    <option value="rectangle">Rectangle</option>
+                    <option value="cat-eye">Cat Eye</option>
+                    <option value="geometric">Geometric</option>
+                    <option value="rimless">Rimless</option>
+                    <option value="oval">Oval</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-ink-700">Gender</label>
+                  <select
+                    value={editGender}
+                    onChange={(e) => setEditGender(e.target.value as 'unisex' | 'men' | 'women')}
+                    className="mt-1 w-full rounded-xl border border-line px-3 py-2 text-xs text-ink focus:border-primary-600 focus:outline-none"
+                  >
+                    <option value="unisex">Unisex</option>
+                    <option value="men">Men</option>
+                    <option value="women">Women</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-ink-700">Material</label>
+                  <select
+                    value={editMaterial}
+                    onChange={(e) => setEditMaterial(e.target.value)}
+                    className="mt-1 w-full rounded-xl border border-line px-3 py-2 text-xs text-ink focus:border-primary-600 focus:outline-none"
+                  >
+                    <option value="acetate">Acetate</option>
+                    <option value="titanium">Titanium</option>
+                    <option value="metal">Metal</option>
+                    <option value="mixed">Mixed</option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-semibold text-ink-700">Price (INR ₹)</label>
+                  <input
+                    type="number"
+                    min="1"
+                    value={editPrice}
+                    onChange={(e) => setEditPrice(Number(e.target.value))}
+                    required
+                    className="mt-1 w-full rounded-xl border border-line px-3 py-2 text-xs text-ink focus:border-primary-600 focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-ink-700">Frame Width (mm)</label>
+                  <input
+                    type="number"
+                    min="100"
+                    max="180"
+                    value={editWidth}
+                    onChange={(e) => setEditWidth(Number(e.target.value))}
+                    required
+                    className="mt-1 w-full rounded-xl border border-line px-3 py-2 text-xs text-ink focus:border-primary-600 focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-ink-700">3D Model Format (.glb / .gltf)</label>
+                <div className="mt-1 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  <select
+                    value={MODEL_3D_PRESETS.some((m) => m.value === editModel3D) ? editModel3D : ''}
+                    onChange={(e) => setEditModel3D(e.target.value)}
+                    className="w-full rounded-xl border border-line px-3 py-2 text-xs text-ink focus:border-primary-600 focus:outline-none"
+                  >
+                    {MODEL_3D_PRESETS.map((m) => (
+                      <option key={m.label} value={m.value}>
+                        {m.label}
+                      </option>
+                    ))}
+                  </select>
+                  <input
+                    type="text"
+                    placeholder="Or custom .glb / .gltf URL"
+                    value={editModel3D}
+                    onChange={(e) => setEditModel3D(e.target.value)}
+                    className="w-full rounded-xl border border-line px-3 py-2 font-mono text-xs text-ink focus:border-primary-600 focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-ink-700">Image URL</label>
+                <input
+                  type="text"
+                  value={editImage}
+                  onChange={(e) => setEditImage(e.target.value)}
+                  required
+                  className="mt-1 w-full rounded-xl border border-line px-3 py-2 font-mono text-xs text-ink focus:border-primary-600 focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-ink-700">Description</label>
+                <textarea
+                  rows={2}
+                  value={editDesc}
+                  onChange={(e) => setEditDesc(e.target.value)}
+                  required
+                  className="mt-1 w-full rounded-xl border border-line px-3 py-2 text-xs text-ink focus:border-primary-600 focus:outline-none"
+                />
+              </div>
+
+              <div className="flex flex-wrap gap-4 rounded-xl border border-line bg-surface-50 p-3 text-xs font-medium text-ink-700">
+                <label className="flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" checked={editIsActive} onChange={(e) => setEditIsActive(e.target.checked)} className="h-4 w-4 rounded text-primary-600" />
+                  Active in Store
+                </label>
+                <label className="flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" checked={editIsFeatured} onChange={(e) => setEditIsFeatured(e.target.checked)} className="h-4 w-4 rounded text-primary-600" />
+                  Featured
+                </label>
+                <label className="flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" checked={editIsTrending} onChange={(e) => setEditIsTrending(e.target.checked)} className="h-4 w-4 rounded text-primary-600" />
+                  Trending
+                </label>
+              </div>
+
+              {/* Add New Variant Section */}
+              <div className="rounded-xl border border-line p-3">
+                <p className="text-xs font-semibold text-ink-700 mb-2">Add Color Variant</p>
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-[1fr_90px_80px_auto]">
+                  <input
+                    type="text"
+                    placeholder="Color (e.g. Champagne)"
+                    value={newVarColor}
+                    onChange={(e) => setNewVarColor(e.target.value)}
+                    className="rounded-xl border border-line px-3 py-1.5 text-xs text-ink focus:border-primary-600 focus:outline-none"
+                  />
+                  <input
+                    type="text"
+                    value={newVarHex}
+                    onChange={(e) => setNewVarHex(e.target.value)}
+                    className="rounded-xl border border-line px-2 py-1.5 font-mono text-xs text-ink focus:border-primary-600 focus:outline-none"
+                  />
+                  <input
+                    type="number"
+                    min="0"
+                    value={newVarStock}
+                    onChange={(e) => setNewVarStock(Number(e.target.value))}
+                    className="rounded-xl border border-line px-2 py-1.5 text-xs text-ink focus:border-primary-600 focus:outline-none"
+                  />
+                  <button
+                    type="button"
+                    disabled={isAddingVariant || !newVarColor.trim()}
+                    onClick={handleAddVariant}
+                    className="rounded-xl bg-ink px-3 py-1.5 text-xs font-semibold text-white hover:bg-ink-700 disabled:opacity-40"
+                  >
+                    {isAddingVariant ? '...' : '+ Add'}
+                  </button>
+                </div>
+              </div>
+
+              <div className="flex items-center justify-end gap-2 border-t border-line pt-3">
+                <button
+                  type="button"
+                  onClick={() => setEditingProduct(null)}
+                  className="rounded-full border border-line px-4 py-2 text-xs font-semibold text-ink-600 hover:bg-surface-100"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={isSavingEdit}
+                  className="rounded-full bg-primary-600 px-5 py-2 text-xs font-semibold text-white shadow-sm hover:bg-primary-700 disabled:opacity-50"
+                >
+                  {isSavingEdit ? 'Saving...' : 'Save Changes'}
                 </button>
               </div>
             </form>

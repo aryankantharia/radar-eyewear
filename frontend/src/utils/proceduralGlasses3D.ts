@@ -27,6 +27,7 @@ export interface Glasses3DParams {
   frameWidthMm?: number;
   lensTintHex?: string;
   lensOpacity?: number;
+  modelUrl?: string;
 }
 
 /**
@@ -505,7 +506,7 @@ export async function loadGltfGlassesModel(
   targetWidth: number
 ): Promise<THREE.Group> {
   const shapeKey = (params.shape || 'square').toLowerCase().trim().replace(/\s+/g, '-');
-  const url = SHAPE_TO_GLTF_PATH[shapeKey] || SHAPE_TO_GLTF_PATH.square;
+  const url = params.modelUrl || SHAPE_TO_GLTF_PATH[shapeKey] || SHAPE_TO_GLTF_PATH.square;
 
   let template = gltfCache.get(url);
   if (!template) {

@@ -23,14 +23,14 @@ def test_catalogue_pagination_and_wire_contract(client):
 
 def test_filters_and_allowlisted_sort(client):
     response = client.get('/api/products', params={
-        'shape': 'round', 'gender': 'unisex', 'minPrice': '5000.00',
-        'maxPrice': '15000', 'sort': 'price_asc', 'pageSize': 100,
+        'shape': 'round', 'gender': 'unisex', 'minPrice': '2500.00',
+        'maxPrice': '7500', 'sort': 'price_asc', 'pageSize': 100,
     })
     assert response.status_code == 200
     products = response.json()['products']
     assert products
     assert all(p['shape'] == 'round' and p['gender'] == 'unisex' for p in products)
-    assert all(500000 <= p['pricePaise'] <= 1500000 for p in products)
+    assert all(250000 <= p['pricePaise'] <= 750000 for p in products)
     assert [p['pricePaise'] for p in products] == sorted(p['pricePaise'] for p in products)
     assert client.get('/api/products', params={'sort': 'price; DROP TABLE products'}).status_code == 422
 
@@ -43,7 +43,7 @@ def test_search_is_literal_and_parameterized(client):
 
 
 def test_price_filters_preserve_paise(client):
-    data = client.get('/api/products', params={'minPrice': '14208', 'maxPrice': '14208.00'}).json()
+    data = client.get('/api/products', params={'minPrice': '7104', 'maxPrice': '7104.00'}).json()
     assert {p['id'] for p in data['products']} == {'harper-round', 'ivy-cat-eye'}
     for query in [
         {'minPrice': '1.001'}, {'minPrice': '1.000'}, {'minPrice': '-1'},
@@ -60,7 +60,7 @@ def test_pagination_bounds_and_missing_product(client):
         assert client.get('/api/products', params=params).status_code == 422
     assert client.get('/api/products', params={'page': 100}).json()['products'] == []
     assert client.get('/api/products/missing-product').status_code == 404
-    assert client.get('/api/products/harper-round').json()['product']['pricePaise'] == 1420800
+    assert client.get('/api/products/harper-round').json()['product']['pricePaise'] == 710400
 
 
 def test_public_catalogue_hides_inactive_records(client, db):

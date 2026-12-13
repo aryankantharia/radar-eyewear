@@ -352,14 +352,14 @@ def test_photochromic_lens_uses_original_catalogue_price(
     line.update(lensId="photochromic", quantity=1)
     with app.state.session_factory() as session:
         product = session.get(Product, line["productId"])
-        assert product.price_paise == 1420800  # Original Harper price, not a replacement catalogue.
+        assert product.price_paise == 710400  # Original Harper price (50% reduced), not a replacement catalogue.
         photochromic = next(item for item in product.lens_options if item["id"] == "photochromic")
         assert photochromic["pricePaise"] == 432000
         expected_name, expected_image = photochromic["name"], product.image
     response = client.post("/api/orders", headers=customer_headers, json=order_payload)
     assert response.status_code == 201, response.text
     order = response.json()["order"]
-    assert order["subtotalPaise"] == 1852800
+    assert order["subtotalPaise"] == 1142400
     assert order["items"][0]["lensName"] == expected_name
     assert order["items"][0]["image"] == expected_image
 

@@ -915,7 +915,6 @@ export function ThreeGlassesViewer({
         {/* MediaPipe Model Loading Badge */}
         {!useModelFace && cameraStatus === 'granted' && landmarkerStatus === 'loading' && (
           <div className="pointer-events-none absolute bottom-4 left-4 z-20 flex items-center gap-2 rounded-full bg-black/70 px-3 py-1 text-[11px] text-white/80 backdrop-blur-md border border-white/10">
-            <span className="h-2 w-2 rounded-full bg-primary-500 animate-pulse" />
             <span>Loading face tracking...</span>
           </div>
         )}

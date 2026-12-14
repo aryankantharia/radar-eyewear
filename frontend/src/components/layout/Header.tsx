@@ -59,13 +59,21 @@ export function Header() {
             <ScanFaceIcon className="h-4 w-4" />
             Scan my face
           </button>
-          <Link
-            to={isAuthenticated ? '/account' : '/login'}
-            className="rounded-full p-2 text-ink-700 transition-colors duration-150 hover:bg-ink/5 hover:text-ink"
-            aria-label="Account">
-            
-            <UserIcon className="h-5 w-5" />
-          </Link>
+          {isAuthenticated ? (
+            <Link
+              to="/account"
+              className="rounded-full p-2 text-ink-700 transition-colors duration-150 hover:bg-ink/5 hover:text-ink"
+              aria-label="Account">
+              <UserIcon className="h-5 w-5" />
+            </Link>
+          ) : (
+            <Link
+              to="/login"
+              className="hidden sm:inline-flex !min-h-0 h-9 items-center justify-center whitespace-nowrap rounded-full border border-line bg-surface px-4 text-xs font-semibold text-ink transition-colors duration-150 hover:bg-ink/5"
+            >
+              Log in
+            </Link>
+          )}
           <Link
             to="/cart"
             className="relative rounded-full p-2 text-ink-700 transition-colors duration-150 hover:bg-ink/5 hover:text-ink"
@@ -105,15 +113,23 @@ export function Header() {
               </NavLink>
           )}
             <button
-            onClick={() => {
-              setMenuOpen(false);
-              navigate('/scan');
-            }}
-            className="mt-2 flex items-center justify-center gap-1.5 rounded-full bg-scan px-4 py-2.5 text-sm font-semibold text-white">
-            
+              onClick={() => {
+                setMenuOpen(false);
+                navigate('/scan');
+              }}
+              className="mt-2 flex items-center justify-center gap-1.5 rounded-full bg-scan px-4 py-2.5 text-sm font-semibold text-white">
               <ScanFaceIcon className="h-4 w-4" />
               Scan my face
             </button>
+            {!isAuthenticated && (
+              <Link
+                to="/login"
+                onClick={() => setMenuOpen(false)}
+                className="flex items-center justify-center rounded-full border border-line bg-surface px-4 py-2.5 text-sm font-semibold text-ink"
+              >
+                Log in
+              </Link>
+            )}
           </nav>
         </div>
       }

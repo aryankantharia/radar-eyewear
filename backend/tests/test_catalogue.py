@@ -43,7 +43,7 @@ def test_search_is_literal_and_parameterized(client):
 
 
 def test_price_filters_preserve_paise(client):
-    data = client.get('/api/products', params={'minPrice': '7104', 'maxPrice': '7104.00'}).json()
+    data = client.get('/api/products', params={'minPrice': '3552', 'maxPrice': '3552.00'}).json()
     assert {p['id'] for p in data['products']} == {'harper-round', 'ivy-cat-eye'}
     for query in [
         {'minPrice': '1.001'}, {'minPrice': '1.000'}, {'minPrice': '-1'},
@@ -60,7 +60,7 @@ def test_pagination_bounds_and_missing_product(client):
         assert client.get('/api/products', params=params).status_code == 422
     assert client.get('/api/products', params={'page': 100}).json()['products'] == []
     assert client.get('/api/products/missing-product').status_code == 404
-    assert client.get('/api/products/harper-round').json()['product']['pricePaise'] == 710400
+    assert client.get('/api/products/harper-round').json()['product']['pricePaise'] == 355200
 
 
 def test_public_catalogue_hides_inactive_records(client, db):

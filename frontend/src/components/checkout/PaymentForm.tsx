@@ -38,34 +38,37 @@ export function PaymentForm({ total, onBack, onSubmit, submitting }: PaymentForm
       </div>
 
       <label className="block">
-        <span className="text-xs font-medium text-ink-500">Card number</span>
+        <span className="text-xs font-medium text-ink-500">Card number <span className="text-error">*</span></span>
         <input
           type="text"
           required
+          placeholder="4242 4242 4242 4242"
           value={cardNumber}
           onChange={(e) => setCardNumber(e.target.value)}
-          className="mt-1.5 w-full rounded-lg border border-line bg-paper px-3 py-2.5 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-accent-600/40" />
+          className="mt-1.5 w-full rounded-lg border border-line bg-paper px-3 py-2.5 text-sm text-ink placeholder:text-ink-400 focus:outline-none focus:ring-2 focus:ring-accent-600/40" />
         
       </label>
       <div className="grid grid-cols-2 gap-4">
         <label className="block">
-          <span className="text-xs font-medium text-ink-500">Expiry</span>
+          <span className="text-xs font-medium text-ink-500">Expiry <span className="text-error">*</span></span>
           <input
             type="text"
             required
+            placeholder="MM/YY"
             value={expiry}
             onChange={(e) => setExpiry(e.target.value)}
-            className="mt-1.5 w-full rounded-lg border border-line bg-paper px-3 py-2.5 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-accent-600/40" />
+            className="mt-1.5 w-full rounded-lg border border-line bg-paper px-3 py-2.5 text-sm text-ink placeholder:text-ink-400 focus:outline-none focus:ring-2 focus:ring-accent-600/40" />
           
         </label>
         <label className="block">
-          <span className="text-xs font-medium text-ink-500">CVC</span>
+          <span className="text-xs font-medium text-ink-500">CVC <span className="text-error">*</span></span>
           <input
             type="text"
             required
+            placeholder="123"
             value={cvc}
             onChange={(e) => setCvc(e.target.value)}
-            className="mt-1.5 w-full rounded-lg border border-line bg-paper px-3 py-2.5 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-accent-600/40" />
+            className="mt-1.5 w-full rounded-lg border border-line bg-paper px-3 py-2.5 text-sm text-ink placeholder:text-ink-400 focus:outline-none focus:ring-2 focus:ring-accent-600/40" />
           
         </label>
       </div>

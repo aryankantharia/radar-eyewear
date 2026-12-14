@@ -41,24 +41,38 @@ export function Login() {
         <p className="rounded-xl bg-warning-100 p-3 text-xs text-ink-700">Sign in with your Radar account. Your face profile stays on this device.</p>
         {error && <p className="rounded-lg bg-error-100 px-3 py-2 text-xs text-error">{error}</p>}
         <label className="block">
-          <span className="text-xs font-medium text-ink-500">Email</span>
+          <span className="text-xs font-medium text-ink-500">Email <span className="text-error">*</span></span>
           <input
             type="email"
             required
+            placeholder="you@example.com"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="mt-1.5 w-full rounded-lg border border-line bg-surface px-3 py-2.5 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-accent-600/40" />
+            className="mt-1.5 w-full rounded-lg border border-line bg-surface px-3 py-2.5 text-sm text-ink placeholder:text-ink-400 focus:outline-none focus:ring-2 focus:ring-accent-600/40" />
           
         </label>
         <label className="block">
-          <span className="text-xs font-medium text-ink-500">Password</span>
+          <span className="text-xs font-medium text-ink-500">Password <span className="text-error">*</span></span>
           <input
             type="password"
             required
+            placeholder="Enter your password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="mt-1.5 w-full rounded-lg border border-line bg-surface px-3 py-2.5 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-accent-600/40" />
-          
+            className="mt-1.5 w-full rounded-lg border border-line bg-surface px-3 py-2.5 text-sm text-ink placeholder:text-ink-400 focus:outline-none focus:ring-2 focus:ring-accent-600/40" />
+          <p className={`mt-1.5 text-[11px] ${
+            password.length > 0 && password.length < 10
+              ? 'font-medium text-amber-700'
+              : password.length >= 10
+                ? 'font-medium text-emerald-700'
+                : 'text-ink-500'
+          }`}>
+            {password.length > 0 && password.length < 10
+              ? `Password must be at least 10 characters (${password.length}/10).`
+              : password.length >= 10
+                ? '✓ Password meets minimum length.'
+                : 'Password must be at least 10 characters.'}
+          </p>
         </label>
         <button type="submit" disabled={busy} className="inline-flex h-12 w-full items-center justify-center whitespace-nowrap rounded-full bg-ink px-6 text-sm font-semibold text-white hover:bg-ink-700 disabled:opacity-60">
           {busy ? 'Signing in…' : 'Sign in'}

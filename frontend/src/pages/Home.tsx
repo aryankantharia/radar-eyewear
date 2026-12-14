@@ -230,7 +230,6 @@ export function Home() {
 
                 {/* Floating Live 3D Badge on Upper Right */}
                 <div className="absolute -top-4 -right-2 sm:-top-5 sm:-right-4 rounded-full border border-white/40 bg-black/75 px-3.5 py-1.5 text-white shadow-lift backdrop-blur-md flex items-center gap-2">
-                  <span className="flex h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
                   <span className="text-[11px] font-semibold tracking-wide">60 FPS 3D AR Mirror</span>
                 </div>
               </div>

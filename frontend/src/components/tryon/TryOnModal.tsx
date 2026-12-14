@@ -274,8 +274,8 @@ export function TryOnModal({ productName, image, productId, onClose }: TryOnModa
               </p>
             </div>
 
-            {/* Available Color Options (only when multiple color options exist) */}
-            {currentProduct.variants.length > 1 && (
+            {/* Available Color Options (only when multiple available color options exist) */}
+            {currentProduct.variants.filter((v) => (v.stock ?? 1) > 0).length > 1 && (
               <div>
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-[11px] font-semibold uppercase tracking-wider text-ink-500">
@@ -286,7 +286,7 @@ export function TryOnModal({ productName, image, productId, onClose }: TryOnModa
                   </span>
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  {currentProduct.variants.map((v) => {
+                  {currentProduct.variants.filter((v) => (v.stock ?? 1) > 0).map((v) => {
                     const isSelected = v.id === selectedVariantId;
                     return (
                       <button

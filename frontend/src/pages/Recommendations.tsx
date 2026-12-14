@@ -147,9 +147,6 @@ export function Recommendations() {
         >
           <SlidersHorizontalIcon className="h-3.5 w-3.5 text-scan" />
           <span>Filters & Profile</span>
-          {hasActiveFilters && (
-            <span className="flex h-2 w-2 rounded-full bg-scan" />
-          )}
         </button>
       </div>
 
@@ -168,7 +165,6 @@ export function Recommendations() {
             {/* Header Badge */}
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <span className="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
                 <span className="text-[10px] font-bold uppercase tracking-wider text-scan-700">
                   Face Profile
                 </span>
@@ -456,7 +452,6 @@ export function Recommendations() {
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6 pb-4 border-b border-line">
             <div>
               <div className="flex items-center gap-2">
-                <span className="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
                 <span className="text-[10px] font-bold uppercase tracking-wider text-scan-700">
                   Curated For You
                 </span>

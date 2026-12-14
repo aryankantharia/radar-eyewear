@@ -149,20 +149,20 @@ export function ProductDetail() {
             </Link>
           }
 
-          {/* Variant selector (only when multiple color options are available) */}
-          {product.variants.length > 1 && (
+          {/* Variant selector (only when multiple available color options exist) */}
+          {product.variants.filter((v) => (v.stock ?? 1) > 0).length > 1 && (
           <div className="mt-7">
             <p className="text-xs font-semibold uppercase tracking-wide text-ink-500">
               Color — <span className="normal-case text-ink-700">{variant.colorName}</span>
             </p>
             <div className="mt-3 flex flex-wrap gap-2.5">
-              {product.variants.map((v) =>
+              {product.variants.filter((v) => (v.stock ?? 1) > 0).map((v) =>
               <button
                 key={v.id}
                 onClick={() => setVariantId(v.id)}
                 aria-label={v.colorName}
                 aria-pressed={variant.id === v.id}
-                className={`relative flex h-9 w-9 items-center justify-center rounded-full border-2 transition-transform duration-150 ${
+                className={`relative flex !min-h-0 h-9 w-9 items-center justify-center rounded-full border-2 transition-transform duration-150 ${
                 variant.id === v.id ? 'scale-110 border-ink' : 'border-transparent hover:scale-105'}`
                 }>
                 

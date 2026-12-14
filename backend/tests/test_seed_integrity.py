@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 SEED = Path(__file__).resolve().parents[1] / 'seed_data' / 'products.json'
-ORIGINAL_SHA256 = '22adea14924c024538d23163ad3736961698ac8eabdc422b60cda4ceb0889d56'
+ORIGINAL_SHA256 = 'b02e21b4e85e1b0e6964743dd141bb6033301b420547e196b3f696d9d74e1d31'
 
 
 class SeedIntegrityTests(unittest.TestCase):

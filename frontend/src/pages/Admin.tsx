@@ -916,11 +916,6 @@ export function Admin() {
                                 : 'bg-surface-200 text-ink-500 hover:bg-surface-300'
                             }`}
                           >
-                            <span
-                              className={`h-1.5 w-1.5 rounded-full ${
-                                p.isActive ? 'bg-emerald-600' : 'bg-ink-400'
-                              }`}
-                            />
                             {p.isActive ? 'Active' : 'Hidden'}
                           </button>
                         </td>

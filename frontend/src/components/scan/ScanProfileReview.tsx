@@ -328,43 +328,40 @@ export function ScanProfileReview({
           </div>
 
           {/* Primary Action & Continuation Box */}
-          <div className="rounded-3xl border border-line bg-surface p-5 shadow-xs space-y-4">
+          <div className="rounded-3xl border border-line bg-surface p-5 shadow-xs space-y-3">
             <button
               onClick={handleConfirm}
-              className="group flex w-full items-center justify-center gap-2.5 rounded-full bg-scan px-6 py-4 text-sm font-semibold text-white shadow-lift transition-all hover:bg-scan-700 hover:shadow-xl hover:-translate-y-0.5 active:scale-[0.99]"
+              className="group inline-flex h-12 w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-scan px-6 text-sm font-semibold text-white shadow-lift transition-all hover:bg-scan-700 hover:shadow-md active:scale-[0.99]"
             >
-              <GlassesIcon className="h-4 w-4 transition-transform group-hover:scale-110" />
+              <GlassesIcon className="h-4 w-4 shrink-0 transition-transform group-hover:scale-110" />
               <span>See Matching Frames</span>
-              <ArrowRightIcon className="h-4 w-4 text-white/80 transition-transform group-hover:translate-x-1" />
+              <ArrowRightIcon className="h-4 w-4 shrink-0 text-white/80 transition-transform group-hover:translate-x-1" />
             </button>
 
             {/* Quick Actions */}
-            <div className="flex items-center justify-center gap-4 text-xs font-medium text-ink-500">
+            <div className={`grid gap-2 ${onRescan ? 'grid-cols-2' : 'grid-cols-1'}`}>
               <button
                 onClick={() => setEditing((v) => !v)}
-                className="flex items-center gap-1 text-scan-700 hover:text-scan-900 hover:underline"
+                className="inline-flex !min-h-0 h-10 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-line bg-paper/50 px-3 text-xs font-semibold text-scan-800 transition-colors hover:bg-paper"
               >
-                <SlidersHorizontalIcon className="h-3 w-3" />
-                <span>{editing ? 'Close fine-tune' : 'Adjust measurements'}</span>
+                <SlidersHorizontalIcon className="h-3.5 w-3.5 shrink-0" />
+                <span>{editing ? 'Close fine-tune' : 'Adjust fit'}</span>
               </button>
               {onRescan && (
-                <>
-                  <span className="text-line">•</span>
-                  <button
-                    onClick={onRescan}
-                    className="flex items-center gap-1 hover:text-ink hover:underline"
-                  >
-                    <RefreshCwIcon className="h-3 w-3" />
-                    <span>Re-scan camera</span>
-                  </button>
-                </>
+                <button
+                  onClick={onRescan}
+                  className="inline-flex !min-h-0 h-10 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-line bg-paper/50 px-3 text-xs font-semibold text-ink-700 transition-colors hover:bg-paper"
+                >
+                  <RefreshCwIcon className="h-3.5 w-3.5 shrink-0" />
+                  <span>Re-scan</span>
+                </button>
               )}
             </div>
 
             {/* Privacy Trust Micro-Notice */}
-            <div className="rounded-2xl border border-line/60 bg-paper/60 p-3 text-[11px] text-ink-500 text-center leading-relaxed flex items-center justify-center gap-2">
-              <ShieldCheckIcon className="h-4 w-4 text-emerald-600 shrink-0" />
-              <span>Your profile is processed locally in memory. No photos or videos are stored.</span>
+            <div className="flex items-start gap-2.5 rounded-2xl border border-line/60 bg-paper/60 px-3.5 py-2.5 text-left text-[11px] leading-snug text-ink-600">
+              <ShieldCheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+              <span>Processed locally in memory. No photos or videos are stored.</span>
             </div>
           </div>
         </div>

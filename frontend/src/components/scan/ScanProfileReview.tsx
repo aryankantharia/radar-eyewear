@@ -2,7 +2,7 @@ import { useState } from 'react';
 import {
   PencilIcon,
   CheckIcon,
-  SparklesIcon,
+  GlassesIcon,
   RulerIcon,
   PaletteIcon,
   CompassIcon,
@@ -63,7 +63,7 @@ export function ScanProfileReview({
       {/* Page Header */}
       <div className="text-center sm:text-left mb-6 sm:mb-8">
         <div className="inline-flex items-center gap-1.5 rounded-full border border-scan/20 bg-scan-50 px-3 py-1 text-xs font-semibold text-scan-800 shadow-2xs">
-          <SparklesIcon className="h-3.5 w-3.5 text-scan animate-pulse" />
+          <CheckIcon className="h-3.5 w-3.5 text-scan" />
           <span>{method === 'scan' ? 'Face Scan Complete' : 'Profile Created'}</span>
         </div>
         <h1 className="mt-2.5 font-display text-3xl sm:text-4xl text-ink font-semibold tracking-tight">
@@ -86,7 +86,6 @@ export function ScanProfileReview({
             {/* Card Header Bar */}
             <div className="flex items-center justify-between border-b border-line bg-paper/60 px-5 py-3.5">
               <div className="flex items-center gap-2">
-                <span className="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
                 <span className="text-xs font-bold uppercase tracking-wider text-ink-700">
                   Optical Dimensions & Harmony
                 </span>
@@ -334,7 +333,7 @@ export function ScanProfileReview({
               onClick={handleConfirm}
               className="group flex w-full items-center justify-center gap-2.5 rounded-full bg-scan px-6 py-4 text-sm font-semibold text-white shadow-lift transition-all hover:bg-scan-700 hover:shadow-xl hover:-translate-y-0.5 active:scale-[0.99]"
             >
-              <SparklesIcon className="h-4 w-4 transition-transform group-hover:scale-110" />
+              <GlassesIcon className="h-4 w-4 transition-transform group-hover:scale-110" />
               <span>See Matching Frames</span>
               <ArrowRightIcon className="h-4 w-4 text-white/80 transition-transform group-hover:translate-x-1" />
             </button>

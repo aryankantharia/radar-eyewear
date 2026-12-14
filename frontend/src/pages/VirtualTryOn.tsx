@@ -5,13 +5,13 @@ import { useCart } from '../contexts/CartContext';
 import { useFaceProfile } from '../contexts/FaceProfileContext';
 import { Link, useNavigate, useSearchParams } from '../navigation';
 import {
-  SparklesIcon,
   ShieldCheckIcon,
   ShoppingBagIcon,
   ScanFaceIcon,
   CheckCircle2Icon,
   LayersIcon,
-  ArrowRightIcon
+  ArrowRightIcon,
+  GlassesIcon
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { formatInr } from '../utils/currency';
@@ -86,7 +86,7 @@ export function VirtualTryOn() {
 
           <div className="flex items-center gap-2">
             <span className="flex items-center gap-1 rounded-full bg-scan/10 px-2.5 py-0.5 text-[11px] font-semibold text-scan">
-              <SparklesIcon className="h-3 w-3" />
+              <GlassesIcon className="h-3 w-3" />
               <span>Three.js 3D WebGL</span>
             </span>
           </div>
@@ -170,7 +170,7 @@ export function VirtualTryOn() {
 
               <div className="flex items-center gap-2.5 rounded-2xl border border-line bg-surface p-3.5 shadow-xs">
                 <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-500/10 text-amber-600">
-                  <SparklesIcon className="h-4 w-4" />
+                  <GlassesIcon className="h-4 w-4" />
                 </span>
                 <div>
                   <h4 className="text-xs font-semibold text-ink">3D Asset Alignment</h4>

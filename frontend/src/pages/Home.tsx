@@ -3,7 +3,6 @@ import { Link } from '../navigation';
 import { useFaceProfile } from '../contexts/FaceProfileContext';
 import {
   ScanFaceIcon,
-  SparklesIcon,
   ShieldCheckIcon,
   ArrowRightIcon,
   CheckCircle2Icon,
@@ -137,7 +136,7 @@ export function Home() {
             <div className="lg:col-span-7 hero-enter">
               {/* Badge */}
               <div className="inline-flex items-center gap-2 rounded-full border border-scan/20 bg-scan-50/90 px-3.5 py-1.5 text-xs font-semibold text-scan-800 shadow-2xs">
-                <SparklesIcon className="h-3.5 w-3.5 text-scan" />
+                <ScanFaceIcon className="h-3.5 w-3.5 text-scan" />
                 <span>On-Device Face Scan • Live 3D Try-On</span>
               </div>
 
@@ -523,7 +522,7 @@ export function Home() {
 
         <div className="relative mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
           <div className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold backdrop-blur-md">
-            <SparklesIcon className="h-3.5 w-3.5" />
+            <GlassesIcon className="h-3.5 w-3.5" />
             <span>Informed Frame Selection</span>
           </div>
 

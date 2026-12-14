@@ -4,7 +4,6 @@ import {
   ScanFaceIcon,
   RefreshCwIcon,
   InfoIcon,
-  SparklesIcon,
   CompassIcon,
   RulerIcon,
   GlassesIcon,
@@ -103,13 +102,13 @@ export function Recommendations() {
         </div>
         <h1 className="mt-6 font-display text-3xl text-ink">No face profile yet</h1>
         <p className="mt-2 text-sm text-ink-500 leading-relaxed">
-          Scan your face or try a demo profile to view rule-based frame recommendations based on your estimated facial proportions.
+          Scan your face or enter your measurements to view rule-based frame recommendations tailored to your facial proportions.
         </p>
         <Link
           to="/scan"
           className="mt-6 inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-scan px-6 text-sm font-semibold text-white shadow-lift transition-all hover:bg-scan-700"
         >
-          <SparklesIcon className="h-4 w-4" />
+          <ScanFaceIcon className="h-4 w-4" />
           Start Face Scan
         </Link>
       </div>
